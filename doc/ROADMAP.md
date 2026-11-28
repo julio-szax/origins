@@ -1,0 +1,63 @@
+# ROADMAP — Fases de desenvolvimento
+
+## Estratégia
+Entregar uma versão jogável cedo e expandir por incrementos. Arquitetura preparada para crescimento, mas cada fase implementa somente o necessário. Claude deve concluir critérios e testes antes de avançar.
+
+## Fase 0 — Preparação técnica
+**Entregas:** repositório, React/TypeScript/Vite, lint, testes, estrutura mínima, PWA base, padrões de código e README.
+**Aceite:** app inicia, build funciona, testes básicos passam e roda em viewport móvel.
+
+## Fase 1 — Fundação jogável
+**Escopo (seis etapas sequenciais; regras de tempo em `GAME_DESIGN.md` 3.1 e `ARCHITECTURE.md` 4.1):**
+1. Tipos base e motor temporal único: calendário em minutos inteiros, `advanceTime` (duração fixa e até data/hora), passos de simulação, contrato de registro de sistemas.
+2. Interrupções e resumo: severidades (crítica/importante/rotineira), sensibilidade configurável, parada do avanço, resumo do período e estrutura de avanço até condição/evento (condições genéricas; gatilhos de sistemas futuros ficam pendentes).
+3. Personagem, envelhecimento e personalidade inicial: nascimento, idade derivada do calendário, fases da vida, criação manual/aleatória/parcial (com seed). O envelhecimento é o primeiro sistema a publicar sinais de interrupção.
+4. Ações com duração e resultado imediato: contrato de ação (estimativa, confirmação, duração real, resultado, narrativa-modelo) e variação por fatores plugáveis, com ações de teste simples e neutras; interrupção por evento crítico (tempo consumido mantido, progresso parcial preservado, retomada só quando a atividade permitir).
+5. Persistência e configurações por mundo: IndexedDB, autosave/manual, múltiplos mundos isolados, versão e validação; presets de dificuldade e sensibilidade de interrupções; Permadeath como regra do mundo (flag imutável definida na criação, save único sobrescrito, nenhum caminho para carregar estado anterior); efeitos da morte ficam para depois.
+6. Interface mínima: criar mundo (com escolha de Permadeath e aviso de irreversibilidade), painel com data/hora/idade, pausa e velocidades 1x/2x/5x/10x, menu de avanço, ação de teste com estimativa e resultado, resumo do avanço, lista de mundos.
+**Aceite:** criar, jogar, fechar/reabrir e continuar um mundo; mesmo intervalo gera o mesmo calendário e idade por relógio, avanço manual ou ação; interrupção crítica para o avanço em qualquer velocidade; rotineiras só aparecem no resumo; ação aplica a duração real imediatamente, sem espera; mundos não compartilham estado; testes de salvamento passam; em mundo Permadeath a flag não pode ser alterada, existe um único save e nenhum caminho do código carrega estado anterior (coberto por testes).
+**Não incluir:** IA, necessidades, NPCs autônomos, economia, atributos/habilidades reais, decisões autônomas do personagem, história global profunda, centenas de profissões. O controle de velocidade existe, mas o alternador do modo observador só aparece quando houver comportamento autônomo (Fase 2), para não haver botão sem função.
+
+## Fase 2 — Vida cotidiana
+**Escopo:** necessidades configuráveis; humor/satisfação; atividades reais com duração e variação contextual (sobre o contrato da Fase 1); rotina e automação; modo observador com decisões autônomas do personagem; atributos/habilidades iniciais; testes apenas para ações relevantes; família e relações básicas; eventos contextuais iniciais.
+**Aceite:** ações alteram necessidades/tempo; automação respeita configurações; relações e humor reagem a eventos; resultados de teste são reproduzíveis em testes.
+
+## Fase 3 — Educação, carreira e economia pessoal
+**Escopo:** escola/estudo, cursos simples, algumas profissões distintas; trabalho manual/automático em três modos; salário, despesas, contas, aluguel e patrimônio básico.
+**Aceite:** educação influencia oportunidades; empregos têm requisitos e desempenho; renda/despesas afetam saldo e decisões; automação não oculta eventos importantes.
+
+## Fase 4 — NPCs e mundo vivo
+**Escopo:** NPCs com personalidade, necessidades, objetivos, rotinas, relações e memória seletiva; autonomia e interações sociais; população escalável; eventos e história local; Central de Notícias; Arquivo Biográfico.
+**Aceite:** NPCs evoluem sem interação direta; relações refletem histórico; notícias correspondem a eventos simulados; biografia usa dados reais do jogo; desempenho aceitável em população de teste.
+**Nota:** começar com ecossistema local coerente; ampliar escalas históricas em incrementos.
+
+## Fase 5 — Sistemas avançados
+Implementar por módulos, não em bloco único:
+- saúde física e mental;
+- imóveis e moradia;
+- transporte e viagens;
+- criminalidade e justiça;
+- fama e mídia;
+- negócios avançados e estruturas empresariais;
+- política, organizações e história mundial profunda;
+- imigração e mundos customizados.
+**Aceite de cada módulo:** requisitos próprios, integração com sistemas existentes, testes, UI funcional e impacto verificável no mundo. Não iniciar vários módulos grandes em paralelo.
+
+## Fase 6 — IA opcional
+**Escopo:** adaptador de IA, configuração por recurso, ação livre com interpretação/preview/confirmação, narrativa, eventos gerados validados e criação assistida de mundos.
+**Aceite:** jogo continua funcional com IA desligada/indisponível; IA não altera estado diretamente; confirmação obrigatória; saída validada; limites e custos configuráveis.
+**Dependência:** motor e contratos de ação/evento estáveis.
+
+## Fase 7 — Interface completa e polimento
+**Escopo:** painel central, abas/menus, notificações inteligentes, central de notícias detalhada, biografia, acessibilidade, animações discretas e responsividade.
+**Aceite:** navegação clara em iPhone; notificações priorizadas; notícias secundárias consultáveis; estados reais refletidos na UI.
+
+## Fase 8 — Qualidade e lançamento
+**Escopo:** otimização, testes de regressão, migrações, export/import, instalação PWA, recuperação de falhas, documentação e build de produção.
+**Aceite:** checklist de lançamento concluído; nenhum bug crítico conhecido; dados de teste preservados; instalação e uso testados no iPhone.
+
+## Regras de avanço
+- Não avançar se critérios da fase atual falharem.
+- O proprietário pode repriorizar, mas Claude deve registrar impacto em dependências.
+- Sistemas avançados podem ser adiados sem comprometer a base.
+- Cada fase deve terminar com demonstração jogável e resumo curto.
