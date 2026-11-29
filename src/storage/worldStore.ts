@@ -1,4 +1,5 @@
 import type { World, WorldSettings } from '../types/world';
+import { getDeviceLocalCalendarOriginIso } from '../systems/time/calendar';
 
 const DATABASE_NAME = 'origins-worlds';
 const DATABASE_VERSION = 1;
@@ -49,6 +50,10 @@ export function validateWorld(value: unknown): asserts value is World {
   if (typeof value.id !== 'string' || !value.id.trim()) throw new Error('World id is required.');
   if (!Number.isSafeInteger(value.currentTimeMinutes) || Number(value.currentTimeMinutes) < 0) {
     throw new Error('World time must be a non-negative safe integer.');
+  }
+  if (value.calendarOriginIso !== undefined &&
+      (typeof value.calendarOriginIso !== 'string' || !Number.isFinite(Date.parse(value.calendarOriginIso)))) {
+    throw new Error('World calendar origin is invalid.');
   }
   validateWorldSettings(value.settings);
   if (value.consumedContinuationIds !== undefined) {
@@ -149,12 +154,13 @@ function validateSaveRecord(value: unknown, expectedId?: string): WorldSaveRecor
 
 /** Creates a world once. Its ID cannot be used to create another save slot. */
 export async function createWorld(
-  input: { id: string; settings: WorldSettings; initialTimeMinutes?: number },
+  input: { id: string; settings: WorldSettings; initialTimeMinutes?: number; calendarOriginIso?: string },
   factory: IDBFactory = indexedDB,
 ): Promise<World> {
   const world: World = {
     id: input.id,
     currentTimeMinutes: input.initialTimeMinutes ?? 0,
+    calendarOriginIso: input.calendarOriginIso ?? getDeviceLocalCalendarOriginIso(),
     settings: { ...input.settings },
   };
   const record = toSaveRecord(world);
