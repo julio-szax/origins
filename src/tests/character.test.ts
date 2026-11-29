@@ -99,14 +99,21 @@ describe('age and life-stage calculation', () => {
   });
 
   it('maps ages to the expected life stages', () => {
-    expect(getLifeStage(0)).toBe('infant');
-    expect(getLifeStage(1)).toBe('toddler');
-    expect(getLifeStage(4)).toBe('child');
-    expect(getLifeStage(13)).toBe('adolescent');
+    expect(getLifeStage(0)).toBe('newborn');
+    expect(getLifeStage(2)).toBe('early-childhood');
+    expect(getLifeStage(6)).toBe('child');
+    expect(getLifeStage(12)).toBe('adolescent');
     expect(getLifeStage(18)).toBe('young-adult');
     expect(getLifeStage(30)).toBe('adult');
-    expect(getLifeStage(60)).toBe('senior');
-    expect(getLifeStage(75)).toBe('elder');
+    expect(getLifeStage(45)).toBe('middle-age');
+    expect(getLifeStage(65)).toBe('senior');
+    expect(getLifeStage(1)).toBe('newborn');
+    expect(getLifeStage(5)).toBe('early-childhood');
+    expect(getLifeStage(11)).toBe('child');
+    expect(getLifeStage(17)).toBe('adolescent');
+    expect(getLifeStage(29)).toBe('young-adult');
+    expect(getLifeStage(44)).toBe('adult');
+    expect(getLifeStage(64)).toBe('middle-age');
   });
 });
 
