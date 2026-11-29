@@ -1,6 +1,4 @@
-import type { WorldTimeMinutes } from './time';
-import type { AdvanceStopReason } from '../engine/advanceTime';
-import type { InterruptionSignal } from './time';
+import type { WorldTimeMinutes, AdvanceStopReason, InterruptionSignal } from './time';
 import type { SimulationSystem, World } from './world';
 
 export interface ActionDurationModifier<Context> {
