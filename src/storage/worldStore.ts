@@ -85,6 +85,8 @@ function transactionResult(transaction: IDBTransaction): Promise<void> {
 function openDatabase(factory: IDBFactory = indexedDB): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = factory.open(DATABASE_NAME, DATABASE_VERSION);
+    let settled = false;
+
     request.onupgradeneeded = () => {
       const database = request.result;
       if (!database.objectStoreNames.contains(WORLD_STORE)) {
@@ -93,11 +95,26 @@ function openDatabase(factory: IDBFactory = indexedDB): Promise<IDBDatabase> {
     };
     request.onsuccess = () => {
       const database = request.result;
+      // An open request may succeed after its blocked event was already reported.
+      // Close that late connection instead of leaking it after the caller has failed.
+      if (settled) {
+        database.close();
+        return;
+      }
       database.onversionchange = () => database.close();
+      settled = true;
       resolve(database);
     };
-    request.onerror = () => reject(request.error ?? new Error('Could not open world storage.'));
-    request.onblocked = () => reject(new Error('World storage upgrade is blocked by another open session.'));
+    request.onerror = () => {
+      if (settled) return;
+      settled = true;
+      reject(request.error ?? new Error('Could not open world storage.'));
+    };
+    request.onblocked = () => {
+      if (settled) return;
+      settled = true;
+      reject(new Error('World storage upgrade is blocked by another open session.'));
+    };
   });
 }
 
