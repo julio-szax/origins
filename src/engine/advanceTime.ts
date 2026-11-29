@@ -1,12 +1,6 @@
-import type { TimeAdvanceRequest, InterruptionSignal, TimeInterval } from '../types/time';
+import type { TimeAdvanceRequest, InterruptionSignal, TimeInterval, AdvanceStopReason } from '../types/time';
+export type { AdvanceStopReason } from '../types/time';
 import type { SimulationSystem, World } from '../types/world';
-
-export type AdvanceStopReason =
-  | 'duration-complete'
-  | 'target-time-reached'
-  | 'condition-met'
-  | 'max-duration-reached'
-  | 'interruption';
 
 export interface AdvanceTimeOptions {
   systems?: SimulationSystem[];
