@@ -64,3 +64,11 @@ Implementar por módulos, não em bloco único:
 - O proprietário pode repriorizar, mas O ChatGPT deve registrar impacto em dependências.
 - Sistemas avançados podem ser adiados sem comprometer a base.
 - Cada fase deve terminar com demonstração jogável e resumo curto.
+
+
+## Melhorias futuras solicitadas pelo jogador
+Itens registrados como backlog; não fazem parte do escopo concluído da Etapa 6 e devem ser planejados antes da implementação:
+
+- **Histórico de ações e eventos:** disponibilizar uma linha do tempo consultável com as ações realizadas pelo personagem e os eventos relevantes ocorridos no mundo. Definir posteriormente filtros, níveis de detalhe e política de retenção, sem perder o histórico necessário à biografia e à integridade do mundo.
+- **Aleatorizar nome do personagem:** oferecer, durante a criação do personagem, uma opção para gerar um nome aleatório. A opção deve complementar a entrada manual, não substituí-la.
+
