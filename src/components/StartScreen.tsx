@@ -61,8 +61,12 @@ export function StartScreen() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [actionMessage, setActionMessage] = useState('')
-  const worldRef = useRef<World | null>(activeWorld)
-  worldRef.current = activeWorld
+  const worldRef = useRef<World | null>(null)
+  const activeWorldId = activeWorld?.id
+
+  useEffect(() => {
+    worldRef.current = activeWorld
+  }, [activeWorld])
 
   async function refreshWorlds() {
     try {
@@ -79,14 +83,14 @@ export function StartScreen() {
   }, [])
 
   useEffect(() => {
-    if (!activeWorld) return
+    if (!activeWorldId) return
     const controller = createAutosaveController({
       getWorld: () => worldRef.current,
       onError: () => setMessage('Não foi possível salvar automaticamente. Tente salvar manualmente.'),
     })
     controller.start()
     return () => controller.stop()
-  }, [activeWorld?.id])
+  }, [activeWorldId])
 
   async function handleCreateWorld(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
