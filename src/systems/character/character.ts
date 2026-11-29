@@ -75,8 +75,8 @@ export function validatePersonality(personality: Partial<PersonalityTraits>, req
 export function validateCharacter(character: Character): void {
   if (!character.id.trim()) throw new Error('Character id is required.');
   if (!character.name.trim()) throw new Error('Character name is required.');
-  if (!Number.isInteger(character.birthTimeMinutes) || character.birthTimeMinutes < 0) {
-    throw new Error('Character birth time must be a non-negative integer.');
+  if (!Number.isInteger(character.birthTimeMinutes)) {
+    throw new Error('Character birth time must be an integer.');
   }
   if (!['manual', 'random', 'partial'].includes(character.creationMode)) {
     throw new Error('Invalid character creation mode.');
@@ -87,8 +87,8 @@ export function validateCharacter(character: Character): void {
 export function createCharacter(input: CharacterCreationInput): Character {
   if (!input.id.trim()) throw new Error('Character id is required.');
   if (!input.name.trim()) throw new Error('Character name is required.');
-  if (!Number.isInteger(input.birthTimeMinutes) || input.birthTimeMinutes < 0) {
-    throw new Error('Character birth time must be a non-negative integer.');
+  if (!Number.isInteger(input.birthTimeMinutes)) {
+    throw new Error('Character birth time must be an integer.');
   }
 
   let personality: PersonalityTraits;
@@ -165,8 +165,8 @@ export function getAgeAtTime(
   currentTimeMinutes: WorldTimeMinutes,
   originIso: string,
 ): CharacterAge {
-  if (!Number.isInteger(birthTimeMinutes) || birthTimeMinutes < 0) {
-    throw new Error('Character birth time must be a non-negative integer.');
+  if (!Number.isInteger(birthTimeMinutes)) {
+    throw new Error('Character birth time must be an integer.');
   }
   if (!Number.isInteger(currentTimeMinutes) || currentTimeMinutes < birthTimeMinutes) {
     throw new Error('Cannot calculate age before the character is born.');
