@@ -5,6 +5,7 @@ import type { SimulationSystem, World } from '../types/world';
 const world: World = {
   id: 'test-world',
   currentTimeMinutes: 0,
+  calendarOriginIso: '2026-01-01T00:00:00.000Z',
   settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
 
