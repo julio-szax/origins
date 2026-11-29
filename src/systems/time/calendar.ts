@@ -1,5 +1,15 @@
 import type { CalendarDateTime, WorldTimeMinutes } from '../../types/time';
 
+export function getDeviceLocalCalendarOriginIso(now: Date = new Date()): string {
+  if (!Number.isFinite(now.getTime())) throw new Error('Invalid device date.');
+  // Encode local wall-clock fields as a UTC calendar coordinate. Game days remain fixed
+  // 24-hour days and do not shift if the device timezone or daylight-saving rules change.
+  const origin = new Date(0);
+  origin.setUTCFullYear(now.getFullYear(), now.getMonth(), now.getDate());
+  origin.setUTCHours(now.getHours(), now.getMinutes(), 0, 0);
+  return origin.toISOString();
+}
+
 function parseOrigin(originIso: string): number {
   const originMs = Date.parse(originIso);
   if (!Number.isFinite(originMs)) throw new Error('Invalid calendar origin date.');
