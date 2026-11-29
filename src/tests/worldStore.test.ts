@@ -92,6 +92,10 @@ describe('IndexedDB world persistence', () => {
     await expect(loadWorld('missing', createMemoryIndexedDb())).resolves.toBeNull();
   });
 
+  it('does not create a world as a side effect of saving', async () => {
+    await expect(saveWorld(validWorld, createMemoryIndexedDb())).rejects.toThrow(/does not exist/i);
+  });
+
   it('marks an unreadable save without restoring an earlier state', async () => {
     const database = createMemoryIndexedDb();
     await createWorld({ id: validWorld.id, settings: validWorld.settings }, database);
