@@ -34,7 +34,7 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
       const shouldBlock = blockNextOpen;
       blockNextOpen = false;
       queueMicrotask(() => {
-        if (shouldBlock) request.onblocked?.({} as Event);
+        if (shouldBlock) request.onblocked?.({} as IDBVersionChangeEvent);
         const database = makeDatabase();
         (request as unknown as { result: IDBDatabase }).result = database;
         if (!storeCreated) {
