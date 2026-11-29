@@ -82,7 +82,7 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 - Múltiplos mundos independentes.
 - Exportar/importar arquivo de mundo com versão e validação.
 - Evitar snapshots redundantes excessivos.
-- Mundo Permadeath: flag imutável gravada na criação e validada pela camada de salvamento (qualquer tentativa de alterá-la é rejeitada). Exatamente um save ativo, sobrescrito pelo autosave; sem slots, snapshots, pontos de restauração, rollback ou carregamento de estado anterior. Sem backup técnico: gravação atômica (uma única transação do IndexedDB) e validação ao carregar; se detectar corrupção, o mundo é marcado como ilegível e nunca restaurado de estado anterior.
+- Permadeath é uma regra global e permanente do ORIGINS, não uma configuração de mundo. Não existe flag por mundo nem opção para o jogador ativar/desativar. Todos os mundos seguem a mesma política: exatamente um save atual por mundo, sobrescrito por autosave ou salvamento manual; sem slots, snapshots, pontos de restauração, rollback ou carregamento de estado anterior. Sem backup técnico: gravação atômica (uma única transação do IndexedDB) e validação ao carregar; se detectar corrupção, o mundo fica ilegível e nunca é restaurado de estado anterior.
 - Testar interrupção durante gravação e recuperação de corrupção.
 
 ## 7. PWA e iPhone
