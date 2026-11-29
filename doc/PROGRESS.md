@@ -40,6 +40,10 @@
 - Saúde inclui lesões/doenças com limitações e recuperação contextual; infância é fase relevante de desenvolvimento por ambiente e experiências.
 - Detalhes nos documentos `GAME_DESIGN.md`, `CHARACTER.md` e `ROADMAP.md`. Mecânicas ainda não foram implementadas.
 
+## Decisão de design aprovada (criação e fases de vida)
+- Na criação, o jogador escolhe a fase de vida inicial, não uma data de nascimento nem uma idade arbitrária. A idade inicial é fixa e corresponde ao primeiro ano da fase: recém-nascido (0), primeira infância (2), infância (6), adolescência (12), adulto jovem (18), adulto (30), meia-idade (45) ou idoso (65).
+- A idade continua sendo derivada do calendário e do nascimento; a seleção da fase deverá calcular uma data de nascimento compatível com a data de início do mundo. A interface desse fluxo ainda não foi implementada.
+
 ## Implementado (Fase 1, etapas 1–3 — domínio e motor)
 - `src/types/time.ts` e `src/types/world.ts`: contratos de tempo, mundo, sinais e sistemas de simulação.
 - `src/systems/time/calendar.ts`: conversão UTC entre minutos do mundo e data/hora.
@@ -118,3 +122,4 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — Adicionado `netlify.toml` na branch `feature/persistence-stage-5` com build Vite (`npm ci && npm run build`), publicação de `dist`, fallback SPA e cache sem armazenamento para service worker/manifest. Netlify é apenas hospedagem temporária de Preview para validar IndexedDB/PWA no iPhone; Vercel permanece como hospedagem principal.
 - 29/11/2026 — PR #4 da etapa 5 integrado à `main` pelo commit `11116420d1fc9d9a0135eaebed40f6a37f91a51f`. O usuário confirmou que o teste manual no Safari/iPhone passou: após gravar o registro diagnóstico, fechar completamente e reabrir o app, o registro continuou disponível. A validação cobre a persistência do IndexedDB do navegador; a integração do autosave à sessão jogável será feita na etapa 6.
 - 29/11/2026 — Iniciada a etapa 6 na branch `feature/ui-stage-6`, criada a partir da `main` atualizada.
+- 29/11/2026 — Decisão aprovada para a criação: jogador escolhe uma fase de vida, com idade inicial fixa no primeiro ano da fase. Atualizados os limites de fases no domínio, os marcos de envelhecimento, os testes e `doc/CHARACTER.md`; a seleção da fase na interface e o cálculo do nascimento relativo ao início do mundo permanecem pendentes.
