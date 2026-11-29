@@ -58,7 +58,7 @@ Todos os chats dentro do mesmo Projeto ORIGINS devem seguir estas regras. Como c
 - Não simular sistemas avançados por números falsos ou botões decorativos.
 - Não afirmar que uma funcionalidade está pronta sem implementação e teste.
 - Não apagar ou migrar dados salvos sem migração explícita e testada.
-- Nunca desativar nem contornar Permadeath de um mundo em que ele foi ativado.
+- Permadeath é uma regra global e permanente do jogo: nunca criar opção para desativá-la, exceção por mundo ou mecanismo de reversão.
 
 ## Escopo e autonomia
 - Pode tomar decisões técnicas reversíveis que respeitem a arquitetura.
