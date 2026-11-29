@@ -1,7 +1,7 @@
 # ROADMAP — Fases de desenvolvimento
 
 ## Estratégia
-Entregar uma versão jogável cedo e expandir por incrementos. Arquitetura preparada para crescimento, mas cada fase implementa somente o necessário. Claude deve concluir critérios e testes antes de avançar.
+Entregar uma versão jogável cedo e expandir por incrementos. Arquitetura preparada para crescimento, mas cada fase implementa somente o necessário. O ChatGPT deve concluir critérios e testes antes de avançar.
 
 ## Fase 0 — Preparação técnica
 **Entregas:** repositório, React/TypeScript/Vite, lint, testes, estrutura mínima, PWA base, padrões de código e README.
@@ -61,6 +61,6 @@ Implementar por módulos, não em bloco único:
 
 ## Regras de avanço
 - Não avançar se critérios da fase atual falharem.
-- O proprietário pode repriorizar, mas Claude deve registrar impacto em dependências.
+- O proprietário pode repriorizar, mas O ChatGPT deve registrar impacto em dependências.
 - Sistemas avançados podem ser adiados sem comprometer a base.
 - Cada fase deve terminar com demonstração jogável e resumo curto.
