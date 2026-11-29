@@ -35,9 +35,13 @@ export interface PreparedAction<Context> {
   context: Context;
   estimatedDurationMinutes: number;
   preparedAtTimeMinutes: WorldTimeMinutes;
+  /** Fingerprint of the world at preparation time, used to reject stale previews. */
+  preparedWorldFingerprint: string;
 }
 
 export interface ActionContinuation<Context> {
+  continuationId: string;
+  worldId: string;
   actionId: string;
   context: Context;
   seed: string | number;
