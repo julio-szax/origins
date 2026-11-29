@@ -1,0 +1,20 @@
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+# Keep client-side routes and query-based diagnostic access on the Vite entry point.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Allow newly deployed service workers to be discovered promptly.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
