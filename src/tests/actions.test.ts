@@ -11,6 +11,7 @@ import type {
   ActionContinuation,
 } from '../types/action';
 import type { SimulationSystem, World } from '../types/world';
+import { neutralTestAction } from '../systems/actions/testAction';
 
 const world: World = {
   id: 'action-world',
@@ -83,6 +84,15 @@ describe('action preparation and confirmation', () => {
     expect(result.narrative).toBe('Finished study.');
   });
 
+  it('runs the neutral example action without gameplay effects', () => {
+    const prepared = prepareAction(world, neutralTestAction, { description: 'wait' });
+    const result = confirmAction(world, prepared, neutralTestAction);
+    expect(result.actualDurationMinutes).toBe(30);
+    expect(result.world.currentTimeMinutes).toBe(150);
+    expect(result.outcome?.completed).toBe(true);
+    expect(result.narrative).toContain('concluída');
+  });
+
   it('rejects a stale preview if world time changed before confirmation', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const laterWorld = { ...world, currentTimeMinutes: 121 };
@@ -112,17 +122,38 @@ describe('action preparation and confirmation', () => {
 });
 
 describe('action interruption and continuation', () => {
+  it('collects non-interrupting important signals in the action summary', () => {
+    const criticalOnlyWorld = {
+      ...world,
+      settings: { ...world.settings, interruptionSensitivity: 'critical-only' as const },
+    };
+    const importantSystem: SimulationSystem = {
+      id: 'important-action-signal',
+      simulate: ({ world: current, interval }) => ({
+        world: current,
+        signals: [{ severity: 'important', message: 'Notice', source: 'test', atTimeMinutes: interval.endTimeMinutes }],
+      }),
+    };
+    const prepared = prepareAction(criticalOnlyWorld, action, { task: 'study' });
+    const result = confirmAction(criticalOnlyWorld, prepared, action, { systems: [importantSystem] });
+    expect(result.status).toBe('completed');
+    expect(result.summary).toHaveLength(1);
+    expect(result.interruptions).toHaveLength(0);
+  });
+
   it('preserves elapsed time and partial progress when interrupted', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const result = confirmAction(world, prepared, action, {
       systems: [interruptionAtStart],
       stepMinutes: 10,
+      seed: 'keep-seed',
     });
     expect(result.status).toBe('interrupted');
     expect(result.advancedMinutes).toBe(10);
     expect(result.world.currentTimeMinutes).toBe(130);
     expect(result.progressFraction).toBe(0.5);
     expect(result.continuation?.elapsedMinutes).toBe(10);
+    expect(result.continuation?.seed).toBe('keep-seed');
     expect(result.outcome?.completed).toBe(false);
     expect(result.interruptions[0]?.severity).toBe('critical');
   });
