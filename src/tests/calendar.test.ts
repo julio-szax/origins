@@ -6,11 +6,7 @@ describe('calendar conversion', () => {
 
   it('converts the world minute counter to a UTC calendar date', () => {
     expect(getDateTimeFromMinutes(1500, origin)).toEqual({
-      year: 2026,
-      month: 1,
-      day: 2,
-      hour: 1,
-      minute: 0,
+      year: 2026, month: 1, day: 2, hour: 1, minute: 0,
     });
   });
 
@@ -28,4 +24,4 @@ describe('calendar conversion', () => {
     expect(() => getMinutesFromDateTime({ year: 2026, month: 13, day: 1, hour: 0, minute: 0 }, origin)).toThrow();
     expect(() => getMinutesFromDateTime({ year: 0, month: 1, day: 1, hour: 0, minute: 0 }, origin)).toThrow();
   });
-}
+});
