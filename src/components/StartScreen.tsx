@@ -4,6 +4,7 @@ import { Sprout, ChevronRight, Clock3, Save, Plus, ArrowLeft } from 'lucide-reac
 import { advanceTime } from '../engine/advanceTime'
 import { confirmAction, prepareAction } from '../engine/performAction'
 import { getAgeAtTime, getBirthTimeMinutesForAge, createCharacter } from '../systems/character/character'
+import { createAgingSystem } from '../systems/character/agingSystem'
 import { getDateTimeFromMinutes, getDeviceLocalCalendarOriginIso } from '../systems/time/calendar'
 import { neutralTestAction } from '../systems/actions/testAction'
 import { createAutosaveController } from '../storage/autosave'
@@ -154,9 +155,13 @@ export function StartScreen() {
   async function handleAdvance(minutes: number) {
     if (!activeWorld) return
     try {
-      const result = advanceTime(activeWorld, { type: 'duration', durationMinutes: minutes })
+      const systems = activeWorld.playerCharacter && activeWorld.calendarOriginIso
+        ? [createAgingSystem(activeWorld.playerCharacter, activeWorld.calendarOriginIso)]
+        : []
+      const result = advanceTime(activeWorld, { type: 'duration', durationMinutes: minutes }, { systems })
       await commitWorld(result.world)
-      setActionMessage('O tempo avançou. ' + Math.floor(result.advancedMinutes / 60) + ' horas se passaram.')
+      const events = [...result.interruptions, ...result.summary].map((signal) => signal.message).join(' ')
+      setActionMessage(events || ('O tempo avançou. ' + Math.floor(result.advancedMinutes / 60) + ' horas se passaram.'))
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Não foi possível avançar o tempo.')
     }
@@ -166,9 +171,16 @@ export function StartScreen() {
     if (!activeWorld) return
     try {
       const prepared = prepareAction(activeWorld, neutralTestAction, { description: 'uma atividade simples' })
-      const result = confirmAction(activeWorld, prepared, neutralTestAction, { seed: activeWorld.currentTimeMinutes })
+      const systems = activeWorld.playerCharacter && activeWorld.calendarOriginIso
+        ? [createAgingSystem(activeWorld.playerCharacter, activeWorld.calendarOriginIso)]
+        : []
+      const result = confirmAction(activeWorld, prepared, neutralTestAction, {
+        seed: activeWorld.currentTimeMinutes,
+        systems,
+      })
       await commitWorld(result.world)
-      setActionMessage(result.narrative ?? 'A ação foi concluída.')
+      const events = [...result.interruptions, ...result.summary].map((signal) => signal.message).join(' ')
+      setActionMessage([result.narrative, events].filter(Boolean).join(' '))
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Não foi possível executar a ação.')
     }
