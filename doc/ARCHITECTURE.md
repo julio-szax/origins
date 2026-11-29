@@ -82,7 +82,7 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 - Múltiplos mundos independentes.
 - Exportar/importar arquivo de mundo com versão e validação.
 - Evitar snapshots redundantes excessivos.
-- Mundo Permadeath: flag imutável gravada na criação e validada pela camada de salvamento (qualquer tentativa de alterá-la é rejeitada). Exatamente um save ativo, sobrescrito pelo autosave; sem slots, snapshots, pontos de restauração, rollback ou carregamento de estado anterior. Sem backup técnico: gravação atômica (uma única transação do IndexedDB) e validação ao carregar; se detectar corrupção, o mundo é marcado como ilegível e nunca restaurado de estado anterior.
+- Permadeath é uma regra global e permanente do ORIGINS, não uma configuração de mundo. Não existe flag por mundo nem opção para o jogador ativar/desativar. Todos os mundos seguem a mesma política: exatamente um save atual por mundo, sobrescrito por autosave ou salvamento manual; sem slots, snapshots, pontos de restauração, rollback ou carregamento de estado anterior. Sem backup técnico: gravação atômica (uma única transação do IndexedDB) e validação ao carregar; se detectar corrupção, o mundo fica ilegível e nunca é restaurado de estado anterior.
 - Testar interrupção durante gravação e recuperação de corrupção.
 
 ## 7. PWA e iPhone
@@ -109,3 +109,19 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 - IA não executa código nem altera estado diretamente.
 - Limitar tamanho/frequência de entradas e chamadas.
 - Não enviar dados pessoais/sensíveis a serviços externos sem decisão explícita e aviso adequado.
+
+
+### Autosave (Etapa 5)
+
+- Autosave periódico a cada 5 minutos de tempo real enquanto a sessão do mundo estiver ativa.
+- Também salvar após acontecimentos importantes; salvamento manual e autosave usam a mesma operação de sobrescrita do único registro do mundo.
+- Não criar snapshots, slots extras ou cópias históricas. Ao encerrar/pausar a sessão, o controlador periódico deve ser parado; o mundo não avança enquanto o app está fechado.
+- A integração do controlador ao ciclo de vida da sessão/interface permanece pendente até existir o fluxo de mundo ativo.
+
+
+### Integridade da persistência (Etapa 5)
+
+- `createWorld` cria o registro inicial usando inserção que falha se o ID já existir. Aberturas de banco bloqueadas falham de forma explícita; se a requisição abrir tardiamente após o bloqueio, a conexão tardia é fechada para evitar vazamento.
+- `saveWorld` só sobrescreve um mundo já criado e previamente validado; recusa sobrescrever registros corrompidos ou de versão incompatível. Autosave e salvamento manual não criam mundos implicitamente.
+- Testes automatizados exercitam criação, sobrescrita, isolamento entre mundos, abortos, carregamento e preservação de registros corrompidos com um test double determinístico que modela commit/rollback transacional. A tentativa de executar testes com IndexedDB nativo no runner Node 24 falhou porque o runtime do CI não expõe `indexedDB`; não foi adicionada uma falsa camada nativa. A confirmação em navegador real (especialmente Safari/iOS) continua pendente.
+- O controlador de autosave já suporta o intervalo de cinco minutos e salvamentos acionados por eventos, mas a tela atual ainda não mantém um mundo ativo. A conexão ao ciclo de vida da sessão será feita quando a etapa de interface mínima introduzir esse fluxo; não iniciar timers globais na tela inicial.

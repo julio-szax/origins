@@ -16,7 +16,7 @@ import { neutralTestAction } from '../systems/actions/testAction';
 const world: World = {
   id: 'action-world',
   currentTimeMinutes: 120,
-  settings: { interruptionSensitivity: 'critical-and-important', permadeath: false },
+  settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
 
 interface Context {
@@ -107,7 +107,7 @@ describe('action preparation and confirmation', () => {
   it('rejects stale previews if time or other world data changed', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const laterWorld = { ...world, currentTimeMinutes: 121 };
-    const changedWorldAtSameTime = { ...world, settings: { ...world.settings, permadeath: true } };
+    const changedWorldAtSameTime = { ...world, settings: { ...world.settings, difficultyPreset: 'realistic' as const } };
     expect(() => confirmAction(laterWorld, prepared, action)).toThrow(/stale/i);
     expect(() => confirmAction(changedWorldAtSameTime, prepared, action)).toThrow(/stale/i);
   });

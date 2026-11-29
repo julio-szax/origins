@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 1; etapas 1–4 implementadas e integradas na `main`; etapa 5 (persistência e configurações por mundo) é a próxima.
+**Fase atual:** Fase 1; etapas 1–4 integradas na `main`; etapa 5 (persistência e configurações por mundo) em desenvolvimento na branch `feature/persistence-stage-5`.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -10,13 +10,13 @@
 - Não registrados aqui: lista de arquivos, lint e testes automatizados da Fase 0. Conferir no repositório e completar.
 
 ## Decisões técnicas aprovadas
-- Stack: React, TypeScript (estrito), Vite, Lucide React, IndexedDB, PWA. Hospedagem Vercel.
+- Stack: React, TypeScript (estrito), Vite, Lucide React, IndexedDB, PWA. Hospedagem principal Vercel; Netlify será usado apenas como preview temporário para testes de navegador, sem substituir produção.
 - Sem backend obrigatório no MVP; simulação local e offline após carregamento inicial.
 - Motor independente de React e de IA; regras como funções puras testáveis; estado versionado e validado.
 - Mundo pausa ao fechar o app; sem avanço offline.
 - Provisória (reversível): tempo de jogo como inteiro em minutos desde a origem do mundo; calendário derivado.
 - Provisória (reversível): calendário gregoriano; a origem do calendário (data/hora do minuto 0) é parâmetro do mundo, ainda não definida pelo design.
-- Mundo Permadeath: sem backup técnico; gravação atômica em uma única transação do IndexedDB e validação ao carregar; se houver corrupção, o mundo fica ilegível e não é restaurado de estado anterior.
+- Permadeath é regra global e permanente do ORIGINS inteiro; não é escolhida na criação nem configurável por mundo. Todos os mundos têm um único save atual, sobrescrito por autosave ou salvamento manual; sem backup técnico, rollback ou restauração. Gravação atômica no IndexedDB; saves corrompidos não são restaurados de estado anterior.
 
 ## Decisões de design aprovadas (tempo)
 - Velocidades: 1x = 1 h de jogo por minuto real; 2x = 2 h; 5x = 5 h; 10x = 10 h. Proporção em constante de configuração.
@@ -25,7 +25,7 @@
 - Interrupções: críticas param na hora em qualquer velocidade; importantes conforme a sensibilidade do jogador; rotineiras só no resumo.
 - Ações com duração: estimativa antes de confirmar; ao confirmar, duração real, resultado e narrativa saem imediatamente, sem esperar tempo real; variação por fatores contextuais.
 - Um único motor temporal para tudo.
-- Permadeath é regra do mundo inteiro, escolhida na criação e imutável. Em mundo Permadeath: um único save ativo, sem saves alternativos nem pontos de restauração, autosave sobrescreve o estado anterior, sem carregar estado anterior nem desfazer progresso. A configuração e a estrutura entram já na Fase 1; efeitos da morte ficam para depois.
+- Permadeath é regra global e permanente do jogo, não escolhida na criação nem alterável pelo jogador. Todos os mundos têm um único save ativo; autosave e salvamento manual sobrescrevem o mesmo registro, sem slots alternativos, rollback ou restauração. Os efeitos da morte ficam para depois.
 - Ação interrompida por evento crítico: é interrompida, o tempo consumido não é devolvido, o progresso parcial é preservado quando aplicável; retomável quando fizer sentido para a atividade, caso contrário termina parcialmente.
 - Detalhes: `GAME_DESIGN.md` 3.1, `ARCHITECTURE.md` 4.1, `ROADMAP.md` Fase 1.
 
@@ -64,7 +64,7 @@
 2. Interrupções e resumo/avanço condicional — concluída.
 3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
 4. Ações com duração e resultado imediato — concluída e integrada na `main`.
-5. Persistência e configurações por mundo — pendente; próxima etapa.
+5. Persistência e configurações por mundo — em desenvolvimento na `feature/persistence-stage-5`.
 6. Interface mínima — pendente.
 
 ## O que falta
@@ -74,7 +74,7 @@
 ## Dependências e dificuldades previstas
 - Atributos, habilidades, necessidades, rotinas e NPCs são das fases 2 e 4: variação de duração na Fase 1 usa fatores plugáveis, sem valores reais, e o avanço até condição/evento tem só a estrutura. Mecânicas inspiradas em RimWorld estão documentadas como design futuro, não implementadas.
 - O alternador do modo observador só aparece na Fase 2, quando houver comportamento autônomo.
-- Permadeath exige trava na camada de salvamento: testar que nenhum caminho do código carrega estado anterior e que a flag não muda após a criação.
+- Permadeath global exige que nenhum mundo possua flag própria e que nenhum caminho de salvamento permita carregar estado anterior.
 - Interrupção crítica no meio de ação: na Fase 1 só há sinais críticos de sistemas de teste; testar com eles.
 - Relógio em tempo real em segundo plano no iOS: pausar ao ocultar o app; testar no iPhone.
 - Determinismo: toda aleatoriedade por seed para testes reproduzíveis.
@@ -91,13 +91,14 @@
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Após integrar etapa 4, avançar para **etapa 5**: persistência e configurações por mundo, com especial atenção à integridade do Permadeath.
+Concluir a etapa 5 verificando persistência em IndexedDB nativo nos navegadores-alvo. A integração do autosave com o ciclo de vida da sessão deve ocorrer junto à etapa 6, quando a interface mínima criar o fluxo de mundo ativo.
 
 ## Registro de execução
+- 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. CI GitHub (lint, testes e build) passou no commit `f8807fb`; Preview Vercel ficou READY. Adicionado controlador de autosave de 5 minutos e salvamento por eventos importantes/manual pela mesma operação; testes do controlador adicionados. Testes de persistência cobrem criação única, sobrescrita do save atual, carregamento, save ausente e identificação de saves corrompidos usando um test double determinístico de IndexedDB. Ainda falta validar em navegador real e integrar o controlador ao ciclo de vida da sessão/interface.
 - 29/11/2026 — PR #2 (etapa 4) integrado por squash merge (`6edc0db`). CI e Preview anteriores passaram; deploy Production da `main` confirmou READY/success. Atualizado este documento para refletir etapa 4 concluída; próxima etapa é persistência (etapa 5).
 - 29/11/2026 — Revisão técnica da etapa 4 corrigiu snapshots de mundo/contexto em previews, vínculo de continuações ao mundo, IDs de continuação consumidos e validação de dados serializáveis/modificadores; ampliados testes para retomadas múltiplas e casos inválidos. CI e Preview remotos passaram no commit `7ad6536`.
 - Fase 0 concluída (deploy Vercel e PWA offline validados no iPhone).
-- 26/11/2026 — Apenas documentação: sistema de tempo, avanço inteligente, interrupções e ações com resultado imediato incorporados; Fase 1 reorganizada; Permadeath como regra do mundo e interrupção de ações aprovados e documentados. Sem alteração de código.
+- 26/11/2026 — Apenas documentação: sistema de tempo, avanço inteligente, interrupções e ações com resultado imediato incorporados; Fase 1 reorganizada; Permadeath como regra global e permanente e interrupção de ações aprovados e documentados. Sem alteração de código.
 - 26/11/2026 — Fase 1, etapa 1 entregue em projeto isolado (28 testes passando); backup em Permadeath decidido (sem cópia).
 - 27/11/2026 — Histórico reporta etapa 1 enviada ao GitHub pelo proprietário e deploy sem erro. Não verificado neste snapshot.
 - 28/11/2026 — Documentação revisada e PDF consolidado (versão 1.1).
@@ -106,3 +107,12 @@ Após integrar etapa 4, avançar para **etapa 5**: persistência e configuraçõ
 - 29/11/2026 — Etapa 3 implementada no domínio: criação de personagem, personalidade inicial determinística, idade/fases derivadas e sinais de aniversário/transição. CI (lint/test/build) e deploy Vercel preview/production no commit `375ff6c` passaram.
 - 29/11/2026 — Etapa 4 implementada na branch `feature/actions-stage-4`; PR #2 aberto. CI remoto e preview Vercel passaram. Documentadas mecânicas futuras inspiradas em RimWorld, sem implementação de gameplay.
 - 29/11/2026 — Criada branch `chore/shared-chat-workflow` para padronizar o trabalho entre os chats do Projeto ORIGINS. Atualizado `doc/DEVELOPMENT_GUIDE.md`, criado `doc/CHATGPT_PROJECT_INSTRUCTIONS.md` com texto para as configurações do Projeto e registrado o fluxo. Alteração documental; aguarda revisão e autorização para merge.
+- 29/11/2026 — Decisão de design: autosave a cada 5 minutos de tempo real durante a sessão ativa, além de salvamentos após acontecimentos importantes. Implementado controlador periódico com prevenção de gravações simultâneas, tratamento de falhas e salvamento manual/event-driven pela mesma operação; testes adicionados. Integração ao ciclo de vida da sessão e testes de IndexedDB continuam pendentes.
+- 29/11/2026 — Etapa 5: testes automatizados da camada de persistência adicionados para criação única, sobrescrita do registro atual, carregamento, inexistência e corrupção; `saveWorld` agora exige que o mundo já exista, evitando criação implícita via autosave. Testes usam test double determinístico e não substituem validação em IndexedDB nativo. A tela atual ainda não possui sessão/mundo ativo, então a integração do controlador fica para a etapa de interface mínima.
+- 29/11/2026 — Verificação da cobertura de persistência: CI GitHub passou em lint, testes e build no commit `689a387`; Vercel Preview do mesmo commit ficou READY. Os testes cobrem operações da camada via test double; a verificação em IndexedDB nativo e a integração do autosave com uma sessão jogável seguem pendentes.
+- 29/11/2026 — Reforçada a integridade da etapa 5: `saveWorld` valida o registro atual antes de sobrescrevê-lo e recusa gravação sobre save corrompido/incompatível; o test double modela commit/abort transacional. Adicionados testes de isolamento entre mundos, proteção contra sobrescrita de save corrompido e preservação do registro após criação duplicada.
+- 29/11/2026 — Tratado caso de ciclo de vida do IndexedDB: abertura bloqueada que conclui tardiamente fecha a conexão para evitar vazamento.
+- 29/11/2026 — CI passou integralmente no commit `859ed74`: `npm ci`, lint, 72 testes e build. Preview Vercel do mesmo commit ficou READY. Isso não substitui teste em IndexedDB nativo de navegador/iOS.
+- 29/11/2026 — Tentativa de validar IndexedDB nativo no runner Node 24 falhou porque o runtime não expõe `indexedDB`; teste experimental removido. Validação real em Safari iOS continua pendente.
+- 29/11/2026 — Criada página temporária de diagnóstico em `/?storage-test=1`, com banco IndexedDB separado (`origins-storage-diagnostic`) para não tocar nos saves reais. A página precisa de deploy e execução manual no iPhone; valida persistência da instalação/navegador, não substitui teste integrado de `worldStore`.
+- 29/11/2026 — Adicionado `netlify.toml` na branch `feature/persistence-stage-5` com build Vite (`npm ci && npm run build`), publicação de `dist`, fallback SPA e cache sem armazenamento para service worker/manifest. Netlify é apenas hospedagem temporária de Preview para validar IndexedDB/PWA no iPhone; Vercel permanece como hospedagem principal. Deploy Netlify ainda depende de conectar o repositório/autorizar a conta Netlify.

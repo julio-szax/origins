@@ -124,8 +124,8 @@ Planejados para expansão integrada:
 ## 12. Morte e continuidade
 - Morte encerra a vida do personagem, não o mundo.
 - Após a morte, jogador pode assumir filho/neto/parente, observar o mundo, controlar outro NPC ou criar novo personagem no mesmo mundo.
-- Permadeath é uma regra de funcionamento do mundo inteiro, não só uma mecânica de morte do personagem. É escolhida na criação do mundo e, se ativada, é imutável: não pode ser desativada ou alterada.
-- Em mundo Permadeath: existe somente um save ativo; não há saves alternativos nem múltiplos pontos de restauração; o autosave periódico sobrescreve o estado anterior; não é possível carregar um estado anterior, desfazer o progresso ou voltar atrás por saves. Os efeitos da morte em si são implementados em fases posteriores.
+- Permadeath é uma regra global e permanente do ORIGINS inteiro, não uma escolha de criação nem uma configuração por mundo. Está sempre ativa e não pode ser alterada pelo jogador.
+- Todos os mundos possuem somente um save atual; autosave e salvamento manual sobrescrevem o mesmo registro. Não há saves alternativos, pontos de restauração, rollback, carregamento de estado anterior ou desfazer progresso. Os efeitos da morte em si são implementados em fases posteriores.
 - A continuidade do mundo permanece possível por outro personagem.
 - Proteção contra manipulação externa de arquivos não é requisito; a regra é não oferecer reversão dentro do jogo.
 
