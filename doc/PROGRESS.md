@@ -42,7 +42,7 @@
 
 ## Decisão de design aprovada (criação e fases de vida)
 - Na criação, o jogador escolhe a fase de vida inicial, não uma data de nascimento nem uma idade arbitrária. A idade inicial é fixa e corresponde ao primeiro ano da fase: recém-nascido (0), primeira infância (2), infância (6), adolescência (12), adulto jovem (18), adulto (30), meia-idade (45) ou idoso (65).
-- A idade continua sendo derivada do calendário e do nascimento; a seleção da fase deverá calcular uma data de nascimento compatível com a data de início do mundo. A interface desse fluxo ainda não foi implementada.
+- A idade continua sendo derivada do calendário e do nascimento. O domínio agora aceita nascimento anterior ao minuto zero do mundo (minutos negativos), necessário para representar personagens que já nasceram antes do início da partida. O fluxo de criação ainda precisa calcular esse nascimento a partir da fase escolhida e da data de início do mundo.
 
 ## Implementado (Fase 1, etapas 1–3 — domínio e motor)
 - `src/types/time.ts` e `src/types/world.ts`: contratos de tempo, mundo, sinais e sistemas de simulação.
