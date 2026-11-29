@@ -91,7 +91,7 @@
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Após integrar etapa 4, avançar para **etapa 5**: persistência e configurações por mundo, com especial atenção à integridade do Permadeath.
+Concluir a etapa 5 verificando persistência em IndexedDB nativo nos navegadores-alvo. A integração do autosave com o ciclo de vida da sessão deve ocorrer junto à etapa 6, quando a interface mínima criar o fluxo de mundo ativo.
 
 ## Registro de execução
 - 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. CI GitHub (lint, testes e build) passou no commit `f8807fb`; Preview Vercel ficou READY. Adicionado controlador de autosave periódico de 5 minutos e salvamento por eventos importantes/manual pela mesma função; testes do controlador adicionados. Testes de persistência cobrem criação única, sobrescrita do save atual, carregamento, save ausente e identificação de registro corrompido usando um test double determinístico de IndexedDB. Ainda falta validar em navegador real e integrar o controlador ao ciclo de vida da sessão/interface.
@@ -112,3 +112,5 @@ Após integrar etapa 4, avançar para **etapa 5**: persistência e configuraçõ
 - 29/11/2026 — Etapa 5: testes automatizados da camada de persistência adicionados para criação única, sobrescrita do registro atual, carregamento, inexistência e corrupção; `saveWorld` agora exige que o mundo já exista, evitando criação implícita via autosave. Testes usam test double determinístico e não substituem validação em IndexedDB nativo. A tela atual ainda não possui sessão/mundo ativo, então a integração do controlador fica para a etapa de interface mínima.
 
 - 29/11/2026 — Verificação da cobertura de persistência: CI GitHub passou em lint, testes e build no commit `689a387`; Vercel Preview do mesmo commit ficou READY. Os testes cobrem operações da camada via test double; a verificação em IndexedDB nativo e a integração do autosave com uma sessão jogável seguem pendentes.
+
+- 29/11/2026 — Reforçada a integridade da etapa 5: `saveWorld` valida o registro atual antes de sobrescrevê-lo e recusa gravação sobre save corrompido/incompatível; o test double agora mantém alterações isoladas por transação e só as confirma em commit, descartando-as em abort. Adicionados testes para isolamento entre mundos, proteção contra sobrescrita de save corrompido e preservação do registro após tentativa de criação duplicada. CI/Preview deste commit ainda aguardam verificação. IndexedDB nativo e integração do autosave à sessão continuam pendentes.
