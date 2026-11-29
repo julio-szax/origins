@@ -70,6 +70,7 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
 
   function makeTransaction(): IDBTransaction {
     let finished = false;
+    let pendingRequests = 0;
     const transaction = {
       error: null as DOMException | null,
       mode: 'readwrite',
@@ -99,13 +100,16 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
 
     function makeObjectStore(): IDBObjectStore {
       const schedule = <T,>(operation: () => T, request: IDBRequest<T>) => {
+        pendingRequests += 1;
         queueMicrotask(() => {
           if (finished) return;
           try {
             (request as unknown as { result: T }).result = operation();
             request.onsuccess?.({} as Event);
-            complete();
+            pendingRequests -= 1;
+            queueMicrotask(() => { if (pendingRequests === 0) complete(); });
           } catch {
+            pendingRequests -= 1;
             transaction.abort();
           }
         });
