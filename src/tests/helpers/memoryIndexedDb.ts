@@ -1,10 +1,3 @@
-type RequestHandlers = {
-  onsuccess: ((event: Event) => void) | null;
-  onerror: ((event: Event) => void) | null;
-  onupgradeneeded: ((event: IDBVersionChangeEvent) => void) | null;
-  onblocked: ((event: Event) => void) | null;
-};
-
 function makeRequest<T>(result?: T): IDBRequest<T> {
   return {
     result: result as T,
@@ -23,7 +16,11 @@ function makeRequest<T>(result?: T): IDBRequest<T> {
 }
 
 /** Small deterministic IndexedDB test double for the methods used by worldStore. */
-export interface MemoryIndexedDbFactory extends IDBFactory {\n  corruptRecord(id: string, value: unknown): void;\n}\n\nexport function createMemoryIndexedDb(): MemoryIndexedDbFactory {
+export interface MemoryIndexedDbFactory extends IDBFactory {
+  corruptRecord(id: string, value: unknown): void;
+}
+
+export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
   const records = new Map<string, unknown>();
   let storeCreated = false;
 
@@ -65,8 +62,6 @@ export interface MemoryIndexedDbFactory extends IDBFactory {\n  corruptRecord(id
       onclose: null,
       onabort: null,
       onerror: null,
-      onemptied: null,
-      onstorage: null,
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
       dispatchEvent: () => true,
@@ -148,5 +143,9 @@ export interface MemoryIndexedDbFactory extends IDBFactory {\n  corruptRecord(id
     return transaction;
   }
 
-  return Object.assign(factory, {\n    corruptRecord: (id: string, value: unknown) => { records.set(id, structuredClone(value)); },\n  }) as unknown as MemoryIndexedDbFactory;
+  return Object.assign(factory, {
+    corruptRecord: (id: string, value: unknown) => {
+      records.set(id, structuredClone(value));
+    },
+  }) as unknown as MemoryIndexedDbFactory;
 }
