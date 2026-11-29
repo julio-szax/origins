@@ -132,3 +132,5 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 
 - 29/11/2026 — CI GitHub run #93, no HEAD `95f7b24`, passou integralmente: `npm ci`, lint, 80 testes e build. O código funcional já havia sido testado pelo jogador no Preview Netlify; o deploy de atualização documental mais recente ainda estava pendente na última consulta. Preview Vercel continua bloqueado pelo limite de builds da conta. PR #5 permanece em rascunho e sem merge.
 - 29/11/2026 — O jogador confirmou que o Preview da Etapa 6 funcionou. Backlog futuro solicitado: histórico consultável de ações e eventos do mundo; opção de aleatorizar o nome do personagem durante a criação. Registrado em `doc/ROADMAP.md`; nenhum desses itens foi implementado nesta etapa.
+
+- 29/11/2026 — PR #5 da Etapa 6 integrado à `main` pelo commit `684fc61270509dcaf7081c6cfa87bdcf6692420a`. A implantação de produção da `main` recebeu status Vercel success. As etapas da Fase 1 estão integradas; a Fase 2 ainda não foi iniciada, conforme orientação do jogador.
