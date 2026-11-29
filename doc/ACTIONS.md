@@ -21,6 +21,7 @@ Implementar o fluxo técnico de ações sem introduzir atributos, habilidades, n
 - A confirmação é a única operação que consome tempo. Preview e cancelamento são sem consequência.
 - O executor nunca altera o calendário diretamente; somente `advanceTime` faz isso.
 - O resultado reporta estimativa, duração real, tempo consumido nesta execução, progresso acumulado, interrupções, resumo e continuação quando aplicável.
+- Contextos de ações e continuações devem ser serializáveis para permitir persistência na etapa 5.
 
 ## Ação neutra de teste
 
