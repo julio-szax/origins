@@ -5,7 +5,7 @@ import type { SimulationSystem, World } from '../types/world';
 const world: World = {
   id: 'test-world',
   currentTimeMinutes: 0,
-  settings: { interruptionSensitivity: 'critical-and-important', permadeath: false },
+  settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
 
 describe('advanceTime', () => {
