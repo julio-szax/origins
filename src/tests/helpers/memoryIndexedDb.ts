@@ -23,7 +23,7 @@ function makeRequest<T>(result?: T): IDBRequest<T> {
 }
 
 /** Small deterministic IndexedDB test double for the methods used by worldStore. */
-export function createMemoryIndexedDb(): IDBFactory {
+export interface MemoryIndexedDbFactory extends IDBFactory {\n  corruptRecord(id: string, value: unknown): void;\n}\n\nexport function createMemoryIndexedDb(): MemoryIndexedDbFactory {
   const records = new Map<string, unknown>();
   let storeCreated = false;
 
@@ -148,5 +148,5 @@ export function createMemoryIndexedDb(): IDBFactory {
     return transaction;
   }
 
-  return factory as unknown as IDBFactory;
+  return Object.assign(factory, {\n    corruptRecord: (id: string, value: unknown) => { records.set(id, structuredClone(value)); },\n  }) as unknown as MemoryIndexedDbFactory;
 }
