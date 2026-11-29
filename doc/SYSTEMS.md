@@ -4,18 +4,18 @@ Este arquivo é um índice compacto. Requisitos completos e princípios globais 
 
 | Sistema | Responsabilidade | Integrações principais |
 |---|---|---|
-| Personagem | Identidade, idade, aparência, atributos, habilidades, personalidade | Saúde, carreira, relações, narrativa |
+| Personagem | Identidade, idade, aparência, atributos, personalidade, aptidões e interesses | Saúde, carreira, relações, narrativa |
 | Tempo | Motor temporal único: relógio, calendário, velocidade, avanço, duração de ações, interrupções | Todos os sistemas |
-| Necessidades | Fome, energia, higiene, diversão, social, banheiro | Humor, saúde, rotina, desempenho |
+| Necessidades | Fome, energia, higiene, diversão, social, banheiro; saturação recreativa e variedade | Humor, saúde, rotina, desempenho |
 | Saúde | Saúde física/mental, doença, lesão, tratamento, envelhecimento | Necessidades, trabalho, relações |
-| Progressão | Atributos, habilidades, experiência e testes | Ações, carreira, eventos |
-| Rotina | Agenda e automação cotidiana | Tempo, necessidades, dinheiro |
-| Educação | Escola, faculdade, cursos, aprendizagem | Habilidades, carreira, finanças |
+| Progressão e aprendizagem | Atributos, aptidões, interesses, habilidades, conhecimento, prática, estudo, atrofia por desuso e reaprendizado | Ações, carreira, educação |
+| Rotina | Agenda, prioridades adaptáveis e automação cotidiana | Tempo, necessidades, dinheiro |
+| Educação | Escola, faculdade, cursos, aprendizagem e desenvolvimento infantil | Habilidades, interesses, carreira, finanças |
 | Carreira | Emprego, desempenho, promoção, demissão | Educação, economia, relações |
 | Economia pessoal | Dinheiro, renda, contas, dívida, crédito, patrimônio | Trabalho, moradia, negócios |
 | Negócios | Operações, equipe, mercado, concorrência, expansão | Economia, NPCs, história |
-| NPCs | Autonomia, planos, decisões e simulação escalável | Todos os sistemas sociais |
-| Relações | Família, amizade, romance, confiança, conflitos | Memória, humor, eventos |
+| NPCs | Autonomia, planos, decisões, personalidade, interesses e simulação escalável | Todos os sistemas sociais |
+| Relações | Família, amizade, romance, confiança, conflitos e rivalidade emergentes | Memória, humor, eventos |
 | Memória | Registro seletivo de acontecimentos relevantes | Relações, decisões, narrativa |
 | Família/gerações | Filhos, criação, herança, envelhecimento | Genética, relações, biografia |
 | Mundo/história | Geografia, leis, cultura, economia e eras históricas | Política, NPCs, notícias |
@@ -40,3 +40,4 @@ Este arquivo é um índice compacto. Requisitos completos e princípios globais 
 - Funcionalidades futuras podem ter interfaces/contratos planejados, mas não devem aparecer como funcionais antes de implementadas.
 - Todo avanço de tempo passa pelo motor temporal; nenhum sistema altera o calendário por conta própria.
 - Sistemas informam acontecimentos relevantes ao mecanismo de interrupção com uma severidade.
+- A progressão deve distinguir prática/competência de conhecimento, interesse e aptidão; sistemas de atrofia, reaprendizado, saturação e desenvolvimento infantil serão integrados sem exigir microgerenciamento.
