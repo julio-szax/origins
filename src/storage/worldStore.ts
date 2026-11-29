@@ -165,10 +165,17 @@ export async function saveWorld(world: World, factory: IDBFactory = indexedDB): 
     const completed = transactionResult(transaction);
     const store = transaction.objectStore(WORLD_STORE);
     const existing = store.get(record.id);
-    let missingWorld = false;
+    let saveFailure: Error | null = null;
     existing.onsuccess = () => {
       if (existing.result === undefined) {
-        missingWorld = true;
+        saveFailure = new Error('Cannot save a world that does not exist.');
+        transaction.abort();
+        return;
+      }
+      try {
+        validateSaveRecord(existing.result, record.id);
+      } catch (error) {
+        saveFailure = new Error('Cannot overwrite an unreadable world save.', { cause: error });
         transaction.abort();
         return;
       }
@@ -177,7 +184,7 @@ export async function saveWorld(world: World, factory: IDBFactory = indexedDB): 
     try {
       await completed;
     } catch (error) {
-      if (missingWorld) throw new Error('Cannot save a world that does not exist.', { cause: error });
+      if (saveFailure) throw saveFailure;
       throw error;
     }
   } finally {
