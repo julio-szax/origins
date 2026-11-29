@@ -117,3 +117,11 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 - Também salvar após acontecimentos importantes; salvamento manual e autosave usam a mesma operação de sobrescrita do único registro do mundo.
 - Não criar snapshots, slots extras ou cópias históricas. Ao encerrar/pausar a sessão, o controlador periódico deve ser parado; o mundo não avança enquanto o app está fechado.
 - A integração do controlador ao ciclo de vida da sessão/interface permanece pendente até existir o fluxo de mundo ativo.
+
+
+### Integridade da persistência (Etapa 5)
+
+- `createWorld` cria o registro inicial usando inserção que falha se o ID já existir.
+- `saveWorld` só sobrescreve um mundo já criado; autosave e salvamento manual não criam mundos implicitamente.
+- Testes automatizados exercitam a camada com um test double determinístico de IndexedDB. A confirmação em IndexedDB nativo e nos navegadores-alvo ainda é uma validação pendente.
+- O controlador de autosave já suporta o intervalo de cinco minutos e salvamentos acionados por eventos, mas a tela atual ainda não mantém um mundo ativo. A conexão ao ciclo de vida da sessão será feita quando a etapa de interface mínima introduzir esse fluxo; não iniciar timers globais na tela inicial.
