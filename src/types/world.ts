@@ -11,6 +11,8 @@ export interface World {
   id: string;
   currentTimeMinutes: number;
   settings: WorldSettings;
+  /** IDs of action continuations already consumed by this world. Persist with the world. */
+  consumedContinuationIds?: string[];
 }
 
 export interface SimulationSystemResult {

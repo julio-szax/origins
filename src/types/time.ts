@@ -27,3 +27,10 @@ export type TimeAdvanceRequest =
   | { type: 'duration'; durationMinutes: number }
   | { type: 'until-time'; targetTimeMinutes: WorldTimeMinutes }
   | { type: 'until-condition'; condition: (world: import('./world').World) => boolean; maxDurationMinutes: number };
+
+export type AdvanceStopReason =
+  | 'duration-complete'
+  | 'target-time-reached'
+  | 'condition-met'
+  | 'max-duration-reached'
+  | 'interruption';

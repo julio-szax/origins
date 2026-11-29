@@ -1,10 +1,10 @@
 # ORIGINS — Documentação do projeto
 
-**Versão:** 1.1 — 28/11/2026  
-**Objetivo:** servir como referência de produto e execução para desenvolver ORIGINS com Claude, preservando decisões já aprovadas e reduzindo consumo de tokens.
+**Versão:** 1.2 — 29/11/2026  
+**Objetivo:** servir como referência de produto e execução para desenvolver ORIGINS com o ChatGPT, preservando decisões já aprovadas e reduzindo consumo de tokens.
 
 ## Como usar esta documentação
-1. Leia `CLAUDE.md` no início de cada sessão.
+1. Leia `DEVELOPMENT_GUIDE.md` no início de cada sessão.
 2. Leia `PROGRESS.md` para identificar a próxima tarefa.
 3. Consulte somente os módulos relevantes à tarefa atual.
 4. Execute uma tarefa pequena por vez, teste e registre o resultado.
@@ -14,17 +14,19 @@
 1. Decisões explícitas do proprietário registradas em `GAME_DESIGN.md` e nos módulos.
 2. Regras técnicas de `ARCHITECTURE.md`.
 3. Sequência e escopo de `ROADMAP.md`.
-4. Instruções operacionais de `CLAUDE.md`.
+4. Instruções operacionais de `DEVELOPMENT_GUIDE.md`.
 
 Se houver conflito entre documentos, não escolha silenciosamente: registre o conflito e peça uma decisão. Não invente decisões de produto.
 
 ## Arquivos
-- `CLAUDE.md`: instruções permanentes para Claude.
+- `DEVELOPMENT_GUIDE.md`: instruções permanentes de desenvolvimento.
 - `GAME_DESIGN.md`: visão, pilares e decisões globais.
 - `SYSTEMS.md`: resumo funcional dos sistemas.
 - `ARCHITECTURE.md`: arquitetura e padrões técnicos.
 - `ROADMAP.md`: fases, entregáveis e critérios de conclusão.
 - `AI_RULES.md`: integração segura e econômica de IA.
+- `CHARACTER.md`: personagem, desenvolvimento, aptidões, interesses e aprendizagem.
+- `ACTIONS.md`: contratos do sistema de ações com duração.
 - `PROGRESS.md`: estado do projeto e próxima tarefa.
 
 ## Princípios

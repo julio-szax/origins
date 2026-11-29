@@ -1,8 +1,8 @@
 # ORIGINS
 
-Simulador de vida sandbox, predominantemente textual e mobile-first, feito para rodar como PWA no iPhone. Estado atual: **Fase 1 em desenvolvimento** (motor temporal e domínio de personagem implementados; interface jogável ainda não existe). O jogo ainda não está disponível.
+Simulador de vida sandbox, predominantemente textual e mobile-first, feito para rodar como PWA no iPhone. Estado atual: **Fase 1 em desenvolvimento** (motor temporal, domínio de personagem e contrato de ações implementados; interface jogável ainda não existe). O jogo ainda não está disponível.
 
-Documentação de produto e regras do projeto: `CLAUDE.md`, `GAME_DESIGN.md`, `ARCHITECTURE.md`, `ROADMAP.md` e demais arquivos do projeto. O estado do desenvolvimento fica em `doc/PROGRESS.md`. O sistema de personagem está documentado em `doc/CHARACTER.md`.
+Documentação de produto e regras do projeto: `doc/DEVELOPMENT_GUIDE.md`, `GAME_DESIGN.md`, `ARCHITECTURE.md`, `ROADMAP.md` e demais arquivos do projeto. O estado do desenvolvimento fica em `doc/PROGRESS.md`. Sistemas de personagem e ações estão documentados em `doc/CHARACTER.md` e `doc/ACTIONS.md`.
 
 ## Requisitos
 - Node.js LTS e npm.

@@ -1,7 +1,7 @@
-# CLAUDE.md — Instruções permanentes
+# DEVELOPMENT_GUIDE.md — Instruções permanentes
 
 ## Missão
-Implementar ORIGINS conforme esta documentação. O proprietário define produto e prioridades; Claude implementa, testa e documenta.
+Implementar ORIGINS conforme esta documentação. O usuário define produto e prioridades. O ChatGPT é responsável por toda a execução técnica: planejamento técnico, implementação, testes, depuração, documentação e acompanhamento do desenvolvimento.
 
 ## Economia de tokens — obrigatório
 - Comece lendo este arquivo e `PROGRESS.md`.
@@ -16,7 +16,7 @@ Implementar ORIGINS conforme esta documentação. O proprietário define produto
 - Prefira dependências pequenas e soluções simples.
 - Rode testes direcionados; rode a suíte completa em marcos relevantes ou quando houver risco transversal.
 - Ao concluir, atualize `PROGRESS.md` com resumo curto, arquivos alterados, testes e próxima tarefa.
-- Se faltar contexto, procure primeiro nos documentos e no código. Pergunte ao proprietário somente se a decisão for de produto ou bloquear a implementação.
+- Se faltar contexto, procure primeiro nos documentos e no código. Pergunte ao usuário somente se a decisão for de produto ou bloquear a implementação.
 
 ## Fluxo obrigatório por tarefa
 1. Identificar a tarefa pendente em `PROGRESS.md`/`ROADMAP.md`.
