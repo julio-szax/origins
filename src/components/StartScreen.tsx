@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { Sprout, ChevronRight, Clock3, Save, Plus, ArrowLeft } from 'lucide-react'
 import { advanceTime } from '../engine/advanceTime'
 import { confirmAction, prepareAction } from '../engine/performAction'
@@ -71,7 +72,9 @@ export function StartScreen() {
   }
 
   useEffect(() => {
-    void refreshWorlds()
+    void listWorlds().then(setWorlds).catch((error: unknown) => {
+      setMessage(error instanceof Error ? error.message : 'Não foi possível carregar os mundos.')
+    })
   }, [])
 
   useEffect(() => {
@@ -84,7 +87,7 @@ export function StartScreen() {
     return () => controller.stop()
   }, [activeWorld?.id])
 
-  async function handleCreateWorld(event: React.FormEvent<HTMLFormElement>) {
+  async function handleCreateWorld(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const name = characterName.trim()
     if (!name) {
