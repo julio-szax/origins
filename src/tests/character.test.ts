@@ -29,7 +29,7 @@ const character: Character = {
 const world: World = {
   id: 'world-1',
   currentTimeMinutes: 0,
-  settings: { interruptionSensitivity: 'critical-and-important', permadeath: false },
+  settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
 
 describe('character creation and validation', () => {
