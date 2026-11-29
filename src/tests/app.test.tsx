@@ -11,7 +11,8 @@ describe('App', () => {
   it('renderiza sem erros e exibe um título principal', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
-    expect(screen.getByText(/O jogo ainda não está disponível/i)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Seus mundos/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Novo mundo/i })).toBeTruthy()
   })
 
   it('abre o diagnóstico isolado quando solicitado pela query string', () => {
