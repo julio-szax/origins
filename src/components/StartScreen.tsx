@@ -10,6 +10,8 @@ import { neutralTestAction } from '../systems/actions/testAction'
 import { createAutosaveController } from '../storage/autosave'
 import { createWorld, listWorlds, loadWorld, saveWorld, type WorldSummary } from '../storage/worldStore'
 import type { LifeStage } from '../types/character'
+import type { PreparedAction } from '../types/action'
+import type { NeutralTestActionContext } from '../systems/actions/testAction'
 import type { World } from '../types/world'
 
 const LIFE_STAGES: { id: LifeStage; label: string; age: number }[] = [
@@ -61,6 +63,7 @@ export function StartScreen() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [actionMessage, setActionMessage] = useState('')
+  const [preparedAction, setPreparedAction] = useState<PreparedAction<NeutralTestActionContext> | null>(null)
   const worldRef = useRef<World | null>(null)
   const activeWorldId = activeWorld?.id
 
@@ -172,17 +175,28 @@ export function StartScreen() {
     }
   }
 
-  async function handleTestAction() {
+  function handlePrepareTestAction() {
     if (!activeWorld) return
     try {
       const prepared = prepareAction(activeWorld, neutralTestAction, { description: 'uma atividade simples' })
+      setPreparedAction(prepared)
+      setActionMessage('')
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Não foi possível preparar a ação.')
+    }
+  }
+
+  async function handleConfirmTestAction() {
+    if (!activeWorld || !preparedAction) return
+    try {
       const systems = activeWorld.playerCharacter && activeWorld.calendarOriginIso
         ? [createAgingSystem(activeWorld.playerCharacter, activeWorld.calendarOriginIso)]
         : []
-      const result = confirmAction(activeWorld, prepared, neutralTestAction, {
+      const result = confirmAction(activeWorld, preparedAction, neutralTestAction, {
         seed: activeWorld.currentTimeMinutes,
         systems,
       })
+      setPreparedAction(null)
       await commitWorld(result.world)
       const events = [...result.interruptions, ...result.summary].map((signal) => signal.message).join(' ')
       setActionMessage([result.narrative, events].filter(Boolean).join(' '))
@@ -243,7 +257,17 @@ export function StartScreen() {
         <section className="game-section">
           <h3>Ações</h3>
           <p className="muted">Experimente o sistema básico de ações com duração.</p>
-          <button className="primary-button" type="button" onClick={() => void handleTestAction()}>Executar ação de teste (30 min)</button>
+          {!preparedAction ? (
+            <button className="primary-button" type="button" onClick={handlePrepareTestAction}>Preparar ação de teste</button>
+          ) : (
+            <div className="action-preview">
+              <p>Esta ação levará aproximadamente {preparedAction.estimatedDurationMinutes} minutos.</p>
+              <div className="advance-actions">
+                <button type="button" onClick={() => setPreparedAction(null)}>Cancelar</button>
+                <button className="primary-button" type="button" onClick={() => void handleConfirmTestAction()}>Confirmar ação</button>
+              </div>
+            </div>
+          )}
           {actionMessage && <p className="feedback" role="status">{actionMessage}</p>}
         </section>
 
