@@ -1,4 +1,6 @@
 import type { World, WorldSettings } from '../types/world';
+import { validateCharacter } from '../systems/character/character';
+import type { Character } from '../types/character';
 import { getDeviceLocalCalendarOriginIso } from '../systems/time/calendar';
 
 const DATABASE_NAME = 'origins-worlds';
@@ -18,6 +20,7 @@ export interface WorldSummary {
   currentTimeMinutes: number;
   savedAt: string;
   readable: boolean;
+  characterName?: string;
 }
 
 export class CorruptWorldSaveError extends Error {
@@ -56,6 +59,13 @@ export function validateWorld(value: unknown): asserts value is World {
     throw new Error('World calendar origin is invalid.');
   }
   validateWorldSettings(value.settings);
+  if (value.playerCharacter !== undefined) {
+    try {
+      validateCharacter(value.playerCharacter as Character);
+    } catch {
+      throw new Error('World player character is invalid.');
+    }
+  }
   if (value.consumedContinuationIds !== undefined) {
     if (!Array.isArray(value.consumedContinuationIds) ||
         value.consumedContinuationIds.some((id) => typeof id !== 'string' || !id.trim()) ||
@@ -154,7 +164,7 @@ function validateSaveRecord(value: unknown, expectedId?: string): WorldSaveRecor
 
 /** Creates a world once. Its ID cannot be used to create another save slot. */
 export async function createWorld(
-  input: { id: string; settings: WorldSettings; initialTimeMinutes?: number; calendarOriginIso?: string },
+  input: { id: string; settings: WorldSettings; initialTimeMinutes?: number; calendarOriginIso?: string; playerCharacter?: Character },
   factory: IDBFactory = indexedDB,
 ): Promise<World> {
   const world: World = {
@@ -162,6 +172,7 @@ export async function createWorld(
     currentTimeMinutes: input.initialTimeMinutes ?? 0,
     calendarOriginIso: input.calendarOriginIso ?? getDeviceLocalCalendarOriginIso(),
     settings: { ...input.settings },
+    ...(input.playerCharacter ? { playerCharacter: JSON.parse(JSON.stringify(input.playerCharacter)) as Character } : {}),
   };
   const record = toSaveRecord(world);
   const database = await openDatabase(factory);
@@ -249,6 +260,7 @@ export async function listWorlds(factory: IDBFactory = indexedDB): Promise<World
           currentTimeMinutes: valid.world.currentTimeMinutes,
           savedAt: valid.savedAt,
           readable: true,
+          ...(valid.world.playerCharacter ? { characterName: valid.world.playerCharacter.name } : {}),
         };
       } catch {
         const id = isRecord(record) && typeof record.id === 'string' ? record.id : 'unknown';
