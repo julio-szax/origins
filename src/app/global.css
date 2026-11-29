@@ -137,3 +137,289 @@ body {
   color: var(--muted);
   font-size: 0.8125rem;
 }
+
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.start--home {
+  justify-content: flex-start;
+  padding-top: max(3rem, calc(2rem + env(safe-area-inset-top, 0px)));
+}
+
+.home-heading,
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-heading {
+  margin: 1rem 0;
+}
+
+.home-heading h2,
+.creation-form h2,
+.game-section h3,
+.character-panel h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+}
+
+.home-heading h2 {
+  font-size: 1.4rem;
+}
+
+.primary-button,
+.advance-actions button {
+  min-height: 2.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.65rem;
+  padding: 0.7rem 1rem;
+  background: var(--accent);
+  color: #17211e;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary-button:disabled,
+.advance-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.create-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.empty-state,
+.muted,
+.world-card small,
+.save-status {
+  color: var(--muted);
+}
+
+.empty-state {
+  padding: 1.25rem;
+  border: 1px dashed rgb(163 171 191 / 35%);
+  border-radius: 0.75rem;
+}
+
+.world-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.world-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(163 171 191 / 25%);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 3%);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.world-card span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.world-card strong {
+  font-weight: 600;
+}
+
+.world-card small {
+  font-size: 0.8rem;
+}
+
+.world-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.creation-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.creation-form h2 {
+  margin: 0.5rem 0;
+  font-size: 1.6rem;
+}
+
+.creation-form label {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.creation-form input,
+.creation-form select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgb(163 171 191 / 35%);
+  border-radius: 0.6rem;
+  background: #242b3d;
+  color: var(--text);
+}
+
+.creation-note {
+  margin: 0.4rem 0 0.7rem;
+  font-size: 0.85rem;
+}
+
+.text-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.text-button {
+  justify-self: start;
+  padding: 0.4rem 0;
+}
+
+.feedback {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgb(143 184 168 / 35%);
+  border-radius: 0.65rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.game-screen {
+  width: min(100%, 42rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(1.2rem + env(safe-area-inset-top, 0px)) calc(1.2rem + env(safe-area-inset-right, 0px))
+    calc(2rem + env(safe-area-inset-bottom, 0px)) calc(1.2rem + env(safe-area-inset-left, 0px));
+}
+
+.game-header {
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.game-header > div {
+  flex: 1;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+}
+
+.icon-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(163 171 191 / 25%);
+  border-radius: 0.65rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.world-clock,
+.character-panel,
+.game-section {
+  padding: 1.1rem;
+  border: 1px solid rgb(163 171 191 / 22%);
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 2%);
+}
+
+.world-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--accent);
+}
+
+.world-clock p {
+  margin: 0;
+  color: var(--text);
+}
+
+.character-panel {
+  margin-top: 0.8rem;
+}
+
+.character-panel h2 {
+  font-size: 1.6rem;
+}
+
+.character-panel > p:last-child {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.game-section {
+  margin-top: 0.8rem;
+}
+
+.game-section h3 {
+  font-size: 1.2rem;
+}
+
+.game-section .muted {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+.advance-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.advance-actions button {
+  padding-inline: 0.4rem;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.save-status {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
