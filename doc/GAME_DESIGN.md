@@ -46,12 +46,20 @@ ORIGINS é um simulador de vida sandbox, predominantemente textual e mobile-firs
 ## 4. Liberdade e desafios
 Sandbox com desafios opcionais. Exemplos: construir uma empresa milionária, formar uma família grande ou alcançar marcos profissionais. Desafios não bloqueiam caminhos nem definem vitória obrigatória.
 
-## 5. Personagem
+## 5. Personagem, aptidão, interesses e desenvolvimento
 - Começa no nascimento e envelhece por fases.
 - Criação manual, aleatória ou parcialmente personalizada.
 - Editor de aparência completo planejado: rosto, cabelo, pele, corpo, altura, peso, detalhes, cicatrizes, tatuagens, acessórios.
 - Personalidade, gostos, desgostos, objetivos, humor e satisfação.
-- Atributos e habilidades são distintos: atributos apoiam capacidades; habilidades melhoram com prática/estudo. Ambos podem evoluir com experiências.
+- **Atributos, aptidão, interesses, habilidades e conhecimento são conceitos distintos:**
+  - **Atributos:** capacidades gerais que influenciam diferentes atividades.
+  - **Aptidão:** facilidade natural ou predisposição para aprender/desempenhar uma área; não determina sucesso nem limita escolhas.
+  - **Interesse/paixão:** quanto a pessoa gosta de uma atividade/área e tende a procurar, praticar ou dedicar atenção a ela. Pode mudar com experiências e idade.
+  - **Habilidade prática:** capacidade de executar uma tarefa adquirida por prática, experiência e treinamento.
+  - **Conhecimento teórico:** compreensão de conceitos, fatos e procedimentos aprendidos por estudo ou experiência.
+- Habilidades melhoram por prática, trabalho, estudo e experiências pertinentes. Aprender pode ser mais rápido ou lento conforme aptidão, interesse, qualidade do ensino, método, experiência, estado físico/mental e ambiente.
+- **Desuso e perda gradual de habilidade:** habilidades práticas podem enferrujar quando não são utilizadas. A perda é gradual, contextual e configurável; níveis altos podem exigir manutenção mais frequente, mas não devem desaparecer abruptamente. Conhecimento teórico tende a ser esquecido mais lentamente do que destreza prática. A experiência anterior facilita reaprender: recuperar habilidade perdida deve, em geral, ser mais rápido do que aprender do zero. Nem toda habilidade decai na mesma velocidade e algumas podem permanecer estáveis por longos períodos.
+- Interesses e paixões podem aumentar motivação, satisfação e tendência a praticar; não garantem competência. Aptidão pode favorecer aprendizagem, sem substituir esforço ou experiência.
 - Humor é estado temporário; felicidade/satisfação representa avaliação mais ampla da vida.
 - Personalidade pode mudar gradualmente com experiências.
 - Genética influencia aparência e predisposições, mas não determina destino; hábitos e experiências também influenciam aparência e envelhecimento.
@@ -59,13 +67,20 @@ Sandbox com desafios opcionais. Exemplos: construir uma empresa milionária, for
 ## 6. Testes de atributos e habilidades
 Usar testes inspirados em RPG somente em ações incertas e relevantes, não em ações triviais. Modelo previsto: atributo + habilidade + rolagem (ex.: d20) + modificadores contra dificuldade. Resultados: falha crítica, falha, sucesso parcial, sucesso e sucesso excepcional. Falta de habilidade não bloqueia automaticamente tentativas possíveis; aumenta riscos e reduz chances. NPCs também usam o sistema.
 
-## 7. Necessidades e saúde
+## 7. Necessidades, humor e saúde
 Necessidades básicas previstas: fome, energia, higiene, diversão, social e banheiro. Baixos níveis afetam desempenho, relações e saúde. Evitar tarefas repetitivas excessivas.
-Saúde física inclui doenças, lesões, tratamentos, acidentes, envelhecimento e expectativa de vida. Saúde mental é sistema separado, com condições possíveis como depressão, ansiedade, estresse crônico, burnout e trauma; condições não determinam automaticamente uma vida infeliz e podem ser influenciadas por tratamento, apoio, escolhas e contexto.
+- Necessidades e estado emocional devem reagir ao contexto, às atividades, ambiente, rotina, relações, acontecimentos e traços da personalidade; não serem somente barras isoladas.
+- Humor é variável de curto prazo e pode reagir a acontecimentos, condições e necessidades. Satisfação/felicidade representa uma avaliação mais abrangente e persistente da vida.
+- Atividades recreativas podem perder rendimento de satisfação quando repetidas excessivamente em curto período (saturação/variedade), incentivando diversidade sem proibir repetição nem impor um catálogo obrigatório.
+- Saúde física inclui doenças, lesões, tratamentos, acidentes, envelhecimento e expectativa de vida. Lesões e doenças podem limitar temporariamente ou de forma duradoura atividades e desempenho, com recuperação, tratamento e sequelas proporcionais.
+- Saúde mental é sistema separado, com condições possíveis como depressão, ansiedade, estresse crônico, burnout e trauma; condições não determinam automaticamente uma vida infeliz e podem ser influenciadas por tratamento, apoio, escolhas e contexto.
 
-## 8. NPCs e sociedade
-- Autonomia completa como objetivo de design: NPCs têm personalidade, atributos, habilidades, necessidades, humor, objetivos, carreira, finanças, relações e memória.
+## 8. NPCs, personalidade e sociedade
+- Autonomia completa como objetivo de design: NPCs têm personalidade, atributos, aptidões, interesses, habilidades, necessidades, humor, objetivos, carreira, finanças, relações e memória.
 - Comportamento profundo: planejam, aprendem, mudam de opinião, cometem erros, criam estratégias e surpreendem.
+- Traços de personalidade devem influenciar preferências, decisões, hábitos, reações, socialização, disciplina, tolerância a riscos e forma de lidar com acontecimentos; não devem ser determinísticos ou reduzir personagens a estereótipos.
+- Rotinas e prioridades devem ser contextualizadas e adaptáveis. Agenda, compromissos, necessidades, objetivos, urgências, preferências e eventos competem por prioridade; NPCs podem reorganizar planos e também falhar, procrastinar ou agir de forma inconsistente com seus objetivos.
+- **Relacionamentos emergentes:** amizade, romance, confiança, respeito, intimidade, ressentimento, rivalidade, conflitos e vínculos familiares crescem ou diminuem por experiências compartilhadas, interações, compatibilidade, comportamento, memória, expectativas e contexto. Relações não são instantâneas nem determinadas apenas por um valor numérico; histórico e percepção de cada indivíduo importam.
 - Ecossistema social completo: NPCs podem criar negócios, organizações, movimentos, eventos, alianças, conflitos e mudanças comunitárias.
 - Memórias de eventos importantes influenciam relações e decisões futuras; usar relevância e resumos para controlar volume.
 - População escalável: NPCs próximos/importantes recebem simulação detalhada; conhecidos recebem simulação intermediária; distantes continuam existindo e evoluindo por processos otimizados; população geral pode ser agregada para tendências econômicas e sociais. Otimização não deve contradizer a autonomia percebida.
@@ -84,7 +99,7 @@ Saúde física inclui doenças, lesões, tratamentos, acidentes, envelhecimento 
 
 ## 10. Sistemas de vida e sociedade
 Planejados para expansão integrada:
-- Educação: escola, faculdade, cursos, especialização e aprendizagem independente; custos, tempo, habilidades e oportunidades.
+- Educação: escola, faculdade, cursos, especialização e aprendizagem independente; custos, tempo, habilidades e oportunidades. Aprendizagem infantil e adolescente contribui para desenvolvimento de aptidões, interesses, hábitos e habilidades, com influência de ambiente, oportunidades e experiências, sem destino predeterminado.
 - Carreira: profissões distintas, requisitos, desempenho, promoção, demissão, mudança e rotinas.
 - Economia pessoal: renda, despesas, contas, aluguel, dívidas, crédito, poupança, investimentos, patrimônio e herança.
 - Negócios avançados: fundar, operar, contratar, salários, preços, estoque, fornecedores, produção, qualidade, concorrência, expansão, crise, falência e venda. Formatos: negócio individual, grupos, holding, sociedade, franquia, multinacional e conglomerado. Separar propriedade e administração; permitir gestores.
@@ -98,7 +113,7 @@ Planejados para expansão integrada:
 ## 11. Narrativa e ações
 - Eventos contextuais derivados de estado do mundo, histórico, personalidade, relações, local, carreira e finanças.
 - Eventos rotineiros são curtos; situações importantes recebem cenas e diálogos detalhados.
-- Escolhas consideram contexto, personalidade, história, atributos e habilidades.
+- Escolhas consideram contexto, personalidade, história, atributos, aptidões, interesses e habilidades.
 - Ação livre por texto deve ficar acessível por botão permanente.
 - Fluxo obrigatório: IA interpreta intenção > mostra ação entendida, custo/risco previsível e possíveis limites > jogador confirma/edita/cancela > motor valida e executa > IA pode narrar o resultado.
 - Cancelar não consome tempo, dinheiro ou recursos.
