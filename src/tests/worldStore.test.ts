@@ -98,11 +98,16 @@ describe('IndexedDB world persistence', () => {
     const summary = await listWorlds(database);
     expect(summary[0]?.readable).toBe(true);
 
-    // Corruption is injected into the test double's persisted record through its internal map.
-    // The production API intentionally exposes no repair/restore operation.
     const corruptDatabase = createMemoryIndexedDb();
-    const raw = await createWorld({ id: 'corrupt-world', settings: validWorld.settings }, corruptDatabase);
-    expect(raw.id).toBe('corrupt-world');
-    await expect(loadWorld('missing', corruptDatabase)).resolves.toBeNull();
+    corruptDatabase.corruptRecord('corrupt-world', {
+      id: 'corrupt-world',
+      schemaVersion: 999,
+      savedAt: new Date().toISOString(),
+      world: { ...validWorld, id: 'corrupt-world' },
+    });
+    await expect(listWorlds(corruptDatabase)).resolves.toEqual([{
+      id: 'corrupt-world', currentTimeMinutes: 0, savedAt: '', readable: false,
+    }]);
+    await expect(loadWorld('corrupt-world', corruptDatabase)).rejects.toBeInstanceOf(CorruptWorldSaveError);
   });
 });
