@@ -175,6 +175,7 @@ describe('action interruption and continuation', () => {
       estimatedDurationMinutes: 20,
       actualDurationMinutes: 20,
       elapsedMinutes: 20,
+      variationReasons: [],
     };
     const result = resumeAction(world, continuation, action);
     expect(result.status).toBe('completed');
