@@ -70,3 +70,70 @@ body {
   color: var(--muted);
   font-size: 0.9375rem;
 }
+
+
+.storage-test__eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.storage-test__heading {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.storage-test__steps {
+  margin: 1rem 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.storage-test__steps p {
+  margin: 0 0 0.75rem;
+}
+
+.storage-test__actions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.storage-test__actions button {
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.storage-test__actions button:first-child {
+  background: var(--accent);
+  color: #17211e;
+}
+
+.storage-test__actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.storage-test__status {
+  min-height: 4rem;
+  padding: 1rem;
+  border: 1px solid rgb(163 171 191 / 30%);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.storage-test__note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
