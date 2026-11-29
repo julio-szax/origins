@@ -107,7 +107,7 @@ describe('action preparation and confirmation', () => {
   it('rejects stale previews if time or other world data changed', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const laterWorld = { ...world, currentTimeMinutes: 121 };
-    const changedWorldAtSameTime = { ...world, settings: { ...world.settings, difficultyPreset: 'realistic' } };
+    const changedWorldAtSameTime = { ...world, settings: { ...world.settings, difficultyPreset: 'realistic' as const } };
     expect(() => confirmAction(laterWorld, prepared, action)).toThrow(/stale/i);
     expect(() => confirmAction(changedWorldAtSameTime, prepared, action)).toThrow(/stale/i);
   });
