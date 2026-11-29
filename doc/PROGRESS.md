@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
-**Última atualização:** 28/11/2026
-**Fase atual:** Fase 0 concluída. Fase 1 em andamento: etapa 1 integrada ao repositório (push feito; deploy na Vercel sem erro, site normal); etapa 2 iniciada, **ainda não entregue**.
+**Última atualização:** 29/11/2026
+**Fase atual:** Fase 0 concluída. Fase 1: etapas 1 e 2 reconstruídas na estrutura principal do repositório; validação automatizada completa ainda pendente.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub privado `origins`.
@@ -29,11 +29,14 @@
 - Ação interrompida por evento crítico: é interrompida, o tempo consumido não é devolvido, o progresso parcial é preservado quando aplicável; retomável quando fizer sentido para a atividade, caso contrário termina parcialmente.
 - Detalhes: `GAME_DESIGN.md` 3.1, `ARCHITECTURE.md` 4.1, `ROADMAP.md` Fase 1.
 
-## Implementado (Fase 1, etapa 1 — integrada; build na Vercel OK)
-- Pasta `fase1-etapa1/src/` com: `types/time.ts`, `types/world.ts`, `systems/time/calendar.ts`, `engine/advanceTime.ts`, `tests/calendar.test.ts`, `tests/advanceTime.test.ts`.
-- Cobre: tipos `World`, `Character` (mínimo), `Calendar`, `Settings` (só `permadeath`), calendário em minutos inteiros, `advanceTime` (duração fixa e até data/hora) em passos de até 60 min, contrato de sistemas registrados.
-- Testes: 28 passaram e `tsc --noEmit` sem erros, em projeto isolado (TypeScript estrito, Vitest). Push feito e deploy na Vercel sem erros, com o site normal (informado pelo proprietário). Testes (`vitest`) e lint ainda não confirmados no repositório `origins`.
-- Fora desta etapa: interrupções e resumo (etapa 2), relógio em tempo real com velocidades (etapa 6).
+## Implementado (Fase 1, etapas 1 e 2 — código integrado; validação remota pendente)
+- `src/types/time.ts` e `src/types/world.ts`: contratos de tempo, mundo, sinais e sistemas de simulação.
+- `src/systems/time/calendar.ts`: conversão UTC entre minutos do mundo e data/hora.
+- `src/engine/advanceTime.ts`: avanço por duração, até data/hora e até condição com limite; passos configuráveis (padrão 60 min); sistemas executados em ordem; sinais críticos sempre interrompem, importantes conforme configuração e rotineiros/não bloqueantes vão ao resumo.
+- Testes Vitest em `src/tests/calendar.test.ts` e `src/tests/advanceTime.test.ts` cobrindo calendário, avanços, condições, limites, severidades, ordem dos sistemas e validação.
+- Validação local parcial: TypeScript global 5.8.3 compilou módulos e testes (com declaração temporária de Vitest); 17 testes foram executados em harness temporário compatível com as assertions e passaram. Vitest oficial, ESLint e build não executados porque `npm ci` não concluiu e o ambiente não tem acesso ao registry npm.
+- Código da etapa 1 citado em registros anteriores não estava presente no repositório nem nos arquivos disponíveis; as etapas 1 e 2 foram reconstruídas diretamente em `src/`.
+- Deploy Vercel não verificado: integração não retornou equipes/projetos.
 
 ## Fase 1 — nova organização (6 etapas; detalhes no ROADMAP)
 1. Tipos base e motor temporal único.
@@ -43,13 +46,13 @@
 5. Persistência e configurações por mundo.
 6. Interface mínima.
 
-## Em andamento (Fase 1, etapa 2 — NÃO entregue, NÃO testada)
-- Código inicial escrito apenas em projeto isolado (sinais com severidade, sensibilidade de interrupção, resumo do período, avanço até condição); sem testes ainda. Não considerar implementada.
-- Interpretações provisórias adotadas nesse código, a confirmar na entrega: sensibilidade com dois níveis (só críticas, ou críticas e importantes); interrupção vale ao fim do passo de simulação (precisão de até 60 min); avanço até condição exige um limite máximo de minutos; "até evento/compromisso" fica pendente até existirem sistemas que o gerem.
-- Muda o contrato dos sistemas da etapa 1 (passam a devolver o mundo e os sinais); os testes da etapa 1 serão ajustados na entrega.
+## Comportamento implementado (etapa 2)
+- Sensibilidade de interrupção com dois níveis: somente críticas, ou críticas e importantes.
+- Sinais são avaliados após cada passo de simulação; a precisão padrão é de até 60 minutos, configurável por chamada.
+- Avanço até condição usa limite máximo obrigatório. Avanço até evento/compromisso fica pendente até sistemas que gerem esses eventos existirem.
 
 ## O que falta
-Confirmar testes e lint da etapa 1 no repositório; terminar e entregar a etapa 2; etapas 3 a 6 da Fase 1; fases 2 a 8.
+Confirmar o CI remoto das etapas 1–2 (lint, testes e build). Depois, etapas 3 a 6 da Fase 1 e fases 2 a 8.
 
 ## Dependências e dificuldades previstas
 - Atributos, habilidades, necessidades, rotinas e NPCs são das fases 2 e 4: na Fase 1 a variação de duração usa fatores plugáveis, sem valores reais, e o avanço até condição/evento tem só a estrutura. Gatilhos de sistemas futuros ficam pendentes.
@@ -68,14 +71,15 @@ Confirmar testes e lint da etapa 1 no repositório; terminar e entregar a etapa 
 Nenhum registrado.
 
 ## Git / sincronização
-Não verificável pelo Claude (sem acesso ao repositório). Código da etapa 1: push já feito pelo proprietário. Pendente de commit/push: os arquivos de documentação atualizados em 28/11/2026 (conferir com `git status -sb`).
+GitHub está conectado e permite leitura e escrita direta. CI foi adicionado para validar lint, testes e build com Node 24. Deploy Vercel não foi verificado porque a integração não retornou equipes/projetos conectados.
 
 ## Próxima tarefa recomendada
-Terminar a **etapa 2** (interrupções e resumo): escrever os testes, ajustar os testes da etapa 1 ao novo contrato e entregar com roteiro de teste e título de commit. Em paralelo, o proprietário roda `npx vitest run` e `npm run lint` no repositório para confirmar a etapa 1.
+Avançar para a **etapa 3**: personagem, envelhecimento e personalidade inicial, com idade derivada do calendário e envelhecimento como primeiro sistema a publicar sinais de interrupção. Confirmar primeiro o CI das etapas 1–2.
 
 ## Registro de execução
 - Fase 0 concluída (deploy Vercel e PWA offline validados no iPhone).
 - 26/11/2026 — Apenas documentação: sistema de tempo, avanço inteligente, interrupções e ações com resultado imediato incorporados; Fase 1 reorganizada; Permadeath como regra do mundo e interrupção de ações aprovados e documentados. Sem alteração de código.
 - 26/11/2026 — Fase 1, etapa 1 entregue em projeto isolado (28 testes passando); backup em Permadeath decidido (sem cópia).
-- 27/11/2026 — Etapa 1 enviada ao GitHub pelo proprietário; deploy na Vercel sem erro e site normal.
-- 28/11/2026 — Documentação revisada e PDF consolidado regenerado (versão 1.1). Etapa 2 iniciada em projeto isolado, sem entrega.
+- 27/11/2026 — Histórico reporta etapa 1 enviada ao GitHub pelo proprietário e deploy sem erro. Não verificado neste snapshot.
+- 28/11/2026 — Documentação revisada e PDF consolidado (versão 1.1).
+- 29/11/2026 — Conferência do repositório identificou código das etapas 1–2 ausente. Reconstruídas na estrutura principal; adicionados testes e workflow de CI. Validação local parcial por indisponibilidade do registry npm.
