@@ -150,14 +150,14 @@ function addCalendarMonths(date: Date, months: number): Date {
 
 export function getLifeStage(ageYears: number): LifeStage {
   if (!Number.isInteger(ageYears) || ageYears < 0) throw new Error('Age must be a non-negative integer.');
-  if (ageYears < 1) return 'infant';
-  if (ageYears < 4) return 'toddler';
-  if (ageYears < 13) return 'child';
+  if (ageYears < 2) return 'newborn';
+  if (ageYears < 6) return 'early-childhood';
+  if (ageYears < 12) return 'child';
   if (ageYears < 18) return 'adolescent';
   if (ageYears < 30) return 'young-adult';
-  if (ageYears < 60) return 'adult';
-  if (ageYears < 75) return 'senior';
-  return 'elder';
+  if (ageYears < 45) return 'adult';
+  if (ageYears < 65) return 'middle-age';
+  return 'senior';
 }
 
 export function getAgeAtTime(
