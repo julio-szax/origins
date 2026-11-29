@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 1; etapas 1–4 integradas na `main`; etapa 5 (persistência e configurações por mundo) em desenvolvimento na branch `feature/persistence-stage-5`.
+**Fase atual:** Fase 1, etapa 6 (interface mínima), em desenvolvimento na branch `feature/ui-stage-6`. Etapas 1–5 integradas na `main`; persistência em IndexedDB nativo validada manualmente no Safari/iPhone com a página diagnóstica.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -64,11 +64,11 @@
 2. Interrupções e resumo/avanço condicional — concluída.
 3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
 4. Ações com duração e resultado imediato — concluída e integrada na `main`.
-5. Persistência e configurações por mundo — em desenvolvimento na `feature/persistence-stage-5`.
+5. Persistência e configurações por mundo — concluída e integrada na `main`; IndexedDB nativo validado manualmente no Safari/iPhone pela página diagnóstica. A integração do autosave ao ciclo de vida da sessão permanece no escopo da etapa 6.
 6. Interface mínima — pendente.
 
 ## O que falta
-- Etapas 5–6 da Fase 1.
+- Etapa 6 da Fase 1.
 - Fases 2–8.
 
 ## Dependências e dificuldades previstas
@@ -91,7 +91,7 @@
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Concluir a etapa 5 verificando persistência em IndexedDB nativo nos navegadores-alvo. A integração do autosave com o ciclo de vida da sessão deve ocorrer junto à etapa 6, quando a interface mínima criar o fluxo de mundo ativo.
+Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de jogo e fluxo de sessão, integrando a persistência e o controlador de autosave ao ciclo de vida do mundo ativo.
 
 ## Registro de execução
 - 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. CI GitHub (lint, testes e build) passou no commit `f8807fb`; Preview Vercel ficou READY. Adicionado controlador de autosave de 5 minutos e salvamento por eventos importantes/manual pela mesma operação; testes do controlador adicionados. Testes de persistência cobrem criação única, sobrescrita do save atual, carregamento, save ausente e identificação de saves corrompidos usando um test double determinístico de IndexedDB. Ainda falta validar em navegador real e integrar o controlador ao ciclo de vida da sessão/interface.
@@ -113,6 +113,8 @@ Concluir a etapa 5 verificando persistência em IndexedDB nativo nos navegadores
 - 29/11/2026 — Reforçada a integridade da etapa 5: `saveWorld` valida o registro atual antes de sobrescrevê-lo e recusa gravação sobre save corrompido/incompatível; o test double modela commit/abort transacional. Adicionados testes de isolamento entre mundos, proteção contra sobrescrita de save corrompido e preservação do registro após criação duplicada.
 - 29/11/2026 — Tratado caso de ciclo de vida do IndexedDB: abertura bloqueada que conclui tardiamente fecha a conexão para evitar vazamento.
 - 29/11/2026 — CI passou integralmente no commit `859ed74`: `npm ci`, lint, 72 testes e build. Preview Vercel do mesmo commit ficou READY. Isso não substitui teste em IndexedDB nativo de navegador/iOS.
-- 29/11/2026 — Tentativa de validar IndexedDB nativo no runner Node 24 falhou porque o runtime não expõe `indexedDB`; teste experimental removido. Validação real em Safari iOS continua pendente.
+- 29/11/2026 — Tentativa de validar IndexedDB nativo no runner Node 24 falhou porque o runtime não expõe `indexedDB`; teste experimental removido. Em seguida, a página diagnóstica separada foi executada manualmente no Safari/iPhone: o registro permaneceu após fechar completamente e reabrir o app. Isso confirma persistência do IndexedDB no navegador/instalação, mas não substitui testes integrados de `worldStore`.
 - 29/11/2026 — Criada página temporária de diagnóstico em `/?storage-test=1`, com banco IndexedDB separado (`origins-storage-diagnostic`) para não tocar nos saves reais. A página precisa de deploy e execução manual no iPhone; valida persistência da instalação/navegador, não substitui teste integrado de `worldStore`.
-- 29/11/2026 — Adicionado `netlify.toml` na branch `feature/persistence-stage-5` com build Vite (`npm ci && npm run build`), publicação de `dist`, fallback SPA e cache sem armazenamento para service worker/manifest. Netlify é apenas hospedagem temporária de Preview para validar IndexedDB/PWA no iPhone; Vercel permanece como hospedagem principal. Deploy Netlify ainda depende de conectar o repositório/autorizar a conta Netlify.
+- 29/11/2026 — Adicionado `netlify.toml` na branch `feature/persistence-stage-5` com build Vite (`npm ci && npm run build`), publicação de `dist`, fallback SPA e cache sem armazenamento para service worker/manifest. Netlify é apenas hospedagem temporária de Preview para validar IndexedDB/PWA no iPhone; Vercel permanece como hospedagem principal.
+- 29/11/2026 — PR #4 da etapa 5 integrado à `main` pelo commit `11116420d1fc9d9a0135eaebed40f6a37f91a51f`. O usuário confirmou que o teste manual no Safari/iPhone passou: após gravar o registro diagnóstico, fechar completamente e reabrir o app, o registro continuou disponível. A validação cobre a persistência do IndexedDB do navegador; a integração do autosave à sessão jogável será feita na etapa 6.
+- 29/11/2026 — Iniciada a etapa 6 na branch `feature/ui-stage-6`, criada a partir da `main` atualizada.
