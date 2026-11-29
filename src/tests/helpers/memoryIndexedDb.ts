@@ -160,11 +160,14 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
     return transaction;
   }
 
-  return Object.assign(factory, {
+  const testFactory = Object.assign(factory, {
     corruptRecord: (id: string, value: unknown) => {
       records.set(id, structuredClone(value));
     },
     blockNextOpen: () => { blockNextOpen = true; },
-    get closedConnections() { return closedConnections; },
-  }) as unknown as MemoryIndexedDbFactory;
+  });
+  Object.defineProperty(testFactory, 'closedConnections', {
+    get: () => closedConnections,
+  });
+  return testFactory as unknown as MemoryIndexedDbFactory;
 }
