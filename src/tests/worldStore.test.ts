@@ -81,6 +81,34 @@ describe('IndexedDB world persistence', () => {
     }, database)).rejects.toBeTruthy();
   });
 
+  it('persists the player character with the world and exposes its name in the world list', async () => {
+    const database = createMemoryIndexedDb();
+    const playerCharacter = {
+      id: 'character-1',
+      name: 'Alex',
+      birthTimeMinutes: -525600,
+      creationMode: 'random' as const,
+      personality: {
+        openness: 50,
+        conscientiousness: 50,
+        extraversion: 50,
+        agreeableness: 50,
+        emotionalStability: 50,
+      },
+    };
+    await createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+      calendarOriginIso: validWorld.calendarOriginIso,
+      playerCharacter,
+    }, database);
+
+    await expect(loadWorld(validWorld.id, database)).resolves.toMatchObject({ playerCharacter });
+    await expect(listWorlds(database)).resolves.toMatchObject([
+      { id: validWorld.id, readable: true, characterName: 'Alex' },
+    ]);
+  });
+
   it('overwrites the current save and loads only its latest state', async () => {
     const database = createMemoryIndexedDb();
     await createWorld({ id: validWorld.id, settings: validWorld.settings }, database);
