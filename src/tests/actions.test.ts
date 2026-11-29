@@ -74,6 +74,17 @@ describe('action preparation and confirmation', () => {
     expect(result.variationReasons).toEqual(['Extra preparation']);
   });
 
+  it('combines multiple modifiers and their reasons', () => {
+    const modifiers: ActionDurationModifier<Context>[] = [
+      { id: 'slower', apply: () => ({ multiplier: 1.5, reason: 'Slower pace' }) },
+      { id: 'faster', apply: () => ({ multiplier: 0.5, reason: 'Efficient work' }) },
+    ];
+    const modifiedAction = { ...action, durationModifiers: modifiers };
+    const result = confirmAction(world, prepareAction(world, modifiedAction, { task: 'study' }), modifiedAction);
+    expect(result.actualDurationMinutes).toBe(15);
+    expect(result.variationReasons).toEqual(['Slower pace', 'Efficient work']);
+  });
+
   it('finishes and returns the immediate result after advancing the world', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const result = confirmAction(world, prepared, action);
@@ -93,21 +104,56 @@ describe('action preparation and confirmation', () => {
     expect(result.narrative).toContain('concluída');
   });
 
-  it('rejects a stale preview if world time changed before confirmation', () => {
+  it('rejects stale previews if time or other world data changed', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const laterWorld = { ...world, currentTimeMinutes: 121 };
-    expect(() => confirmAction(laterWorld, prepared, action)).toThrow();
+    const changedWorldAtSameTime = { ...world, settings: { ...world.settings, permadeath: true } };
+    expect(() => confirmAction(laterWorld, prepared, action)).toThrow(/stale/i);
+    expect(() => confirmAction(changedWorldAtSameTime, prepared, action)).toThrow(/stale/i);
   });
 
-  it('rejects invalid estimates and duration multipliers', () => {
+  it('rejects context mutation after preparation', () => {
+    const prepared = prepareAction(world, action, { task: 'study' });
+    prepared.context.task = 'different task';
+    expect(() => confirmAction(world, prepared, action)).toThrow(/context changed/i);
+  });
+
+  it('rejects non-JSON contexts during preparation', () => {
+    const invalidContext = { task: undefined } as unknown as Context;
+    expect(() => prepareAction(world, action, invalidContext)).toThrow(/JSON-serializable/i);
+  });
+
+  it('rejects invalid estimates and duration modifiers including NaN and Infinity', () => {
     const invalidAction = { ...action, estimateDurationMinutes: () => 0 };
     expect(() => prepareAction(world, invalidAction, { task: 'study' })).toThrow();
-    const invalidModifier: ActionDurationModifier<Context> = {
-      id: 'invalid-factor',
-      apply: () => ({ multiplier: 0 }),
-    };
-    const prepared = prepareAction(world, action, { task: 'study' });
-    expect(() => confirmAction(world, prepared, { ...action, durationModifiers: [invalidModifier] })).toThrow();
+
+    for (const multiplier of [0, -1, NaN, Infinity, -Infinity]) {
+      const invalidModifier: ActionDurationModifier<Context> = {
+        id: 'invalid-factor',
+        apply: () => ({ multiplier }),
+      };
+      const modifiedAction = { ...action, durationModifiers: [invalidModifier] };
+      const prepared = prepareAction(world, modifiedAction, { task: 'study' });
+      expect(() => confirmAction(world, prepared, modifiedAction)).toThrow();
+    }
+  });
+
+  it('rejects overflow from combined duration modifiers', () => {
+    const modifiers: ActionDurationModifier<Context>[] = [
+      { id: 'huge-a', apply: () => ({ multiplier: Number.MAX_VALUE }) },
+      { id: 'huge-b', apply: () => ({ multiplier: Number.MAX_VALUE }) },
+    ];
+    const modifiedAction = { ...action, durationModifiers: modifiers };
+    const prepared = prepareAction(world, modifiedAction, { task: 'study' });
+    expect(() => confirmAction(world, prepared, modifiedAction)).toThrow(/combined duration/i);
+  });
+
+  it('supports an action with a minimum duration of one minute', () => {
+    const oneMinuteAction = { ...action, estimateDurationMinutes: () => 1 };
+    const result = confirmAction(world, prepareAction(world, oneMinuteAction, { task: 'brief' }), oneMinuteAction);
+    expect(result.actualDurationMinutes).toBe(1);
+    expect(result.advancedMinutes).toBe(1);
+    expect(result.world.currentTimeMinutes).toBe(121);
   });
 
   it('cancels without advancing time or applying an outcome', () => {
@@ -154,6 +200,8 @@ describe('action interruption and continuation', () => {
     expect(result.progressFraction).toBe(0.5);
     expect(result.continuation?.elapsedMinutes).toBe(10);
     expect(result.continuation?.seed).toBe('keep-seed');
+    expect(result.continuation?.worldId).toBe(world.id);
+    expect(result.continuation?.continuationId).toBeTruthy();
     expect(result.outcome?.completed).toBe(false);
     expect(result.interruptions[0]?.severity).toBe('critical');
   });
@@ -176,6 +224,71 @@ describe('action interruption and continuation', () => {
     expect(resumed.outcome?.completed).toBe(true);
   });
 
+  it('rejects a continuation belonging to another world', () => {
+    const first = confirmAction(world, prepareAction(world, action, { task: 'study' }), action, {
+      systems: [interruptionAtStart],
+      stepMinutes: 10,
+    });
+    const otherWorld: World = { ...first.world, id: 'another-world' };
+    expect(() => resumeAction(otherWorld, first.continuation as ActionContinuation<Context>, action)).toThrow(/different world/i);
+  });
+
+  it('rejects reuse of a continuation after its returned world records consumption', () => {
+    const first = confirmAction(world, prepareAction(world, action, { task: 'study' }), action, {
+      systems: [interruptionAtStart],
+      stepMinutes: 10,
+    });
+    const token = first.continuation as ActionContinuation<Context>;
+    const resumed = resumeAction(first.world, token, action);
+    expect(resumed.world.consumedContinuationIds).toContain(token.continuationId);
+    expect(() => resumeAction(resumed.world, token, action)).toThrow(/already been consumed/i);
+  });
+
+  it('handles multiple interruptions and resumes without double-counting time', () => {
+    const longAction: ActionDefinition<Context, Outcome> = { ...action, estimateDurationMinutes: () => 120 };
+    const firstInterruption: SimulationSystem = {
+      id: 'interrupt-first',
+      simulate: ({ world: current, interval }) => ({
+        world: current,
+        signals: interval.startTimeMinutes === 120
+          ? [{ severity: 'critical', message: 'First stop', source: 'test' }]
+          : undefined,
+      }),
+    };
+    const secondInterruption: SimulationSystem = {
+      id: 'interrupt-second',
+      simulate: ({ world: current, interval }) => ({
+        world: current,
+        signals: interval.startTimeMinutes === 150
+          ? [{ severity: 'critical', message: 'Second stop', source: 'test' }]
+          : undefined,
+      }),
+    };
+    const first = confirmAction(world, prepareAction(world, longAction, { task: 'long study' }), longAction, {
+      systems: [firstInterruption],
+      stepMinutes: 30,
+      seed: 'same-seed',
+    });
+    expect(first.advancedMinutes).toBe(30);
+    const second = resumeAction(first.world, first.continuation as ActionContinuation<Context>, longAction, {
+      systems: [secondInterruption],
+      stepMinutes: 20,
+    });
+    expect(second.status).toBe('interrupted');
+    expect(second.advancedMinutes).toBe(20);
+    expect(second.elapsedMinutes).toBe(50);
+    const third = resumeAction(second.world, second.continuation as ActionContinuation<Context>, longAction, {
+      stepMinutes: 70,
+    });
+    expect(third.status).toBe('completed');
+    expect(third.advancedMinutes).toBe(70);
+    expect(third.elapsedMinutes).toBe(120);
+    expect(third.actualDurationMinutes).toBe(120);
+    expect(third.world.currentTimeMinutes).toBe(240);
+    expect(first.continuation?.seed).toBe('same-seed');
+    expect(second.continuation?.seed).toBe('same-seed');
+  });
+
   it('returns partial status for an interrupted action that cannot resume', () => {
     const nonResumable = { ...action, resumable: false };
     const prepared = prepareAction(world, nonResumable, { task: 'study' });
@@ -188,18 +301,22 @@ describe('action interruption and continuation', () => {
     expect(result.continuation).toBeUndefined();
   });
 
-  it('validates continuation ownership', () => {
+  it('validates continuation ownership and required fields', () => {
     const prepared = prepareAction(world, action, { task: 'study' });
     const first = confirmAction(world, prepared, action, {
       systems: [interruptionAtStart],
       stepMinutes: 10,
     });
+    const continuation = first.continuation as ActionContinuation<Context>;
     const wrongAction = { ...action, id: 'another-action' };
-    expect(() => resumeAction(first.world, first.continuation as ActionContinuation<Context>, wrongAction)).toThrow();
+    expect(() => resumeAction(first.world, continuation, wrongAction)).toThrow();
+    expect(() => resumeAction(first.world, { ...continuation, continuationId: '' }, action)).toThrow(/id is required/i);
   });
 
   it('does not advance time when resuming an already-complete continuation', () => {
     const continuation: ActionContinuation<Context> = {
+      continuationId: 'completed-continuation',
+      worldId: world.id,
       actionId: action.id,
       context: { task: 'study' },
       seed: 0,
@@ -212,5 +329,6 @@ describe('action interruption and continuation', () => {
     expect(result.status).toBe('completed');
     expect(result.advancedMinutes).toBe(0);
     expect(result.world.currentTimeMinutes).toBe(120);
+    expect(result.world.consumedContinuationIds).toContain(continuation.continuationId);
   });
 });
