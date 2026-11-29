@@ -15,7 +15,7 @@
 - Motor independente de React e de IA; regras como funções puras testáveis; estado versionado e validado.
 - Mundo pausa ao fechar o app; sem avanço offline.
 - Provisória (reversível): tempo de jogo como inteiro em minutos desde a origem do mundo; calendário derivado.
-- Provisória (reversível): calendário gregoriano; a origem do calendário (data/hora do minuto 0) é parâmetro do mundo, ainda não definida pelo design.
+- Calendário gregoriano; ao criar um mundo, a data e a hora locais atuais do aparelho são capturadas como origem imutável do minuto 0. O calendário do jogo usa dias fixos de 24 horas e não acompanha mudanças posteriores de fuso/DST do aparelho.
 - Permadeath é regra global e permanente do ORIGINS inteiro; não é escolhida na criação nem configurável por mundo. Todos os mundos têm um único save atual, sobrescrito por autosave ou salvamento manual; sem backup técnico, rollback ou restauração. Gravação atômica no IndexedDB; saves corrompidos não são restaurados de estado anterior.
 
 ## Decisões de design aprovadas (tempo)
@@ -40,9 +40,10 @@
 - Saúde inclui lesões/doenças com limitações e recuperação contextual; infância é fase relevante de desenvolvimento por ambiente e experiências.
 - Detalhes nos documentos `GAME_DESIGN.md`, `CHARACTER.md` e `ROADMAP.md`. Mecânicas ainda não foram implementadas.
 
-## Decisão de design aprovada (criação e fases de vida)
+## Decisões de design aprovadas (criação e fases de vida)
 - Na criação, o jogador escolhe a fase de vida inicial, não uma data de nascimento nem uma idade arbitrária. A idade inicial é fixa e corresponde ao primeiro ano da fase: recém-nascido (0), primeira infância (2), infância (6), adolescência (12), adulto jovem (18), adulto (30), meia-idade (45) ou idoso (65).
 - A idade continua sendo derivada do calendário e do nascimento. O domínio agora aceita nascimento anterior ao minuto zero do mundo (minutos negativos), necessário para representar personagens que já nasceram antes do início da partida. O fluxo de criação ainda precisa calcular esse nascimento a partir da fase escolhida e da data de início do mundo.
+- O calendário de cada mundo começa automaticamente na data e hora locais do aparelho no momento da criação; essa origem é persistida no mundo e não muda se o relógio/fuso do aparelho mudar depois.
 
 ## Implementado (Fase 1, etapas 1–3 — domínio e motor)
 - `src/types/time.ts` e `src/types/world.ts`: contratos de tempo, mundo, sinais e sistemas de simulação.
@@ -85,7 +86,7 @@
 
 ## Decisões pendentes
 1. **Exportar/importar mundo Permadeath (Fase 8; não bloqueia a Fase 1).** Exportar e depois importar criaria um ponto de restauração. Decidir antes da Fase 8 (ex.: bloquear exportação em mundos Permadeath).
-2. **Origem do calendário:** data/hora inicial do mundo (minuto 0). Necessária na criação do mundo (etapas 3 e 6); até lá é parâmetro.
+
 - Fora do escopo agora: cidade inicial, primeiro conjunto de profissões, provedor/modelo de IA, monetização.
 
 ## Erros conhecidos
@@ -123,4 +124,5 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — PR #4 da etapa 5 integrado à `main` pelo commit `11116420d1fc9d9a0135eaebed40f6a37f91a51f`. O usuário confirmou que o teste manual no Safari/iPhone passou: após gravar o registro diagnóstico, fechar completamente e reabrir o app, o registro continuou disponível. A validação cobre a persistência do IndexedDB do navegador; a integração do autosave à sessão jogável será feita na etapa 6.
 - 29/11/2026 — Iniciada a etapa 6 na branch `feature/ui-stage-6`, criada a partir da `main` atualizada.
 - 29/11/2026 — Decisão aprovada para a criação: jogador escolhe uma fase de vida, com idade inicial fixa no primeiro ano da fase. Atualizados os limites de fases no domínio, os marcos de envelhecimento, os testes e `doc/CHARACTER.md`; a seleção da fase na interface e o cálculo do nascimento relativo ao início do mundo permanecem pendentes.
+- 29/11/2026 — Decisão aprovada: cada mundo captura automaticamente a data e hora locais do aparelho na criação. Adicionado `calendarOriginIso` ao estado do mundo, helper para capturar o relógio local como coordenada gregoriana estável, validação e testes. A interface de criação ainda será conectada a esse fluxo.
 - 29/11/2026 — PR #5 em rascunho para revisão incremental da etapa 6. CI GitHub passou (npm ci, lint, testes e build); Preview Netlify ficou READY. Preview Vercel não foi criado por bloqueio de limite de builds da conta, não por erro de compilação.
