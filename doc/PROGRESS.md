@@ -131,3 +131,4 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — Interface: ação de teste agora exige preparação, exibe a duração estimada e aguarda confirmação explícita antes de consumir tempo. Autosave recebe a referência mais recente do mundo sem leitura/escrita de ref durante render. A execução final de lint/test/build após essas correções ainda precisa ser confirmada pelo CI.
 
 - 29/11/2026 — CI GitHub run #91, no commit `3d2f014`, passou integralmente: `npm ci`, lint, 80 testes e build. Preview Netlify do PR #5 ficou READY. Preview Vercel continua bloqueado pelo limite de builds da conta. PR #5 permanece em rascunho e sem merge.
+- 29/11/2026 — O jogador confirmou que o Preview da Etapa 6 funcionou. Backlog futuro solicitado: histórico consultável de ações e eventos do mundo; opção de aleatorizar o nome do personagem durante a criação. Registrado em `doc/ROADMAP.md`; nenhum desses itens foi implementado nesta etapa.
