@@ -1,0 +1,77 @@
+import type { WorldTimeMinutes } from './time';
+import type { AdvanceStopReason } from '../engine/advanceTime';
+import type { InterruptionSignal } from './time';
+import type { SimulationSystem, World } from './world';
+
+export interface ActionDurationModifier<Context> {
+  id: string;
+  apply(input: {
+    world: World;
+    context: Context;
+    estimatedDurationMinutes: number;
+    seed: string | number;
+  }): { multiplier: number; reason?: string };
+}
+
+export interface ActionDefinition<Context, Outcome> {
+  id: string;
+  name: string;
+  estimateDurationMinutes(input: { world: World; context: Context }): number;
+  durationModifiers?: ActionDurationModifier<Context>[];
+  resumable: boolean;
+  resolve(input: {
+    worldAfter: World;
+    context: Context;
+    seed: string | number;
+    estimatedDurationMinutes: number;
+    actualDurationMinutes: number;
+    elapsedMinutes: number;
+    progressFraction: number;
+    completed: boolean;
+  }): { outcome: Outcome; narrative: string };
+}
+
+export interface PreparedAction<Context> {
+  actionId: string;
+  actionName: string;
+  context: Context;
+  estimatedDurationMinutes: number;
+  preparedAtTimeMinutes: WorldTimeMinutes;
+}
+
+export interface ActionContinuation<Context> {
+  actionId: string;
+  context: Context;
+  seed: string | number;
+  estimatedDurationMinutes: number;
+  actualDurationMinutes: number;
+  elapsedMinutes: number;
+  variationReasons: string[];
+}
+
+export type ActionExecutionStatus = 'completed' | 'interrupted' | 'partial' | 'cancelled';
+
+export interface ActionExecutionOptions {
+  systems?: SimulationSystem[];
+  stepMinutes?: number;
+  seed?: string | number;
+}
+
+export interface ActionExecutionResult<Context, Outcome> {
+  actionId: string;
+  actionName: string;
+  status: ActionExecutionStatus;
+  world: World;
+  estimatedDurationMinutes: number;
+  actualDurationMinutes: number;
+  advancedMinutes: number;
+  elapsedMinutes: number;
+  progressFraction: number;
+  variationReasons: string[];
+  outcome?: Outcome;
+  narrative: string;
+  stopReason?: AdvanceStopReason;
+  interruptions: InterruptionSignal[];
+  summary: InterruptionSignal[];
+  continuation?: ActionContinuation<Context>;
+}
