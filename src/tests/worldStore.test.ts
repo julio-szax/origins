@@ -15,6 +15,7 @@ import { createMemoryIndexedDb } from './helpers/memoryIndexedDb';
 const validWorld: World = {
   id: 'world-1',
   currentTimeMinutes: 120,
+  calendarOriginIso: '2026-01-01T00:00:00.000Z',
   settings: {
     interruptionSensitivity: 'critical-and-important',
     difficultyPreset: 'normal',
@@ -44,6 +45,10 @@ describe('world save validation', () => {
     expect(() => validateWorld(validWorld)).not.toThrow();
   });
 
+  it('rejects an invalid calendar origin', () => {
+    expect(() => validateWorld({ ...validWorld, calendarOriginIso: 'not-a-date' })).toThrow(/calendar origin/i);
+  });
+
   it('rejects invalid identifiers, time, settings and duplicate continuation IDs', () => {
     expect(() => validateWorld({ ...validWorld, id: ' ' })).toThrow(/id/i);
     expect(() => validateWorld({ ...validWorld, currentTimeMinutes: -1 })).toThrow(/time/i);
@@ -67,6 +72,7 @@ describe('IndexedDB world persistence', () => {
       id: validWorld.id,
       settings: validWorld.settings,
       initialTimeMinutes: 120,
+      calendarOriginIso: validWorld.calendarOriginIso,
     }, database);
     expect(created).toEqual(validWorld);
     await expect(createWorld({
