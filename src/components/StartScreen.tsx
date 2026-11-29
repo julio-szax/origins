@@ -72,6 +72,11 @@ export function StartScreen() {
   }, [activeWorld])
 
   async function refreshWorlds() {
+    if (typeof indexedDB === 'undefined') {
+      setWorlds([])
+      setMessage('O armazenamento local não está disponível neste navegador.')
+      return
+    }
     try {
       setWorlds(await listWorlds())
     } catch (error) {
@@ -80,6 +85,7 @@ export function StartScreen() {
   }
 
   useEffect(() => {
+    if (typeof indexedDB === 'undefined') return
     void listWorlds().then(setWorlds).catch((error: unknown) => {
       setMessage(error instanceof Error ? error.message : 'Não foi possível carregar os mundos.')
     })
