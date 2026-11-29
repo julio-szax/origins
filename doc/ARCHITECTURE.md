@@ -122,6 +122,6 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 ### Integridade da persistência (Etapa 5)
 
 - `createWorld` cria o registro inicial usando inserção que falha se o ID já existir.
-- `saveWorld` só sobrescreve um mundo já criado; autosave e salvamento manual não criam mundos implicitamente.
-- Testes automatizados exercitam a camada com um test double determinístico de IndexedDB. A confirmação em IndexedDB nativo e nos navegadores-alvo ainda é uma validação pendente.
+- `saveWorld` só sobrescreve um mundo já criado e previamente validado; recusa sobrescrever registros corrompidos ou de versão incompatível. Autosave e salvamento manual não criam mundos implicitamente.
+- Testes automatizados exercitam criação, sobrescrita, isolamento entre mundos, abortos, carregamento e preservação de registros corrompidos com um test double determinístico que modela commit/rollback transacional. Isso não substitui a confirmação em IndexedDB nativo e nos navegadores-alvo, que continua pendente.
 - O controlador de autosave já suporta o intervalo de cinco minutos e salvamentos acionados por eventos, mas a tela atual ainda não mantém um mundo ativo. A conexão ao ciclo de vida da sessão será feita quando a etapa de interface mínima introduzir esse fluxo; não iniciar timers globais na tela inicial.
