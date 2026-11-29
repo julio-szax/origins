@@ -92,6 +92,18 @@ describe('IndexedDB world persistence', () => {
     await expect(loadWorld('missing', createMemoryIndexedDb())).resolves.toBeNull();
   });
 
+  it('closes a database connection if an open request succeeds after being blocked', async () => {
+    const database = createMemoryIndexedDb();
+    database.blockNextOpen();
+
+    await expect(createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+    }, database)).rejects.toThrow(/blocked/i);
+
+    expect(database.closedConnections).toBe(1);
+  });
+
   it('does not create a world as a side effect of saving', async () => {
     await expect(saveWorld(validWorld, createMemoryIndexedDb())).rejects.toThrow(/does not exist/i);
   });
