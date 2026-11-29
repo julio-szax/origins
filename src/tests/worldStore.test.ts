@@ -96,6 +96,48 @@ describe('IndexedDB world persistence', () => {
     await expect(saveWorld(validWorld, createMemoryIndexedDb())).rejects.toThrow(/does not exist/i);
   });
 
+  it('keeps worlds isolated when one world is saved', async () => {
+    const database = createMemoryIndexedDb();
+    await createWorld({ id: 'world-a', settings: validWorld.settings, initialTimeMinutes: 10 }, database);
+    await createWorld({ id: 'world-b', settings: validWorld.settings, initialTimeMinutes: 20 }, database);
+
+    await saveWorld({ ...validWorld, id: 'world-a', currentTimeMinutes: 99 }, database);
+
+    await expect(loadWorld('world-a', database)).resolves.toMatchObject({ currentTimeMinutes: 99 });
+    await expect(loadWorld('world-b', database)).resolves.toMatchObject({ currentTimeMinutes: 20 });
+    await expect(listWorlds(database)).resolves.toHaveLength(2);
+  });
+
+  it('does not overwrite a corrupted current save', async () => {
+    const database = createMemoryIndexedDb();
+    database.corruptRecord(validWorld.id, {
+      id: validWorld.id,
+      schemaVersion: 999,
+      savedAt: new Date().toISOString(),
+      world: validWorld,
+    });
+
+    await expect(saveWorld({ ...validWorld, currentTimeMinutes: 500 }, database))
+      .rejects.toThrow(/unreadable world save/i);
+    await expect(listWorlds(database)).resolves.toMatchObject([
+      { id: validWorld.id, readable: false },
+    ]);
+  });
+
+  it('preserves the original world when duplicate creation aborts', async () => {
+    const database = createMemoryIndexedDb();
+    await createWorld({ id: validWorld.id, settings: validWorld.settings, initialTimeMinutes: 40 }, database);
+
+    await expect(createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+      initialTimeMinutes: 900,
+    }, database)).rejects.toBeTruthy();
+
+    await expect(loadWorld(validWorld.id, database))
+      .resolves.toMatchObject({ currentTimeMinutes: 40 });
+  });
+
   it('marks an unreadable save without restoring an earlier state', async () => {
     const database = createMemoryIndexedDb();
     await createWorld({ id: validWorld.id, settings: validWorld.settings }, database);
