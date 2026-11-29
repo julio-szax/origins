@@ -6,7 +6,7 @@ Esta etapa implementa contratos e lógica de domínio, sem interface, aparência
 
 ## Identidade e criação
 
-Um personagem possui ID estável, nome, instante de nascimento em minutos do mundo, modo de criação e personalidade inicial. A idade não é armazenada: é derivada do calendário e do nascimento para evitar inconsistências.
+Um personagem possui ID estável, nome, instante de nascimento em minutos relativos ao calendário do mundo, modo de criação e personalidade inicial. O nascimento pode anteceder o minuto zero do mundo (valor negativo), permitindo iniciar a partida com o personagem já em uma fase posterior. A idade não é armazenada: é derivada do calendário e do nascimento para evitar inconsistências.
 
 Modos disponíveis no contrato:
 - **Manual:** exige todos os traços de personalidade fornecidos.
