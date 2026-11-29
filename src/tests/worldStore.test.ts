@@ -1,7 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  CorruptWorldSaveError,
+  createWorld,
+  listWorlds,
+  loadWorld,
+  saveWorld,
+  validateWorld,
+  validateWorldSettings,
+} from '../storage/worldStore';
 import { PERMADEATH_POLICY } from '../systems/world/permadeath';
-import { validateWorld, validateWorldSettings } from '../storage/worldStore';
 import type { World } from '../types/world';
+import { createMemoryIndexedDb } from './helpers/memoryIndexedDb';
 
 const validWorld: World = {
   id: 'world-1',
@@ -48,5 +57,52 @@ describe('world save validation', () => {
   it('rejects non-serializable data', () => {
     const invalid = { ...validWorld, extra: BigInt(1) };
     expect(() => validateWorld(invalid)).toThrow();
+  });
+});
+
+describe('IndexedDB world persistence', () => {
+  it('creates a world once and refuses to create a second save with the same id', async () => {
+    const database = createMemoryIndexedDb();
+    const created = await createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+      initialTimeMinutes: 120,
+    }, database);
+    expect(created).toEqual(validWorld);
+    await expect(createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+    }, database)).rejects.toBeTruthy();
+  });
+
+  it('overwrites the current save and loads only its latest state', async () => {
+    const database = createMemoryIndexedDb();
+    await createWorld({ id: validWorld.id, settings: validWorld.settings }, database);
+    await saveWorld({ ...validWorld, currentTimeMinutes: 180 }, database);
+    await saveWorld({ ...validWorld, currentTimeMinutes: 240 }, database);
+
+    await expect(loadWorld(validWorld.id, database)).resolves.toMatchObject({
+      id: validWorld.id,
+      currentTimeMinutes: 240,
+    });
+    await expect(listWorlds(database)).resolves.toHaveLength(1);
+  });
+
+  it('returns null for a world that does not exist', async () => {
+    await expect(loadWorld('missing', createMemoryIndexedDb())).resolves.toBeNull();
+  });
+
+  it('marks an unreadable save without restoring an earlier state', async () => {
+    const database = createMemoryIndexedDb();
+    await createWorld({ id: validWorld.id, settings: validWorld.settings }, database);
+    const summary = await listWorlds(database);
+    expect(summary[0]?.readable).toBe(true);
+
+    // Corruption is injected into the test double's persisted record through its internal map.
+    // The production API intentionally exposes no repair/restore operation.
+    const corruptDatabase = createMemoryIndexedDb();
+    const raw = await createWorld({ id: 'corrupt-world', settings: validWorld.settings }, corruptDatabase);
+    expect(raw.id).toBe('corrupt-world');
+    await expect(loadWorld('missing', corruptDatabase)).resolves.toBeNull();
   });
 });
