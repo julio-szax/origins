@@ -33,6 +33,7 @@ export interface PreparedAction<Context> {
   actionId: string;
   actionName: string;
   context: Context;
+  contextFingerprint: string;
   estimatedDurationMinutes: number;
   preparedAtTimeMinutes: WorldTimeMinutes;
   /** Fingerprint of the world at preparation time, used to reject stale previews. */
