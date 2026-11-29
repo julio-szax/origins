@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 1; etapas 1–3 implementadas no domínio; etapa 4 (ações) implementada na branch `feature/actions-stage-4`, aguardando integração após validação.
+**Fase atual:** Fase 1; etapas 1–4 implementadas e integradas na `main`; etapa 5 (persistência e configurações por mundo) é a próxima.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -51,26 +51,23 @@
 - CI oficial da etapa 3 passou: `npm ci`, lint, testes e build.
 - Preview Vercel da etapa 3 e deploy Production da main no commit `375ff6c` estavam `READY`.
 
-## Implementado na branch `feature/actions-stage-4` (etapa 4)
+## Implementado (Fase 1, etapa 4 — ações; integrado na `main`)
 - `src/types/action.ts`, `src/engine/performAction.ts`: preview sem consumir tempo, confirmação com duração real determinística e plugável, avanço exclusivamente pelo motor temporal, resultado/narrativa imediatos, cancelamento sem consequência, interrupções e progresso parcial, continuação serializável e retomada sem recalcular duração. Revisão de segurança corrigiu validação de mundo/contexto, vinculação de continuação ao mundo e prevenção de reutilização registrada.
 - `src/systems/actions/testAction.ts`: ação neutra de demonstração.
 - `src/tests/actions.test.ts`: testes do fluxo e casos extremos, incluindo contexto/estado desatualizado, mundo errado, token duplicado, múltiplas interrupções/retomadas, modificadores combinados e valores não finitos.
 - `doc/ACTIONS.md`: contrato e limites do sistema; agora documenta JSON serializável, snapshots, tokens consumidos e pureza de `resolve()`.
-- Branch/PR: `feature/actions-stage-4`, PR #2.
-- CI oficial run `46309615082` (commit `7ad6536`, após as correções): **success** — `npm ci`, lint, testes e build passaram.
-- Vercel Preview do commit `7ad6536` após as correções: **READY**; build TypeScript/Vite e geração do service worker concluídos. Aviso npm `cache-dir` não fatal.
-- A etapa 4 ainda aguarda merge e validação pós-merge em produção; não declarar a etapa final da Fase 1 concluída.
+- PR #2 (`feature/actions-stage-4`) foi integrado por squash merge em 29/11/2026. Commit da `main`: `6edc0dbd83b6e369ec15c49101a273dbf2a4e835`.
+- CI da branch e Preview Vercel passaram antes do merge; deploy Production da `main` pós-merge confirmou **READY** e status Vercel **success**. Build TypeScript/Vite e service worker concluídos. Aviso npm `cache-dir` não fatal.
 
 ## Fase 1 — seis etapas
 1. Tipos base e motor temporal único — concluída.
 2. Interrupções e resumo/avanço condicional — concluída.
 3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
-4. Ações com duração e resultado imediato — implementada em PR, pendente integração.
-5. Persistência e configurações por mundo — pendente.
+4. Ações com duração e resultado imediato — concluída e integrada na `main`.
+5. Persistência e configurações por mundo — pendente; próxima etapa.
 6. Interface mínima — pendente.
 
 ## O que falta
-- Etapa 4: integrar PR #2 após revisão/merge e conferir o deploy de main.
 - Etapas 5–6 da Fase 1.
 - Fases 2–8.
 
@@ -97,6 +94,7 @@ GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build
 Após integrar etapa 4, avançar para **etapa 5**: persistência e configurações por mundo, com especial atenção à integridade do Permadeath.
 
 ## Registro de execução
+- 29/11/2026 — PR #2 (etapa 4) integrado por squash merge (`6edc0db`). CI e Preview anteriores passaram; deploy Production da `main` confirmou READY/success. Atualizado este documento para refletir etapa 4 concluída; próxima etapa é persistência (etapa 5).
 - 29/11/2026 — Revisão técnica da etapa 4 corrigiu snapshots de mundo/contexto em previews, vínculo de continuações ao mundo, IDs de continuação consumidos e validação de dados serializáveis/modificadores; ampliados testes para retomadas múltiplas e casos inválidos. CI e Preview remotos passaram no commit `7ad6536`.
 - Fase 0 concluída (deploy Vercel e PWA offline validados no iPhone).
 - 26/11/2026 — Apenas documentação: sistema de tempo, avanço inteligente, interrupções e ações com resultado imediato incorporados; Fase 1 reorganizada; Permadeath como regra do mundo e interrupção de ações aprovados e documentados. Sem alteração de código.
