@@ -42,7 +42,7 @@
 
 ## Decisões de design aprovadas (criação e fases de vida)
 - Na criação, o jogador escolhe a fase de vida inicial, não uma data de nascimento nem uma idade arbitrária. A idade inicial é fixa e corresponde ao primeiro ano da fase: recém-nascido (0), primeira infância (2), infância (6), adolescência (12), adulto jovem (18), adulto (30), meia-idade (45) ou idoso (65).
-- A idade continua sendo derivada do calendário e do nascimento. O domínio agora aceita nascimento anterior ao minuto zero do mundo (minutos negativos), necessário para representar personagens que já nasceram antes do início da partida. O fluxo de criação ainda precisa calcular esse nascimento a partir da fase escolhida e da data de início do mundo.
+- A idade continua sendo derivada do calendário e do nascimento. O domínio aceita nascimento anterior ao minuto zero do mundo (minutos negativos). A criação calcula a data de nascimento retroativamente a partir da idade fixa da fase escolhida e da origem do calendário.
 - O calendário de cada mundo começa automaticamente na data e hora locais do aparelho no momento da criação; essa origem é persistida no mundo e não muda se o relógio/fuso do aparelho mudar depois.
 
 ## Implementado (Fase 1, etapas 1–3 — domínio e motor)
@@ -70,7 +70,7 @@
 3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
 4. Ações com duração e resultado imediato — concluída e integrada na `main`.
 5. Persistência e configurações por mundo — concluída e integrada na `main`; IndexedDB nativo validado manualmente no Safari/iPhone pela página diagnóstica. A integração do autosave ao ciclo de vida da sessão permanece no escopo da etapa 6.
-6. Interface mínima — pendente.
+6. Interface mínima — em desenvolvimento: tela de criação com nome e fase inicial, lista/abertura de mundos, painel de sessão com calendário e idade, avanço manual, ação de teste e autosave conectado ao mundo ativo. Controle de velocidade fica reservado ao modo observador da Fase 2.
 
 ## O que falta
 - Etapa 6 da Fase 1.
@@ -125,4 +125,5 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — Iniciada a etapa 6 na branch `feature/ui-stage-6`, criada a partir da `main` atualizada.
 - 29/11/2026 — Decisão aprovada para a criação: jogador escolhe uma fase de vida, com idade inicial fixa no primeiro ano da fase. Atualizados os limites de fases no domínio, os marcos de envelhecimento, os testes e `doc/CHARACTER.md`; a seleção da fase na interface e o cálculo do nascimento relativo ao início do mundo permanecem pendentes.
 - 29/11/2026 — Decisão aprovada: cada mundo captura automaticamente a data e hora locais do aparelho na criação. Adicionado `calendarOriginIso` ao estado do mundo, helper para capturar o relógio local como coordenada gregoriana estável, validação e testes. A interface de criação ainda será conectada a esse fluxo. CI GitHub passou (`npm ci`, lint, testes e build); Preview Netlify ficou READY. Preview Vercel indisponível por limite de builds da conta.
-- 29/11/2026 — PR #5 em rascunho para revisão incremental da etapa 6. CI GitHub passou (npm ci, lint, testes e build); Preview Netlify ficou READY. Preview Vercel não foi criado por bloqueio de limite de builds da conta, não por erro de compilação.
+- 29/11/2026 — PR #5 em rascunho para revisão incremental da etapa 6. A branch já tinha validação de domínio/calendário com CI GitHub aprovado e Preview Netlify READY; Preview Vercel bloqueado pelo limite de builds da conta.
+- 29/11/2026 — Etapa 6: adicionada criação de mundo com escolha de fase, nascimento calculado a partir da origem local, personagem persistido no mesmo registro do mundo, lista/abertura de mundos, painel de data/hora/idade, avanço manual e ação de teste usando o motor temporal. Autosave de cinco minutos conectado apenas enquanto o mundo está aberto; salvamento manual e após avanços/ações usam o mesmo registro. Incluído teste de persistência do personagem e cálculo de nascimento para as oito idades. A primeira CI após a interface encontrou uso de ref durante render; corrigido para sincronizar a referência em efeito. Aguardando nova CI para validar lint, testes e build.
