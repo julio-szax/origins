@@ -52,13 +52,13 @@
 - Preview Vercel da etapa 3 e deploy Production da main no commit `375ff6c` estavam `READY`.
 
 ## Implementado na branch `feature/actions-stage-4` (etapa 4)
-- `src/types/action.ts`, `src/engine/performAction.ts`: preview sem consumir tempo, confirmação com duração real determinística e plugável, avanço exclusivamente pelo motor temporal, resultado/narrativa imediatos, cancelamento sem consequência, interrupções e progresso parcial, continuação serializável e retomada sem recalcular duração.
+- `src/types/action.ts`, `src/engine/performAction.ts`: preview sem consumir tempo, confirmação com duração real determinística e plugável, avanço exclusivamente pelo motor temporal, resultado/narrativa imediatos, cancelamento sem consequência, interrupções e progresso parcial, continuação serializável e retomada sem recalcular duração. Revisão de segurança corrigiu validação de mundo/contexto, vinculação de continuação ao mundo e prevenção de reutilização registrada.
 - `src/systems/actions/testAction.ts`: ação neutra de demonstração.
-- `src/tests/actions.test.ts`: testes do fluxo e casos extremos.
-- `doc/ACTIONS.md`: contrato e limites do sistema.
+- `src/tests/actions.test.ts`: testes do fluxo e casos extremos, incluindo contexto/estado desatualizado, mundo errado, token duplicado, múltiplas interrupções/retomadas, modificadores combinados e valores não finitos.
+- `doc/ACTIONS.md`: contrato e limites do sistema; agora documenta JSON serializável, snapshots, tokens consumidos e pureza de `resolve()`.
 - Branch/PR: `feature/actions-stage-4`, PR #2.
-- CI oficial run `46307907366`: **success** (npm ci, lint, test, build).
-- Vercel preview do commit `eb84240`: **READY**; build TypeScript/Vite e geração de service worker concluídos. Aviso npm `cache-dir` não fatal.
+- CI oficial run `46307907366` da implementação anterior: **success** (npm ci, lint, test, build). A revisão de integridade foi aplicada depois; aguarda novo CI.
+- Vercel preview do commit `eb84240` da implementação anterior: **READY**; build TypeScript/Vite e geração de service worker concluídos. Aviso npm `cache-dir` não fatal. Revisão de integridade aguarda novo Preview.
 - A etapa 4 ainda aguarda merge e validação pós-merge em produção; não declarar a etapa final da Fase 1 concluída.
 
 ## Fase 1 — seis etapas
@@ -97,6 +97,7 @@ GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build
 Após integrar etapa 4, avançar para **etapa 5**: persistência e configurações por mundo, com especial atenção à integridade do Permadeath.
 
 ## Registro de execução
+- 29/11/2026 — Revisão técnica da etapa 4 corrigiu snapshots de mundo/contexto em previews, vínculo de continuações ao mundo, IDs de continuação consumidos e validação de dados serializáveis/modificadores; ampliados testes para retomadas múltiplas e casos inválidos. Verificação remota pendente.
 - Fase 0 concluída (deploy Vercel e PWA offline validados no iPhone).
 - 26/11/2026 — Apenas documentação: sistema de tempo, avanço inteligente, interrupções e ações com resultado imediato incorporados; Fase 1 reorganizada; Permadeath como regra do mundo e interrupção de ações aprovados e documentados. Sem alteração de código.
 - 26/11/2026 — Fase 1, etapa 1 entregue em projeto isolado (28 testes passando); backup em Permadeath decidido (sem cópia).
