@@ -3,14 +3,14 @@ import type { WorldTimeMinutes } from './time';
 export type CharacterCreationMode = 'manual' | 'random' | 'partial';
 
 export type LifeStage =
-  | 'infant'
-  | 'toddler'
+  | 'newborn'
+  | 'early-childhood'
   | 'child'
   | 'adolescent'
   | 'young-adult'
   | 'adult'
-  | 'senior'
-  | 'elder';
+  | 'middle-age'
+  | 'senior';
 
 export interface PersonalityTraits {
   openness: number;
