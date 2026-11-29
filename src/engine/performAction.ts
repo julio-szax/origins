@@ -88,6 +88,7 @@ export function prepareAction<Context, Outcome>(
     actionId: action.id,
     actionName: action.name,
     context: contextSnapshot,
+    contextFingerprint: fingerprint(contextSnapshot),
     estimatedDurationMinutes,
     preparedAtTimeMinutes: world.currentTimeMinutes,
     preparedWorldFingerprint: fingerprint(world),
@@ -207,8 +208,8 @@ export function confirmAction<Context, Outcome>(
     throw new Error('Action preview is stale; prepare it again before confirming.');
   }
   validatePositiveMinutes(prepared.estimatedDurationMinutes, 'Estimated duration');
-  if (fingerprint(prepared.context) !== fingerprint(cloneJson(prepared.context))) {
-    throw new Error('Prepared action context is invalid.');
+  if (fingerprint(prepared.context) !== prepared.contextFingerprint) {
+    throw new Error('Prepared action context changed; prepare the action again.');
   }
 
   const context = cloneJson(prepared.context);
