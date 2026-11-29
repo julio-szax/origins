@@ -1,8 +1,8 @@
 # ORIGINS
 
-Simulador de vida sandbox, predominantemente textual e mobile-first, feito para rodar como PWA no iPhone. Estado atual: **Fase 0 (base técnica)**. O jogo ainda não está disponível.
+Simulador de vida sandbox, predominantemente textual e mobile-first, feito para rodar como PWA no iPhone. Estado atual: **Fase 1 em desenvolvimento**. O jogo ainda não está disponível.
 
-Documentação de produto e regras do projeto: `CLAUDE.md`, `GAME_DESIGN.md`, `ARCHITECTURE.md`, `ROADMAP.md` e demais arquivos do projeto. O estado do desenvolvimento fica em `PROGRESS.md`.
+Documentação de produto e regras do projeto: `CLAUDE.md`, `GAME_DESIGN.md`, `ARCHITECTURE.md`, `ROADMAP.md` e demais arquivos do projeto. O estado do desenvolvimento fica em `doc/PROGRESS.md`.
 
 ## Requisitos
 - Node.js LTS e npm.
@@ -40,4 +40,4 @@ Novas pastas (`engine/`, `storage/`, `systems/` etc.) são criadas quando houver
 - Instalação no iPhone: abra a URL HTTPS no Safari e use "Adicionar à Tela de Início".
 
 ## Hospedagem
-Vercel (site estático). Build: `npm run build`; saída: `dist`. Não há backend.
+Vercel (site estático). Build: `npm run build`; saída: `dist/`. Não há backend.
