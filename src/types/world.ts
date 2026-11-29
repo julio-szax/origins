@@ -1,10 +1,11 @@
 import type { InterruptionSignal, TimeInterval } from './time';
 
 export type InterruptionSensitivity = 'critical-only' | 'critical-and-important';
+export type DifficultyPreset = 'casual' | 'normal' | 'realistic' | 'extreme';
 
 export interface WorldSettings {
   interruptionSensitivity: InterruptionSensitivity;
-  permadeath: boolean;
+  difficultyPreset: DifficultyPreset;
 }
 
 export interface World {
