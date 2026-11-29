@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 1; etapas 1–4 implementadas e integradas na `main`; etapa 5 (persistência e configurações por mundo) é a próxima.
+**Fase atual:** Fase 1; etapas 1–4 integradas na `main`; etapa 5 (persistência e configurações por mundo) em desenvolvimento na branch `feature/persistence-stage-5`.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -16,7 +16,7 @@
 - Mundo pausa ao fechar o app; sem avanço offline.
 - Provisória (reversível): tempo de jogo como inteiro em minutos desde a origem do mundo; calendário derivado.
 - Provisória (reversível): calendário gregoriano; a origem do calendário (data/hora do minuto 0) é parâmetro do mundo, ainda não definida pelo design.
-- Mundo Permadeath: sem backup técnico; gravação atômica em uma única transação do IndexedDB e validação ao carregar; se houver corrupção, o mundo fica ilegível e não é restaurado de estado anterior.
+- Permadeath é regra global e permanente do ORIGINS inteiro; não é escolhida na criação nem configurável por mundo. Todos os mundos têm um único save atual, sobrescrito por autosave ou salvamento manual; sem backup técnico, rollback ou restauração. Gravação atômica no IndexedDB; saves corrompidos não são restaurados de estado anterior.
 
 ## Decisões de design aprovadas (tempo)
 - Velocidades: 1x = 1 h de jogo por minuto real; 2x = 2 h; 5x = 5 h; 10x = 10 h. Proporção em constante de configuração.
@@ -25,7 +25,7 @@
 - Interrupções: críticas param na hora em qualquer velocidade; importantes conforme a sensibilidade do jogador; rotineiras só no resumo.
 - Ações com duração: estimativa antes de confirmar; ao confirmar, duração real, resultado e narrativa saem imediatamente, sem esperar tempo real; variação por fatores contextuais.
 - Um único motor temporal para tudo.
-- Permadeath é regra do mundo inteiro, escolhida na criação e imutável. Em mundo Permadeath: um único save ativo, sem saves alternativos nem pontos de restauração, autosave sobrescreve o estado anterior, sem carregar estado anterior nem desfazer progresso. A configuração e a estrutura entram já na Fase 1; efeitos da morte ficam para depois.
+- Permadeath é regra global e permanente do jogo, não escolhida na criação nem alterável pelo jogador. Todos os mundos têm um único save ativo; autosave e salvamento manual sobrescrevem o mesmo registro, sem slots alternativos, rollback ou restauração. Os efeitos da morte ficam para depois.
 - Ação interrompida por evento crítico: é interrompida, o tempo consumido não é devolvido, o progresso parcial é preservado quando aplicável; retomável quando fizer sentido para a atividade, caso contrário termina parcialmente.
 - Detalhes: `GAME_DESIGN.md` 3.1, `ARCHITECTURE.md` 4.1, `ROADMAP.md` Fase 1.
 
@@ -64,7 +64,7 @@
 2. Interrupções e resumo/avanço condicional — concluída.
 3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
 4. Ações com duração e resultado imediato — concluída e integrada na `main`.
-5. Persistência e configurações por mundo — pendente; próxima etapa.
+5. Persistência e configurações por mundo — em desenvolvimento na `feature/persistence-stage-5`.
 6. Interface mínima — pendente.
 
 ## O que falta
@@ -74,7 +74,7 @@
 ## Dependências e dificuldades previstas
 - Atributos, habilidades, necessidades, rotinas e NPCs são das fases 2 e 4: variação de duração na Fase 1 usa fatores plugáveis, sem valores reais, e o avanço até condição/evento tem só a estrutura. Mecânicas inspiradas em RimWorld estão documentadas como design futuro, não implementadas.
 - O alternador do modo observador só aparece na Fase 2, quando houver comportamento autônomo.
-- Permadeath exige trava na camada de salvamento: testar que nenhum caminho do código carrega estado anterior e que a flag não muda após a criação.
+- Permadeath global exige que nenhum mundo possua flag própria e que nenhum caminho de salvamento permita carregar estado anterior.
 - Interrupção crítica no meio de ação: na Fase 1 só há sinais críticos de sistemas de teste; testar com eles.
 - Relógio em tempo real em segundo plano no iOS: pausar ao ocultar o app; testar no iPhone.
 - Determinismo: toda aleatoriedade por seed para testes reproduzíveis.
@@ -94,6 +94,7 @@ GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build
 Após integrar etapa 4, avançar para **etapa 5**: persistência e configurações por mundo, com especial atenção à integridade do Permadeath.
 
 ## Registro de execução
+- 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. Implementação ainda em revisão e sem CI/Preview verificados.
 - 29/11/2026 — PR #2 (etapa 4) integrado por squash merge (`6edc0db`). CI e Preview anteriores passaram; deploy Production da `main` confirmou READY/success. Atualizado este documento para refletir etapa 4 concluída; próxima etapa é persistência (etapa 5).
 - 29/11/2026 — Revisão técnica da etapa 4 corrigiu snapshots de mundo/contexto em previews, vínculo de continuações ao mundo, IDs de continuação consumidos e validação de dados serializáveis/modificadores; ampliados testes para retomadas múltiplas e casos inválidos. CI e Preview remotos passaram no commit `7ad6536`.
 - Fase 0 concluída (deploy Vercel e PWA offline validados no iPhone).
