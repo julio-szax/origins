@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 0 concluída. Fase 1: etapas 1–3 implementadas no domínio; etapa 3 ainda sem interface e sem composição no app.
+**Fase atual:** Fase 1; etapas 1–3 implementadas no domínio; etapa 4 (ações) implementada na branch `feature/actions-stage-4`, aguardando integração após validação.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -29,6 +29,17 @@
 - Ação interrompida por evento crítico: é interrompida, o tempo consumido não é devolvido, o progresso parcial é preservado quando aplicável; retomável quando fizer sentido para a atividade, caso contrário termina parcialmente.
 - Detalhes: `GAME_DESIGN.md` 3.1, `ARCHITECTURE.md` 4.1, `ROADMAP.md` Fase 1.
 
+## Mecânicas inspiradas em RimWorld — decisões documentadas
+- Progressão separa atributo, aptidão, interesse/paixão, habilidade prática e conhecimento teórico.
+- Habilidades práticas podem enferrujar gradualmente pelo desuso; conhecimento teórico decai mais lentamente; experiência anterior facilita reaprender. Decadência deve ser gradual, ajustável e não punitiva.
+- Interesses e paixões influenciam motivação, iniciativa, persistência e satisfação, sem garantir competência.
+- Personalidade e memórias influenciam hábitos, prioridades, decisões e relações, mas sem comportamento determinístico.
+- Rotinas e prioridades são adaptáveis a necessidades, objetivos, compromissos, urgências e acontecimentos.
+- Relações emergem de experiências e interações: amizade, romance, confiança, intimidade, respeito, rivalidade, conflitos e ressentimentos.
+- Recreação pode sofrer saturação temporária quando repetida excessivamente; variedade pode ajudar sem bloquear atividades.
+- Saúde inclui lesões/doenças com limitações e recuperação contextual; infância é fase relevante de desenvolvimento por ambiente e experiências.
+- Detalhes nos documentos `GAME_DESIGN.md`, `CHARACTER.md` e `ROADMAP.md`. Mecânicas ainda não foram implementadas.
+
 ## Implementado (Fase 1, etapas 1–3 — domínio e motor)
 - `src/types/time.ts` e `src/types/world.ts`: contratos de tempo, mundo, sinais e sistemas de simulação.
 - `src/systems/time/calendar.ts`: conversão UTC entre minutos do mundo e data/hora.
@@ -36,28 +47,35 @@
 - Testes em `src/tests/calendar.test.ts`, `src/tests/advanceTime.test.ts` e `src/tests/character.test.ts` cobrem calendário, avanço temporal, interrupções, criação, validação, idade, fases da vida e sinais de envelhecimento.
 - Etapa 3: `src/types/character.ts`, `src/systems/character/character.ts` e `src/systems/character/agingSystem.ts` implementam contrato do personagem, criação manual/aleatória/parcial com seed determinística, personalidade inicial, idade derivada e fases da vida.
 - Personalidade inicial usa cinco dimensões-base inspiradas no Big Five; os limites das fases são provisórios/revisáveis. Não há efeitos de gameplay nem interface nesta etapa. Detalhes em `doc/CHARACTER.md`.
-- Validação local: TypeScript global 5.8.3 compilou os módulos e testes novos com strict/noUnused; 33 testes (calendário, motor temporal e personagem) passaram em harness temporário compatível com as assertions. O npm oficial foi indisponível localmente por pacote ausente no cache offline.
-- CI oficial do commit `375ff6c` passou: `npm ci`, lint, testes e build.
-- Preview Vercel da etapa 3 e deploy Production da main no commit `375ff6c` estão `READY`; logs confirmam TypeScript, Vite build e geração do service worker PWA.
+- Validação local anterior: TypeScript global 5.8.3 compilou os módulos e testes novos com strict/noUnused; 33 testes passaram em harness temporário compatível. npm oficial estava indisponível localmente por pacote ausente no cache offline.
+- CI oficial da etapa 3 passou: `npm ci`, lint, testes e build.
+- Preview Vercel da etapa 3 e deploy Production da main no commit `375ff6c` estavam `READY`.
 
-## Fase 1 — nova organização (6 etapas; detalhes no ROADMAP)
-1. Tipos base e motor temporal único.
-2. Interrupções e resumo; estrutura de avanço até condição/evento.
-3. Personagem, envelhecimento e personalidade inicial.
-4. Ações com duração e resultado imediato (ações de teste neutras).
-5. Persistência e configurações por mundo.
-6. Interface mínima.
+## Implementado na branch `feature/actions-stage-4` (etapa 4)
+- `src/types/action.ts`, `src/engine/performAction.ts`: preview sem consumir tempo, confirmação com duração real determinística e plugável, avanço exclusivamente pelo motor temporal, resultado/narrativa imediatos, cancelamento sem consequência, interrupções e progresso parcial, continuação serializável e retomada sem recalcular duração.
+- `src/systems/actions/testAction.ts`: ação neutra de demonstração.
+- `src/tests/actions.test.ts`: testes do fluxo e casos extremos.
+- `doc/ACTIONS.md`: contrato e limites do sistema.
+- Branch/PR: `feature/actions-stage-4`, PR #2.
+- CI oficial run `46307907366`: **success** (npm ci, lint, test, build).
+- Vercel preview do commit `eb84240`: **READY**; build TypeScript/Vite e geração de service worker concluídos. Aviso npm `cache-dir` não fatal.
+- A etapa 4 ainda aguarda merge e validação pós-merge em produção; não declarar a etapa final da Fase 1 concluída.
 
-## Comportamento implementado (etapa 2)
-- Sensibilidade de interrupção com dois níveis: somente críticas, ou críticas e importantes.
-- Sinais são avaliados após cada passo de simulação; a precisão padrão é de até 60 minutos, configurável por chamada.
-- Avanço até condição usa limite máximo obrigatório. Avanço até evento/compromisso fica pendente até sistemas que gerem esses eventos existirem.
+## Fase 1 — seis etapas
+1. Tipos base e motor temporal único — concluída.
+2. Interrupções e resumo/avanço condicional — concluída.
+3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
+4. Ações com duração e resultado imediato — implementada em PR, pendente integração.
+5. Persistência e configurações por mundo — pendente.
+6. Interface mínima — pendente.
 
 ## O que falta
-- Etapas 4–6 da Fase 1 e fases 2 a 8.
+- Etapa 4: integrar PR #2 após revisão/merge e conferir o deploy de main.
+- Etapas 5–6 da Fase 1.
+- Fases 2–8.
 
 ## Dependências e dificuldades previstas
-- Atributos, habilidades, necessidades, rotinas e NPCs são das fases 2 e 4: na Fase 1 a variação de duração usa fatores plugáveis, sem valores reais, e o avanço até condição/evento tem só a estrutura. Gatilhos de sistemas futuros ficam pendentes.
+- Atributos, habilidades, necessidades, rotinas e NPCs são das fases 2 e 4: variação de duração na Fase 1 usa fatores plugáveis, sem valores reais, e o avanço até condição/evento tem só a estrutura. Mecânicas inspiradas em RimWorld estão documentadas como design futuro, não implementadas.
 - O alternador do modo observador só aparece na Fase 2, quando houver comportamento autônomo.
 - Permadeath exige trava na camada de salvamento: testar que nenhum caminho do código carrega estado anterior e que a flag não muda após a criação.
 - Interrupção crítica no meio de ação: na Fase 1 só há sinais críticos de sistemas de teste; testar com eles.
@@ -70,13 +88,13 @@
 - Fora do escopo agora: cidade inicial, primeiro conjunto de profissões, provedor/modelo de IA, monetização.
 
 ## Erros conhecidos
-Nenhum registrado.
+- Aviso de npm `cache-dir` no build Vercel; não bloqueia deploy. Não foi identificada falha atual de CI/build.
 
 ## Git / sincronização
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Avançar para a **etapa 4**: contrato de ações com estimativa, confirmação, duração real, resultado imediato e variação contextual plugável. Implementar ações neutras de teste, sem antecipar atributos/necessidades.
+Após integrar etapa 4, avançar para **etapa 5**: persistência e configurações por mundo, com especial atenção à integridade do Permadeath.
 
 ## Registro de execução
 - Fase 0 concluída (deploy Vercel e PWA offline validados no iPhone).
@@ -85,5 +103,6 @@ Avançar para a **etapa 4**: contrato de ações com estimativa, confirmação, 
 - 27/11/2026 — Histórico reporta etapa 1 enviada ao GitHub pelo proprietário e deploy sem erro. Não verificado neste snapshot.
 - 28/11/2026 — Documentação revisada e PDF consolidado (versão 1.1).
 - 29/11/2026 — Conferência do repositório identificou código das etapas 1–2 ausente. Reconstruídas na estrutura principal; adicionados testes e workflow de CI. Validação local parcial por indisponibilidade do registry npm.
-- 29/11/2026 — CI remoto das etapas 1–2 passou (lint, testes e build); deploy Vercel do commit `69b50a2` confirmado `READY`.
+- 29/11/2026 — CI remoto das etapas 1–2 passou (lint, testes e build); deploy Vercel do commit `69b50a2` confirmado READY.
 - 29/11/2026 — Etapa 3 implementada no domínio: criação de personagem, personalidade inicial determinística, idade/fases derivadas e sinais de aniversário/transição. CI (lint/test/build) e deploy Vercel preview/production no commit `375ff6c` passaram.
+- 29/11/2026 — Etapa 4 implementada na branch `feature/actions-stage-4`; PR #2 aberto. CI remoto e preview Vercel passaram. Documentadas mecânicas futuras inspiradas em RimWorld, sem implementação de gameplay.
