@@ -21,7 +21,11 @@ Implementar o fluxo técnico de ações sem introduzir atributos, habilidades, n
 - A confirmação é a única operação que consome tempo. Preview e cancelamento são sem consequência.
 - O executor nunca altera o calendário diretamente; somente `advanceTime` faz isso.
 - O resultado reporta estimativa, duração real, tempo consumido nesta execução, progresso acumulado, interrupções, resumo e continuação quando aplicável.
-- Contextos de ações e continuações devem ser serializáveis para permitir persistência na etapa 5.
+- Contextos de ações e continuações devem ser JSON-serializáveis (somente valores finitos, objetos simples e arrays; sem funções, `undefined`, símbolos ou referências circulares) para permitir persistência na etapa 5.
+- Pré-visualizações guardam uma impressão do estado completo do mundo e do contexto; qualquer mudança nesses dados invalida a confirmação.
+- Continuações incluem identificador único e ID do mundo de origem. A retomada rejeita mundos diferentes e tokens já registrados como consumidos no mundo.
+- O mundo registra os IDs de continuações consumidas. Na persistência (etapa 5), a leitura, validação, avanço e gravação desse registro precisam ocorrer em uma transação para impedir reutilização concorrente ou após recarregar o app.
+- `resolve()` é uma função pura de apresentação/resultado: não pode alterar o mundo nem aplicar efeitos persistentes. É chamada também para resultados interrompidos/parciais; consequências reais devem ser tratadas por um sistema separado, uma única vez e com regras explícitas de conclusão/fracasso.
 
 ## Ação neutra de teste
 
