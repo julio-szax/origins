@@ -11,6 +11,8 @@ export interface WorldSettings {
 export interface World {
   id: string;
   currentTimeMinutes: number;
+  /** Local device date/time captured as the world's immutable minute-zero calendar origin. */
+  calendarOriginIso?: string;
   settings: WorldSettings;
   /** IDs of action continuations already consumed by this world. Persist with the world. */
   consumedContinuationIds?: string[];
