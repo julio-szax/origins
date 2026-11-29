@@ -15,20 +15,23 @@ Entregar uma versão jogável cedo e expandir por incrementos. Arquitetura prepa
 4. Ações com duração e resultado imediato: contrato de ação (estimativa, confirmação, duração real, resultado, narrativa-modelo) e variação por fatores plugáveis, com ações de teste simples e neutras; interrupção por evento crítico (tempo consumido mantido, progresso parcial preservado, retomada só quando a atividade permitir).
 5. Persistência e configurações por mundo: IndexedDB, autosave/manual, múltiplos mundos isolados, versão e validação; presets de dificuldade e sensibilidade de interrupções; Permadeath como regra do mundo (flag imutável definida na criação, save único sobrescrito, nenhum caminho para carregar estado anterior); efeitos da morte ficam para depois.
 6. Interface mínima: criar mundo (com escolha de Permadeath e aviso de irreversibilidade), painel com data/hora/idade, pausa e velocidades 1x/2x/5x/10x, menu de avanço, ação de teste com estimativa e resultado, resumo do avanço, lista de mundos.
+
 **Aceite:** criar, jogar, fechar/reabrir e continuar um mundo; mesmo intervalo gera o mesmo calendário e idade por relógio, avanço manual ou ação; interrupção crítica para o avanço em qualquer velocidade; rotineiras só aparecem no resumo; ação aplica a duração real imediatamente, sem espera; mundos não compartilham estado; testes de salvamento passam; em mundo Permadeath a flag não pode ser alterada, existe um único save e nenhum caminho do código carrega estado anterior (coberto por testes).
 **Não incluir:** IA, necessidades, NPCs autônomos, economia, atributos/habilidades reais, decisões autônomas do personagem, história global profunda, centenas de profissões. O controle de velocidade existe, mas o alternador do modo observador só aparece quando houver comportamento autônomo (Fase 2), para não haver botão sem função.
 
 ## Fase 2 — Vida cotidiana
-**Escopo:** necessidades configuráveis; humor/satisfação; atividades reais com duração e variação contextual (sobre o contrato da Fase 1); rotina e automação; modo observador com decisões autônomas do personagem; atributos/habilidades iniciais; testes apenas para ações relevantes; família e relações básicas; eventos contextuais iniciais.
-**Aceite:** ações alteram necessidades/tempo; automação respeita configurações; relações e humor reagem a eventos; resultados de teste são reproduzíveis em testes.
+**Escopo:** necessidades configuráveis; humor/satisfação; atividades reais com duração e variação contextual (sobre o contrato da Fase 1); rotina e automação; modo observador com decisões autônomas do personagem; atributos e aptidões iniciais; interesses/paixões; habilidades e conhecimento; aprendizagem por prática/estudo, esquecimento gradual por desuso, manutenção e reaprendizado; prioridades e agendas adaptáveis; testes apenas para ações relevantes; família e relações básicas; eventos contextuais iniciais.
+- Recreação: variedade e saturação temporária para atividades repetidas, evitando punição ou bloqueio permanente.
+- Relações: vínculos desenvolvidos por histórico e interações, com confiança, intimidade, amizade, romance, rivalidade e ressentimento em evolução contextual.
+**Aceite:** ações alteram necessidades/tempo; aprendizagem e decadência são coerentes e testáveis; reaprender é mais eficiente que começar do zero; automação respeita configurações; relações e humor reagem a eventos; resultados de teste são reproduzíveis em testes.
 
 ## Fase 3 — Educação, carreira e economia pessoal
-**Escopo:** escola/estudo, cursos simples, algumas profissões distintas; trabalho manual/automático em três modos; salário, despesas, contas, aluguel e patrimônio básico.
-**Aceite:** educação influencia oportunidades; empregos têm requisitos e desempenho; renda/despesas afetam saldo e decisões; automação não oculta eventos importantes.
+**Escopo:** escola, desenvolvimento infantil, estudo/cursos simples, algumas profissões distintas; trabalho manual/automático em três modos; salário, despesas, contas, aluguel e patrimônio básico. Interesses, aptidão, conhecimento e prática influenciam escolhas e oportunidades, sem bloquear caminhos.
+**Aceite:** educação influencia oportunidades; empregos têm requisitos e desempenho; renda/despesas afetam saldo e decisões; automação não oculta eventos importantes; desenvolvimento infantil responde a experiências e oportunidades.
 
 ## Fase 4 — NPCs e mundo vivo
-**Escopo:** NPCs com personalidade, necessidades, objetivos, rotinas, relações e memória seletiva; autonomia e interações sociais; população escalável; eventos e história local; Central de Notícias; Arquivo Biográfico.
-**Aceite:** NPCs evoluem sem interação direta; relações refletem histórico; notícias correspondem a eventos simulados; biografia usa dados reais do jogo; desempenho aceitável em população de teste.
+**Escopo:** NPCs com personalidade, aptidões, interesses, necessidades, objetivos, rotinas adaptáveis, relações e memória seletiva; autonomia e interações sociais; população escalável; eventos e história local; Central de Notícias; Arquivo Biográfico.
+**Aceite:** NPCs evoluem sem interação direta; relações refletem histórico; interesses e hábitos influenciam decisões; notícias correspondem a eventos simulados; biografia usa dados reais do jogo; desempenho aceitável em população de teste.
 **Nota:** começar com ecossistema local coerente; ampliar escalas históricas em incrementos.
 
 ## Fase 5 — Sistemas avançados
