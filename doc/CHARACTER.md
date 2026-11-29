@@ -56,14 +56,14 @@ Anos completos, meses completos e dias são calculados com aniversários de cale
 
 | Idade | Fase |
 |---|---|
-| 0 | Bebê (infant) |
-| 1–3 | Criança pequena (toddler) |
-| 4–12 | Criança (child) |
-| 13–17 | Adolescente (adolescent) |
-| 18–29 | Jovem adulto (young-adult) |
-| 30–59 | Adulto (adult) |
-| 60–74 | Idoso (senior) |
-| 75+ | Idoso avançado (elder) |
+| 0–1 | Recém-nascido (newborn) |
+| 2–5 | Primeira infância (early-childhood) |
+| 6–11 | Infância (child) |
+| 12–17 | Adolescência (adolescent) |
+| 18–29 | Adulto jovem (young-adult) |
+| 30–44 | Adulto (adult) |
+| 45–64 | Meia-idade (middle-age) |
+| 65+ | Idoso (senior) |
 
 ## Sistema de envelhecimento
 
