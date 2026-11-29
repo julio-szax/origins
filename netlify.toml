@@ -1,6 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm ci && npm run build"
   publish = "dist"
+  # Skip production-context builds; keep Deploy Previews and Branch Deploys enabled.
+  ignore = "node ./scripts/netlify-ignore-build.mjs"
 
 # Keep client-side routes and query-based diagnostic access on the Vite entry point.
 [[redirects]]
