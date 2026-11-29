@@ -70,14 +70,21 @@ describe('character creation and validation', () => {
 
   it('rejects invalid character data and out-of-range traits', () => {
     expect(() => validateCharacter({ ...character, name: '  ' })).toThrow();
-    expect(() => validateCharacter({ ...character, birthTimeMinutes: -1 })).toThrow();
+    expect(() => validateCharacter({ ...character, birthTimeMinutes: 1.5 })).toThrow();
     expect(() => validateCharacter({ ...character, personality: { ...personality, openness: 101 } })).toThrow();
+  });
+
+  it('allows a character to have been born before the world calendar starts', () => {
+    const result = createCharacter({ id: 'older', name: 'Older', birthTimeMinutes: -525600, mode: 'manual', personality });
+    expect(result.birthTimeMinutes).toBe(-525600);
+    expect(getAgeAtTime(result.birthTimeMinutes, 0, origin).years).toBe(1);
   });
 });
 
 describe('age and life-stage calculation', () => {
   it('calculates age without storing a mutable age field', () => {
     expect(getAgeAtTime(0, 525600, origin)).toMatchObject({ years: 1, months: 0 });
+    expect(getAgeAtTime(-525600, 0, origin)).toMatchObject({ years: 1, months: 0 });
   });
 
   it('does not count a birthday until the calendar anniversary is reached', () => {
@@ -122,9 +129,9 @@ describe('aging simulation signals', () => {
     const system = createAgingSystem(character, origin);
     const result = system.simulate({
       world,
-      interval: { startTimeMinutes: 0, endTimeMinutes: 525600, durationMinutes: 525600 },
+      interval: { startTimeMinutes: 0, endTimeMinutes: 1051200, durationMinutes: 1051200 },
     });
-    expect(result.signals?.map((signal) => signal.severity)).toEqual(['routine', 'important']);
+    expect(result.signals?.map((signal) => signal.severity)).toEqual(['routine', 'routine', 'important']);
     expect(result.signals?.[0]?.atTimeMinutes).toBe(525600);
   });
 
@@ -135,7 +142,7 @@ describe('aging simulation signals', () => {
       interval: { startTimeMinutes: 0, endTimeMinutes: 1461 * 1440, durationMinutes: 1461 * 1440 },
     });
     expect(result.signals?.filter((signal) => signal.severity === 'routine')).toHaveLength(4);
-    expect(result.signals?.filter((signal) => signal.severity === 'important')).toHaveLength(2);
+    expect(result.signals?.filter((signal) => signal.severity === 'important')).toHaveLength(1);
   });
 
   it('ignores intervals that happen before the character is born', () => {
