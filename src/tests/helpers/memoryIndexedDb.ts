@@ -25,7 +25,7 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
   let storeCreated = false;
 
   const factory = {
-    open: (_name: string, _version?: number) => {
+    open: () => {
       const request = makeRequest<IDBDatabase>();
       queueMicrotask(() => {
         const database = makeDatabase();
