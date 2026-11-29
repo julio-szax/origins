@@ -146,6 +146,7 @@ export function StartScreen() {
   }
 
   async function commitWorld(nextWorld: World) {
+    worldRef.current = nextWorld
     setActiveWorld(nextWorld)
     try {
       await saveWorld(nextWorld)
