@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createCharacter,
   getAgeAtTime,
+  getBirthTimeMinutesForAge,
   getLifeStage,
   validateCharacter,
 } from '../systems/character/character';
@@ -31,6 +32,26 @@ const world: World = {
   currentTimeMinutes: 0,
   settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
+
+describe('life-stage starting age', () => {
+  it('calculates a birth minute that produces the exact selected starting age', () => {
+    for (const age of [0, 2, 6, 12, 18, 30, 45, 65]) {
+      const birthMinute = getBirthTimeMinutesForAge(age, origin);
+      expect(getAgeAtTime(birthMinute, 0, origin).years).toBe(age);
+    }
+  });
+
+  it('uses calendar years and clamps leap-day birthdays safely', () => {
+    const leapDayOrigin = '2024-02-29T12:30:00.000Z';
+    const birthMinute = getBirthTimeMinutesForAge(1, leapDayOrigin);
+    expect(getAgeAtTime(birthMinute, 0, leapDayOrigin).years).toBe(1);
+  });
+
+  it('rejects invalid starting ages', () => {
+    expect(() => getBirthTimeMinutesForAge(-1, origin)).toThrow();
+    expect(() => getBirthTimeMinutesForAge(1.5, origin)).toThrow();
+  });
+});
 
 describe('character creation and validation', () => {
   it('creates deterministic personalities from the same seed', () => {
