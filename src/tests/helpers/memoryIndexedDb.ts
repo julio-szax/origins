@@ -92,9 +92,15 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
       dispatchEvent: () => true,
     } as unknown as IDBTransaction;
 
+    const workingRecords = new Map(
+      [...records.entries()].map(([id, value]) => [id, structuredClone(value)]),
+    );
+
     function complete() {
       if (finished) return;
       finished = true;
+      records.clear();
+      for (const [id, value] of workingRecords) records.set(id, structuredClone(value));
       queueMicrotask(() => transaction.oncomplete?.({} as Event));
     }
 
@@ -124,21 +130,21 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
         autoIncrement: false,
         add: (value: unknown) => schedule(() => {
           const id = (value as { id: string }).id;
-          if (records.has(id)) throw new Error('ConstraintError');
-          records.set(id, structuredClone(value));
+          if (workingRecords.has(id)) throw new Error('ConstraintError');
+          workingRecords.set(id, structuredClone(value));
           return id;
         }, makeRequest<IDBValidKey>()),
         put: (value: unknown) => schedule(() => {
           const id = (value as { id: string }).id;
-          records.set(id, structuredClone(value));
+          workingRecords.set(id, structuredClone(value));
           return id;
         }, makeRequest<IDBValidKey>()),
         get: (key: IDBValidKey) => schedule(
-          () => records.has(String(key)) ? structuredClone(records.get(String(key))) : undefined,
+          () => workingRecords.has(String(key)) ? structuredClone(workingRecords.get(String(key))) : undefined,
           makeRequest<unknown>(),
         ),
         getAll: () => schedule(
-          () => [...records.values()].map((value) => structuredClone(value)),
+          () => [...workingRecords.values()].map((value) => structuredClone(value)),
           makeRequest<unknown[]>(),
         ),
       } as unknown as IDBObjectStore;
