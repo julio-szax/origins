@@ -148,6 +148,21 @@ function addCalendarMonths(date: Date, months: number): Date {
   return clampedDateInMonth(date, year, month);
 }
 
+/** Returns the world-relative birth minute for a character starting at an exact age on minute zero. */
+export function getBirthTimeMinutesForAge(ageYears: number, originIso: string): WorldTimeMinutes {
+  if (!Number.isInteger(ageYears) || ageYears < 0) {
+    throw new Error('Starting age must be a non-negative integer.');
+  }
+  const originDate = dateFromWorldMinutes(0, originIso);
+  const birthDate = addCalendarYears(originDate, -ageYears);
+  const birthMinutes = (birthDate.getTime() - originDate.getTime()) / 60_000;
+  if (!Number.isSafeInteger(birthMinutes) || birthMinutes > 0) {
+    if (ageYears === 0 && birthMinutes === 0) return 0;
+    throw new Error('Could not calculate a valid character birth date.');
+  }
+  return birthMinutes;
+}
+
 export function getLifeStage(ageYears: number): LifeStage {
   if (!Number.isInteger(ageYears) || ageYears < 0) throw new Error('Age must be a non-negative integer.');
   if (ageYears < 2) return 'newborn';
