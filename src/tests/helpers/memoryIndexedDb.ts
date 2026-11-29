@@ -18,16 +18,23 @@ function makeRequest<T>(result?: T): IDBRequest<T> {
 /** Small deterministic IndexedDB test double for the methods used by worldStore. */
 export interface MemoryIndexedDbFactory extends IDBFactory {
   corruptRecord(id: string, value: unknown): void;
+  blockNextOpen(): void;
+  readonly closedConnections: number;
 }
 
 export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
   const records = new Map<string, unknown>();
   let storeCreated = false;
+  let blockNextOpen = false;
+  let closedConnections = 0;
 
   const factory = {
     open: () => {
       const request = makeRequest<IDBDatabase>() as IDBOpenDBRequest;
+      const shouldBlock = blockNextOpen;
+      blockNextOpen = false;
       queueMicrotask(() => {
+        if (shouldBlock) request.onblocked?.({} as Event);
         const database = makeDatabase();
         (request as unknown as { result: IDBDatabase }).result = database;
         if (!storeCreated) {
@@ -57,7 +64,7 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
         return {} as IDBObjectStore;
       },
       transaction: () => makeTransaction(),
-      close: () => undefined,
+      close: () => { closedConnections += 1; },
       onversionchange: null,
       onclose: null,
       onabort: null,
@@ -157,5 +164,7 @@ export function createMemoryIndexedDb(): MemoryIndexedDbFactory {
     corruptRecord: (id: string, value: unknown) => {
       records.set(id, structuredClone(value));
     },
+    blockNextOpen: () => { blockNextOpen = true; },
+    get closedConnections() { return closedConnections; },
   }) as unknown as MemoryIndexedDbFactory;
 }
