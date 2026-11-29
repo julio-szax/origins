@@ -163,8 +163,23 @@ export async function saveWorld(world: World, factory: IDBFactory = indexedDB): 
   try {
     const transaction = database.transaction(WORLD_STORE, 'readwrite');
     const completed = transactionResult(transaction);
-    transaction.objectStore(WORLD_STORE).put(record);
-    await completed;
+    const store = transaction.objectStore(WORLD_STORE);
+    const existing = store.get(record.id);
+    let missingWorld = false;
+    existing.onsuccess = () => {
+      if (existing.result === undefined) {
+        missingWorld = true;
+        transaction.abort();
+        return;
+      }
+      store.put(record);
+    };
+    try {
+      await completed;
+    } catch (error) {
+      if (missingWorld) throw new Error('Cannot save a world that does not exist.');
+      throw error;
+    }
   } finally {
     database.close();
   }
