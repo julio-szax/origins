@@ -1,6 +1,6 @@
 # ORIGINS — Documentação do projeto
 
-**Versão:** 1.1 — 28/11/2026  
+**Versão:** 1.2 — 29/11/2026  
 **Objetivo:** servir como referência de produto e execução para desenvolver ORIGINS com Claude, preservando decisões já aprovadas e reduzindo consumo de tokens.
 
 ## Como usar esta documentação
@@ -25,6 +25,8 @@ Se houver conflito entre documentos, não escolha silenciosamente: registre o co
 - `ARCHITECTURE.md`: arquitetura e padrões técnicos.
 - `ROADMAP.md`: fases, entregáveis e critérios de conclusão.
 - `AI_RULES.md`: integração segura e econômica de IA.
+- `CHARACTER.md`: personagem, desenvolvimento, aptidões, interesses e aprendizagem.
+- `ACTIONS.md`: contratos do sistema de ações com duração.
 - `PROGRESS.md`: estado do projeto e próxima tarefa.
 
 ## Princípios
