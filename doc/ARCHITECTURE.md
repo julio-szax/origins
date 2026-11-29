@@ -109,3 +109,11 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 - IA não executa código nem altera estado diretamente.
 - Limitar tamanho/frequência de entradas e chamadas.
 - Não enviar dados pessoais/sensíveis a serviços externos sem decisão explícita e aviso adequado.
+
+
+### Autosave (Etapa 5)
+
+- Autosave periódico a cada 5 minutos de tempo real enquanto a sessão do mundo estiver ativa.
+- Também salvar após acontecimentos importantes; salvamento manual e autosave usam a mesma operação de sobrescrita do único registro do mundo.
+- Não criar snapshots, slots extras ou cópias históricas. Ao encerrar/pausar a sessão, o controlador periódico deve ser parado; o mundo não avança enquanto o app está fechado.
+- A integração do controlador ao ciclo de vida da sessão/interface permanece pendente até existir o fluxo de mundo ativo.
