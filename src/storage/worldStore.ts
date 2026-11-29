@@ -177,7 +177,7 @@ export async function saveWorld(world: World, factory: IDBFactory = indexedDB): 
     try {
       await completed;
     } catch (error) {
-      if (missingWorld) throw new Error('Cannot save a world that does not exist.');
+      if (missingWorld) throw new Error('Cannot save a world that does not exist.', { cause: error });
       throw error;
     }
   } finally {
