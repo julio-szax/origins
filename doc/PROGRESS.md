@@ -36,9 +36,9 @@
 - Testes em `src/tests/calendar.test.ts`, `src/tests/advanceTime.test.ts` e `src/tests/character.test.ts` cobrem calendário, avanço temporal, interrupções, criação, validação, idade, fases da vida e sinais de envelhecimento.
 - Etapa 3: `src/types/character.ts`, `src/systems/character/character.ts` e `src/systems/character/agingSystem.ts` implementam contrato do personagem, criação manual/aleatória/parcial com seed determinística, personalidade inicial, idade derivada e fases da vida.
 - Personalidade inicial usa cinco dimensões-base inspiradas no Big Five; os limites das fases são provisórios/revisáveis. Não há efeitos de gameplay nem interface nesta etapa. Detalhes em `doc/CHARACTER.md`.
-- Validação local: TypeScript global 5.8.3 compilou os módulos e testes novos com strict/noUnused; 33 testes (calendário, motor temporal e personagem) passaram em harness temporário compatível com as assertions. Vitest oficial e ESLint não puderam ser executados localmente porque `npm ci --offline` falhou por pacote ausente no cache.
-- CI remoto do commit `69b50a2` (etapas 1–2) passou: lint, testes e build.
-- Deploy Vercel da main no commit `69b50a2` está `READY`; logs confirmam `tsc -b`, Vite build e geração do service worker PWA.
+- Validação local: TypeScript global 5.8.3 compilou os módulos e testes novos com strict/noUnused; 33 testes (calendário, motor temporal e personagem) passaram em harness temporário compatível com as assertions. O npm oficial foi indisponível localmente por pacote ausente no cache offline.
+- CI oficial do commit `375ff6c` passou: `npm ci`, lint, testes e build.
+- Preview Vercel da etapa 3 e deploy Production da main no commit `375ff6c` estão `READY`; logs confirmam TypeScript, Vite build e geração do service worker PWA.
 
 ## Fase 1 — nova organização (6 etapas; detalhes no ROADMAP)
 1. Tipos base e motor temporal único.
@@ -54,7 +54,6 @@
 - Avanço até condição usa limite máximo obrigatório. Avanço até evento/compromisso fica pendente até sistemas que gerem esses eventos existirem.
 
 ## O que falta
-- Validar remotamente a etapa 3 (CI e deploy).
 - Etapas 4–6 da Fase 1 e fases 2 a 8.
 
 ## Dependências e dificuldades previstas
@@ -87,4 +86,4 @@ Avançar para a **etapa 4**: contrato de ações com estimativa, confirmação, 
 - 28/11/2026 — Documentação revisada e PDF consolidado (versão 1.1).
 - 29/11/2026 — Conferência do repositório identificou código das etapas 1–2 ausente. Reconstruídas na estrutura principal; adicionados testes e workflow de CI. Validação local parcial por indisponibilidade do registry npm.
 - 29/11/2026 — CI remoto das etapas 1–2 passou (lint, testes e build); deploy Vercel do commit `69b50a2` confirmado `READY`.
-- 29/11/2026 — Etapa 3 implementada no domínio: criação de personagem, personalidade inicial determinística, idade/fases derivadas e sinais de aniversário/transição. Testes locais com harness alternativo passaram; CI e deploy pendentes para o novo commit.
+- 29/11/2026 — Etapa 3 implementada no domínio: criação de personagem, personalidade inicial determinística, idade/fases derivadas e sinais de aniversário/transição. CI (lint/test/build) e deploy Vercel preview/production no commit `375ff6c` passaram.
