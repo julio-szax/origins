@@ -16,6 +16,7 @@ import { neutralTestAction } from '../systems/actions/testAction';
 const world: World = {
   id: 'action-world',
   currentTimeMinutes: 120,
+  calendarOriginIso: '2026-01-01T00:00:00.000Z',
   settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
 

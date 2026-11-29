@@ -3,7 +3,7 @@ import type { InterruptionSignal } from '../../types/time';
 import type { SimulationSystem } from '../../types/world';
 import { getAgeAtTime, getLifeStage } from './character';
 
-const LIFE_STAGE_MILESTONES = [1, 4, 13, 18, 30, 60, 75];
+const LIFE_STAGE_MILESTONES = [2, 6, 12, 18, 30, 45, 65];
 
 function findBirthdayMinute(character: Character, originIso: string, ageYears: number, low: number, high: number): number {
   let left = low;

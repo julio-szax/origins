@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createCharacter,
   getAgeAtTime,
+  getBirthTimeMinutesForAge,
   getLifeStage,
   validateCharacter,
 } from '../systems/character/character';
@@ -31,6 +32,26 @@ const world: World = {
   currentTimeMinutes: 0,
   settings: { interruptionSensitivity: 'critical-and-important', difficultyPreset: 'normal' },
 };
+
+describe('life-stage starting age', () => {
+  it('calculates a birth minute that produces the exact selected starting age', () => {
+    for (const age of [0, 2, 6, 12, 18, 30, 45, 65]) {
+      const birthMinute = getBirthTimeMinutesForAge(age, origin);
+      expect(getAgeAtTime(birthMinute, 0, origin).years).toBe(age);
+    }
+  });
+
+  it('uses calendar years and clamps leap-day birthdays safely', () => {
+    const leapDayOrigin = '2024-02-29T12:30:00.000Z';
+    const birthMinute = getBirthTimeMinutesForAge(1, leapDayOrigin);
+    expect(getAgeAtTime(birthMinute, 0, leapDayOrigin).years).toBe(1);
+  });
+
+  it('rejects invalid starting ages', () => {
+    expect(() => getBirthTimeMinutesForAge(-1, origin)).toThrow();
+    expect(() => getBirthTimeMinutesForAge(1.5, origin)).toThrow();
+  });
+});
 
 describe('character creation and validation', () => {
   it('creates deterministic personalities from the same seed', () => {
@@ -70,14 +91,21 @@ describe('character creation and validation', () => {
 
   it('rejects invalid character data and out-of-range traits', () => {
     expect(() => validateCharacter({ ...character, name: '  ' })).toThrow();
-    expect(() => validateCharacter({ ...character, birthTimeMinutes: -1 })).toThrow();
+    expect(() => validateCharacter({ ...character, birthTimeMinutes: 1.5 })).toThrow();
     expect(() => validateCharacter({ ...character, personality: { ...personality, openness: 101 } })).toThrow();
+  });
+
+  it('allows a character to have been born before the world calendar starts', () => {
+    const result = createCharacter({ id: 'older', name: 'Older', birthTimeMinutes: -525600, mode: 'manual', personality });
+    expect(result.birthTimeMinutes).toBe(-525600);
+    expect(getAgeAtTime(result.birthTimeMinutes, 0, origin).years).toBe(1);
   });
 });
 
 describe('age and life-stage calculation', () => {
   it('calculates age without storing a mutable age field', () => {
     expect(getAgeAtTime(0, 525600, origin)).toMatchObject({ years: 1, months: 0 });
+    expect(getAgeAtTime(-525600, 0, origin)).toMatchObject({ years: 1, months: 0 });
   });
 
   it('does not count a birthday until the calendar anniversary is reached', () => {
@@ -99,14 +127,21 @@ describe('age and life-stage calculation', () => {
   });
 
   it('maps ages to the expected life stages', () => {
-    expect(getLifeStage(0)).toBe('infant');
-    expect(getLifeStage(1)).toBe('toddler');
-    expect(getLifeStage(4)).toBe('child');
-    expect(getLifeStage(13)).toBe('adolescent');
+    expect(getLifeStage(0)).toBe('newborn');
+    expect(getLifeStage(2)).toBe('early-childhood');
+    expect(getLifeStage(6)).toBe('child');
+    expect(getLifeStage(12)).toBe('adolescent');
     expect(getLifeStage(18)).toBe('young-adult');
     expect(getLifeStage(30)).toBe('adult');
-    expect(getLifeStage(60)).toBe('senior');
-    expect(getLifeStage(75)).toBe('elder');
+    expect(getLifeStage(45)).toBe('middle-age');
+    expect(getLifeStage(65)).toBe('senior');
+    expect(getLifeStage(1)).toBe('newborn');
+    expect(getLifeStage(5)).toBe('early-childhood');
+    expect(getLifeStage(11)).toBe('child');
+    expect(getLifeStage(17)).toBe('adolescent');
+    expect(getLifeStage(29)).toBe('young-adult');
+    expect(getLifeStage(44)).toBe('adult');
+    expect(getLifeStage(64)).toBe('middle-age');
   });
 });
 
@@ -115,9 +150,9 @@ describe('aging simulation signals', () => {
     const system = createAgingSystem(character, origin);
     const result = system.simulate({
       world,
-      interval: { startTimeMinutes: 0, endTimeMinutes: 525600, durationMinutes: 525600 },
+      interval: { startTimeMinutes: 0, endTimeMinutes: 1051200, durationMinutes: 1051200 },
     });
-    expect(result.signals?.map((signal) => signal.severity)).toEqual(['routine', 'important']);
+    expect(result.signals?.map((signal) => signal.severity)).toEqual(['routine', 'routine', 'important']);
     expect(result.signals?.[0]?.atTimeMinutes).toBe(525600);
   });
 
@@ -128,7 +163,7 @@ describe('aging simulation signals', () => {
       interval: { startTimeMinutes: 0, endTimeMinutes: 1461 * 1440, durationMinutes: 1461 * 1440 },
     });
     expect(result.signals?.filter((signal) => signal.severity === 'routine')).toHaveLength(4);
-    expect(result.signals?.filter((signal) => signal.severity === 'important')).toHaveLength(2);
+    expect(result.signals?.filter((signal) => signal.severity === 'important')).toHaveLength(1);
   });
 
   it('ignores intervals that happen before the character is born', () => {

@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 1; etapas 1–4 integradas na `main`; etapa 5 (persistência e configurações por mundo) em desenvolvimento na branch `feature/persistence-stage-5`.
+**Fase atual:** Fase 1, etapa 6 (interface mínima), em desenvolvimento na branch `feature/ui-stage-6`. Etapas 1–5 integradas na `main`; persistência em IndexedDB nativo validada manualmente no Safari/iPhone com a página diagnóstica.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -15,7 +15,7 @@
 - Motor independente de React e de IA; regras como funções puras testáveis; estado versionado e validado.
 - Mundo pausa ao fechar o app; sem avanço offline.
 - Provisória (reversível): tempo de jogo como inteiro em minutos desde a origem do mundo; calendário derivado.
-- Provisória (reversível): calendário gregoriano; a origem do calendário (data/hora do minuto 0) é parâmetro do mundo, ainda não definida pelo design.
+- Calendário gregoriano; ao criar um mundo, a data e a hora locais atuais do aparelho são capturadas como origem imutável do minuto 0. O calendário do jogo usa dias fixos de 24 horas e não acompanha mudanças posteriores de fuso/DST do aparelho.
 - Permadeath é regra global e permanente do ORIGINS inteiro; não é escolhida na criação nem configurável por mundo. Todos os mundos têm um único save atual, sobrescrito por autosave ou salvamento manual; sem backup técnico, rollback ou restauração. Gravação atômica no IndexedDB; saves corrompidos não são restaurados de estado anterior.
 
 ## Decisões de design aprovadas (tempo)
@@ -39,6 +39,11 @@
 - Recreação pode sofrer saturação temporária quando repetida excessivamente; variedade pode ajudar sem bloquear atividades.
 - Saúde inclui lesões/doenças com limitações e recuperação contextual; infância é fase relevante de desenvolvimento por ambiente e experiências.
 - Detalhes nos documentos `GAME_DESIGN.md`, `CHARACTER.md` e `ROADMAP.md`. Mecânicas ainda não foram implementadas.
+
+## Decisões de design aprovadas (criação e fases de vida)
+- Na criação, o jogador escolhe a fase de vida inicial, não uma data de nascimento nem uma idade arbitrária. A idade inicial é fixa e corresponde ao primeiro ano da fase: recém-nascido (0), primeira infância (2), infância (6), adolescência (12), adulto jovem (18), adulto (30), meia-idade (45) ou idoso (65).
+- A idade continua sendo derivada do calendário e do nascimento. O domínio aceita nascimento anterior ao minuto zero do mundo (minutos negativos). A criação calcula a data de nascimento retroativamente a partir da idade fixa da fase escolhida e da origem do calendário.
+- O calendário de cada mundo começa automaticamente na data e hora locais do aparelho no momento da criação; essa origem é persistida no mundo e não muda se o relógio/fuso do aparelho mudar depois.
 
 ## Implementado (Fase 1, etapas 1–3 — domínio e motor)
 - `src/types/time.ts` e `src/types/world.ts`: contratos de tempo, mundo, sinais e sistemas de simulação.
@@ -64,11 +69,11 @@
 2. Interrupções e resumo/avanço condicional — concluída.
 3. Personagem, envelhecimento e personalidade inicial — concluída no domínio.
 4. Ações com duração e resultado imediato — concluída e integrada na `main`.
-5. Persistência e configurações por mundo — em desenvolvimento na `feature/persistence-stage-5`.
-6. Interface mínima — pendente.
+5. Persistência e configurações por mundo — concluída e integrada na `main`; IndexedDB nativo validado manualmente no Safari/iPhone pela página diagnóstica. A integração do autosave ao ciclo de vida da sessão permanece no escopo da etapa 6.
+6. Interface mínima — em desenvolvimento: tela de criação com nome e fase inicial, lista/abertura de mundos, painel de sessão com calendário e idade, avanço manual, ação de teste e autosave conectado ao mundo ativo. Controle de velocidade fica reservado ao modo observador da Fase 2.
 
 ## O que falta
-- Etapas 5–6 da Fase 1.
+- Etapa 6 da Fase 1.
 - Fases 2–8.
 
 ## Dependências e dificuldades previstas
@@ -81,7 +86,7 @@
 
 ## Decisões pendentes
 1. **Exportar/importar mundo Permadeath (Fase 8; não bloqueia a Fase 1).** Exportar e depois importar criaria um ponto de restauração. Decidir antes da Fase 8 (ex.: bloquear exportação em mundos Permadeath).
-2. **Origem do calendário:** data/hora inicial do mundo (minuto 0). Necessária na criação do mundo (etapas 3 e 6); até lá é parâmetro.
+
 - Fora do escopo agora: cidade inicial, primeiro conjunto de profissões, provedor/modelo de IA, monetização.
 
 ## Erros conhecidos
@@ -91,7 +96,7 @@
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Concluir a etapa 5 verificando persistência em IndexedDB nativo nos navegadores-alvo. A integração do autosave com o ciclo de vida da sessão deve ocorrer junto à etapa 6, quando a interface mínima criar o fluxo de mundo ativo.
+Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de jogo e fluxo de sessão, integrando a persistência e o controlador de autosave ao ciclo de vida do mundo ativo.
 
 ## Registro de execução
 - 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. CI GitHub (lint, testes e build) passou no commit `f8807fb`; Preview Vercel ficou READY. Adicionado controlador de autosave de 5 minutos e salvamento por eventos importantes/manual pela mesma operação; testes do controlador adicionados. Testes de persistência cobrem criação única, sobrescrita do save atual, carregamento, save ausente e identificação de saves corrompidos usando um test double determinístico de IndexedDB. Ainda falta validar em navegador real e integrar o controlador ao ciclo de vida da sessão/interface.
@@ -113,6 +118,17 @@ Concluir a etapa 5 verificando persistência em IndexedDB nativo nos navegadores
 - 29/11/2026 — Reforçada a integridade da etapa 5: `saveWorld` valida o registro atual antes de sobrescrevê-lo e recusa gravação sobre save corrompido/incompatível; o test double modela commit/abort transacional. Adicionados testes de isolamento entre mundos, proteção contra sobrescrita de save corrompido e preservação do registro após criação duplicada.
 - 29/11/2026 — Tratado caso de ciclo de vida do IndexedDB: abertura bloqueada que conclui tardiamente fecha a conexão para evitar vazamento.
 - 29/11/2026 — CI passou integralmente no commit `859ed74`: `npm ci`, lint, 72 testes e build. Preview Vercel do mesmo commit ficou READY. Isso não substitui teste em IndexedDB nativo de navegador/iOS.
-- 29/11/2026 — Tentativa de validar IndexedDB nativo no runner Node 24 falhou porque o runtime não expõe `indexedDB`; teste experimental removido. Validação real em Safari iOS continua pendente.
+- 29/11/2026 — Tentativa de validar IndexedDB nativo no runner Node 24 falhou porque o runtime não expõe `indexedDB`; teste experimental removido. Em seguida, a página diagnóstica separada foi executada manualmente no Safari/iPhone: o registro permaneceu após fechar completamente e reabrir o app. Isso confirma persistência do IndexedDB no navegador/instalação, mas não substitui testes integrados de `worldStore`.
 - 29/11/2026 — Criada página temporária de diagnóstico em `/?storage-test=1`, com banco IndexedDB separado (`origins-storage-diagnostic`) para não tocar nos saves reais. A página precisa de deploy e execução manual no iPhone; valida persistência da instalação/navegador, não substitui teste integrado de `worldStore`.
-- 29/11/2026 — Adicionado `netlify.toml` na branch `feature/persistence-stage-5` com build Vite (`npm ci && npm run build`), publicação de `dist`, fallback SPA e cache sem armazenamento para service worker/manifest. Netlify é apenas hospedagem temporária de Preview para validar IndexedDB/PWA no iPhone; Vercel permanece como hospedagem principal. Deploy Netlify ainda depende de conectar o repositório/autorizar a conta Netlify.
+- 29/11/2026 — Adicionado `netlify.toml` na branch `feature/persistence-stage-5` com build Vite (`npm ci && npm run build`), publicação de `dist`, fallback SPA e cache sem armazenamento para service worker/manifest. Netlify é apenas hospedagem temporária de Preview para validar IndexedDB/PWA no iPhone; Vercel permanece como hospedagem principal.
+- 29/11/2026 — PR #4 da etapa 5 integrado à `main` pelo commit `11116420d1fc9d9a0135eaebed40f6a37f91a51f`. O usuário confirmou que o teste manual no Safari/iPhone passou: após gravar o registro diagnóstico, fechar completamente e reabrir o app, o registro continuou disponível. A validação cobre a persistência do IndexedDB do navegador; a integração do autosave à sessão jogável será feita na etapa 6.
+- 29/11/2026 — Iniciada a etapa 6 na branch `feature/ui-stage-6`, criada a partir da `main` atualizada.
+- 29/11/2026 — Decisão aprovada para a criação: jogador escolhe uma fase de vida, com idade inicial fixa no primeiro ano da fase. Atualizados os limites de fases no domínio, os marcos de envelhecimento, os testes e `doc/CHARACTER.md`; a seleção da fase na interface e o cálculo do nascimento relativo ao início do mundo permanecem pendentes.
+- 29/11/2026 — Decisão aprovada: cada mundo captura automaticamente a data e hora locais do aparelho na criação. Adicionado `calendarOriginIso` ao estado do mundo, helper para capturar o relógio local como coordenada gregoriana estável, validação e testes. A interface de criação ainda será conectada a esse fluxo. CI GitHub passou (`npm ci`, lint, testes e build); Preview Netlify ficou READY. Preview Vercel indisponível por limite de builds da conta.
+- 29/11/2026 — PR #5 em rascunho para revisão incremental da etapa 6. A branch já tinha validação de domínio/calendário com CI GitHub aprovado e Preview Netlify READY; Preview Vercel bloqueado pelo limite de builds da conta.
+- 29/11/2026 — Etapa 6: adicionada criação de mundo com escolha de fase, nascimento calculado a partir da origem local, personagem persistido no mesmo registro do mundo, lista/abertura de mundos, painel de data/hora/idade, avanço manual e ação de teste usando o motor temporal. Autosave de cinco minutos conectado apenas enquanto o mundo está aberto; salvamento manual e após avanços/ações usam o mesmo registro. Incluído teste de persistência do personagem e cálculo de nascimento para as oito idades. A CI inicial encontrou uso de ref durante render, corrigido para sincronizar a referência em efeito. A CI seguinte encontrou expectativa desatualizada em app.test.tsx, atualizada para a nova tela inicial; a execução posterior validou lint, testes e build.
+
+- 29/11/2026 — Interface: ação de teste agora exige preparação, exibe a duração estimada e aguarda confirmação explícita antes de consumir tempo. Autosave recebe a referência mais recente do mundo sem leitura/escrita de ref durante render. A execução final de lint/test/build após essas correções ainda precisa ser confirmada pelo CI.
+
+- 29/11/2026 — CI GitHub run #93, no HEAD `95f7b24`, passou integralmente: `npm ci`, lint, 80 testes e build. O código funcional já havia sido testado pelo jogador no Preview Netlify; o deploy de atualização documental mais recente ainda estava pendente na última consulta. Preview Vercel continua bloqueado pelo limite de builds da conta. PR #5 permanece em rascunho e sem merge.
+- 29/11/2026 — O jogador confirmou que o Preview da Etapa 6 funcionou. Backlog futuro solicitado: histórico consultável de ações e eventos do mundo; opção de aleatorizar o nome do personagem durante a criação. Registrado em `doc/ROADMAP.md`; nenhum desses itens foi implementado nesta etapa.

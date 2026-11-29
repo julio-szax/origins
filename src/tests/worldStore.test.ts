@@ -15,6 +15,7 @@ import { createMemoryIndexedDb } from './helpers/memoryIndexedDb';
 const validWorld: World = {
   id: 'world-1',
   currentTimeMinutes: 120,
+  calendarOriginIso: '2026-01-01T00:00:00.000Z',
   settings: {
     interruptionSensitivity: 'critical-and-important',
     difficultyPreset: 'normal',
@@ -44,6 +45,10 @@ describe('world save validation', () => {
     expect(() => validateWorld(validWorld)).not.toThrow();
   });
 
+  it('rejects an invalid calendar origin', () => {
+    expect(() => validateWorld({ ...validWorld, calendarOriginIso: 'not-a-date' })).toThrow(/calendar origin/i);
+  });
+
   it('rejects invalid identifiers, time, settings and duplicate continuation IDs', () => {
     expect(() => validateWorld({ ...validWorld, id: ' ' })).toThrow(/id/i);
     expect(() => validateWorld({ ...validWorld, currentTimeMinutes: -1 })).toThrow(/time/i);
@@ -67,12 +72,41 @@ describe('IndexedDB world persistence', () => {
       id: validWorld.id,
       settings: validWorld.settings,
       initialTimeMinutes: 120,
+      calendarOriginIso: validWorld.calendarOriginIso,
     }, database);
     expect(created).toEqual(validWorld);
     await expect(createWorld({
       id: validWorld.id,
       settings: validWorld.settings,
     }, database)).rejects.toBeTruthy();
+  });
+
+  it('persists the player character with the world and exposes its name in the world list', async () => {
+    const database = createMemoryIndexedDb();
+    const playerCharacter = {
+      id: 'character-1',
+      name: 'Alex',
+      birthTimeMinutes: -525600,
+      creationMode: 'random' as const,
+      personality: {
+        openness: 50,
+        conscientiousness: 50,
+        extraversion: 50,
+        agreeableness: 50,
+        emotionalStability: 50,
+      },
+    };
+    await createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+      calendarOriginIso: validWorld.calendarOriginIso,
+      playerCharacter,
+    }, database);
+
+    await expect(loadWorld(validWorld.id, database)).resolves.toMatchObject({ playerCharacter });
+    await expect(listWorlds(database)).resolves.toMatchObject([
+      { id: validWorld.id, readable: true, characterName: 'Alex' },
+    ]);
   });
 
   it('overwrites the current save and loads only its latest state', async () => {

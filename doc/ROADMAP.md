@@ -14,13 +14,13 @@ Entregar uma versão jogável cedo e expandir por incrementos. Arquitetura prepa
 3. Personagem, envelhecimento e personalidade inicial: nascimento, idade derivada do calendário, fases da vida, criação manual/aleatória/parcial (com seed). O envelhecimento é o primeiro sistema a publicar sinais de interrupção.
 4. Ações com duração e resultado imediato: contrato de ação (estimativa, confirmação, duração real, resultado, narrativa-modelo) e variação por fatores plugáveis, com ações de teste simples e neutras; interrupção por evento crítico (tempo consumido mantido, progresso parcial preservado, retomada só quando a atividade permitir).
 5. Persistência e configurações por mundo: IndexedDB, autosave periódico a cada 5 minutos e após eventos importantes, salvamento manual usando o mesmo save, múltiplos mundos isolados, versão e validação; presets de dificuldade e sensibilidade de interrupções; Permadeath como regra global e permanente do jogo, sem flag/configuração por mundo, um único save sobrescrito e nenhum caminho para carregar estado anterior; efeitos da morte ficam para depois.
-6. Interface mínima: criar mundo (sem opção de Permadeath, pois é regra global), painel com data/hora/idade, pausa e velocidades 1x/2x/5x/10x, menu de avanço, ação de teste com estimativa e resultado, resumo do avanço, lista de mundos.
+6. Interface mínima: criar mundo (sem opção de Permadeath, pois é regra global), escolher fase de vida inicial, painel com data/hora/idade, avanço manual por durações, ação de teste com estimativa e resultado, resumo de sinais, lista de mundos e integração do autosave à sessão ativa. Controle de velocidade fica reservado ao modo observador da Fase 2.
 
 **Aceite:** criar, jogar, fechar/reabrir e continuar um mundo; mesmo intervalo gera o mesmo calendário e idade por relógio, avanço manual ou ação; interrupção crítica para o avanço em qualquer velocidade; rotineiras só aparecem no resumo; ação aplica a duração real imediatamente, sem espera; mundos não compartilham estado; testes de salvamento passam; todos os mundos seguem Permadeath global, não existe configuração individual, cada mundo tem um único save e nenhum caminho do código carrega estado anterior (coberto por testes).
 **Não incluir:** IA, necessidades, NPCs autônomos, economia, atributos/habilidades reais, decisões autônomas do personagem, história global profunda, centenas de profissões. O controle de velocidade existe, mas o alternador do modo observador só aparece quando houver comportamento autônomo (Fase 2), para não haver botão sem função.
 
 ## Fase 2 — Vida cotidiana
-**Escopo:** necessidades configuráveis; humor/satisfação; atividades reais com duração e variação contextual (sobre o contrato da Fase 1); rotina e automação; modo observador com decisões autônomas do personagem; atributos e aptidões iniciais; interesses/paixões; habilidades e conhecimento; aprendizagem por prática/estudo, esquecimento gradual por desuso, manutenção e reaprendizado; prioridades e agendas adaptáveis; testes apenas para ações relevantes; família e relações básicas; eventos contextuais iniciais.
+**Escopo:** necessidades configuráveis; humor/satisfação; atividades reais com duração e variação contextual (sobre o contrato da Fase 1); rotina e automação; modo observador com decisões autônomas do personagem e controle de velocidade (1x/2x/5x/10x) disponível somente nesse modo; atributos e aptidões iniciais; interesses/paixões; habilidades e conhecimento; aprendizagem por prática/estudo, esquecimento gradual por desuso, manutenção e reaprendizado; prioridades e agendas adaptáveis; testes apenas para ações relevantes; família e relações básicas; eventos contextuais iniciais.
 - Recreação: variedade e saturação temporária para atividades repetidas, evitando punição ou bloqueio permanente.
 - Relações: vínculos desenvolvidos por histórico e interações, com confiança, intimidade, amizade, romance, rivalidade e ressentimento em evolução contextual.
 **Aceite:** ações alteram necessidades/tempo; aprendizagem e decadência são coerentes e testáveis; reaprender é mais eficiente que começar do zero; automação respeita configurações; relações e humor reagem a eventos; resultados de teste são reproduzíveis em testes.
@@ -64,3 +64,11 @@ Implementar por módulos, não em bloco único:
 - O proprietário pode repriorizar, mas O ChatGPT deve registrar impacto em dependências.
 - Sistemas avançados podem ser adiados sem comprometer a base.
 - Cada fase deve terminar com demonstração jogável e resumo curto.
+
+
+## Melhorias futuras solicitadas pelo jogador
+Itens registrados como backlog; não fazem parte do escopo concluído da Etapa 6 e devem ser planejados antes da implementação:
+
+- **Histórico de ações e eventos:** disponibilizar uma linha do tempo consultável com as ações realizadas pelo personagem e os eventos relevantes ocorridos no mundo. Definir posteriormente filtros, níveis de detalhe e política de retenção, sem perder o histórico necessário à biografia e à integridade do mundo.
+- **Aleatorizar nome do personagem:** oferecer, durante a criação do personagem, uma opção para gerar um nome aleatório. A opção deve complementar a entrada manual, não substituí-la.
+

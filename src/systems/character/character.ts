@@ -75,8 +75,8 @@ export function validatePersonality(personality: Partial<PersonalityTraits>, req
 export function validateCharacter(character: Character): void {
   if (!character.id.trim()) throw new Error('Character id is required.');
   if (!character.name.trim()) throw new Error('Character name is required.');
-  if (!Number.isInteger(character.birthTimeMinutes) || character.birthTimeMinutes < 0) {
-    throw new Error('Character birth time must be a non-negative integer.');
+  if (!Number.isInteger(character.birthTimeMinutes)) {
+    throw new Error('Character birth time must be an integer.');
   }
   if (!['manual', 'random', 'partial'].includes(character.creationMode)) {
     throw new Error('Invalid character creation mode.');
@@ -87,8 +87,8 @@ export function validateCharacter(character: Character): void {
 export function createCharacter(input: CharacterCreationInput): Character {
   if (!input.id.trim()) throw new Error('Character id is required.');
   if (!input.name.trim()) throw new Error('Character name is required.');
-  if (!Number.isInteger(input.birthTimeMinutes) || input.birthTimeMinutes < 0) {
-    throw new Error('Character birth time must be a non-negative integer.');
+  if (!Number.isInteger(input.birthTimeMinutes)) {
+    throw new Error('Character birth time must be an integer.');
   }
 
   let personality: PersonalityTraits;
@@ -148,16 +148,31 @@ function addCalendarMonths(date: Date, months: number): Date {
   return clampedDateInMonth(date, year, month);
 }
 
+/** Returns the world-relative birth minute for a character starting at an exact age on minute zero. */
+export function getBirthTimeMinutesForAge(ageYears: number, originIso: string): WorldTimeMinutes {
+  if (!Number.isInteger(ageYears) || ageYears < 0) {
+    throw new Error('Starting age must be a non-negative integer.');
+  }
+  const originDate = dateFromWorldMinutes(0, originIso);
+  const birthDate = addCalendarYears(originDate, -ageYears);
+  const birthMinutes = (birthDate.getTime() - originDate.getTime()) / 60_000;
+  if (!Number.isSafeInteger(birthMinutes) || birthMinutes > 0) {
+    if (ageYears === 0 && birthMinutes === 0) return 0;
+    throw new Error('Could not calculate a valid character birth date.');
+  }
+  return birthMinutes;
+}
+
 export function getLifeStage(ageYears: number): LifeStage {
   if (!Number.isInteger(ageYears) || ageYears < 0) throw new Error('Age must be a non-negative integer.');
-  if (ageYears < 1) return 'infant';
-  if (ageYears < 4) return 'toddler';
-  if (ageYears < 13) return 'child';
+  if (ageYears < 2) return 'newborn';
+  if (ageYears < 6) return 'early-childhood';
+  if (ageYears < 12) return 'child';
   if (ageYears < 18) return 'adolescent';
   if (ageYears < 30) return 'young-adult';
-  if (ageYears < 60) return 'adult';
-  if (ageYears < 75) return 'senior';
-  return 'elder';
+  if (ageYears < 45) return 'adult';
+  if (ageYears < 65) return 'middle-age';
+  return 'senior';
 }
 
 export function getAgeAtTime(
@@ -165,8 +180,8 @@ export function getAgeAtTime(
   currentTimeMinutes: WorldTimeMinutes,
   originIso: string,
 ): CharacterAge {
-  if (!Number.isInteger(birthTimeMinutes) || birthTimeMinutes < 0) {
-    throw new Error('Character birth time must be a non-negative integer.');
+  if (!Number.isInteger(birthTimeMinutes)) {
+    throw new Error('Character birth time must be an integer.');
   }
   if (!Number.isInteger(currentTimeMinutes) || currentTimeMinutes < birthTimeMinutes) {
     throw new Error('Cannot calculate age before the character is born.');

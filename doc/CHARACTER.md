@@ -6,7 +6,7 @@ Esta etapa implementa contratos e lógica de domínio, sem interface, aparência
 
 ## Identidade e criação
 
-Um personagem possui ID estável, nome, instante de nascimento em minutos do mundo, modo de criação e personalidade inicial. A idade não é armazenada: é derivada do calendário e do nascimento para evitar inconsistências.
+Um personagem possui ID estável, nome, instante de nascimento em minutos relativos ao calendário do mundo, modo de criação e personalidade inicial. O nascimento pode anteceder o minuto zero do mundo (valor negativo), permitindo iniciar a partida com o personagem já em uma fase posterior. A idade não é armazenada: é derivada do calendário e do nascimento para evitar inconsistências.
 
 Modos disponíveis no contrato:
 - **Manual:** exige todos os traços de personalidade fornecidos.
@@ -56,14 +56,14 @@ Anos completos, meses completos e dias são calculados com aniversários de cale
 
 | Idade | Fase |
 |---|---|
-| 0 | Bebê (infant) |
-| 1–3 | Criança pequena (toddler) |
-| 4–12 | Criança (child) |
-| 13–17 | Adolescente (adolescent) |
-| 18–29 | Jovem adulto (young-adult) |
-| 30–59 | Adulto (adult) |
-| 60–74 | Idoso (senior) |
-| 75+ | Idoso avançado (elder) |
+| 0–1 | Recém-nascido (newborn) |
+| 2–5 | Primeira infância (early-childhood) |
+| 6–11 | Infância (child) |
+| 12–17 | Adolescência (adolescent) |
+| 18–29 | Adulto jovem (young-adult) |
+| 30–44 | Adulto (adult) |
+| 45–64 | Meia-idade (middle-age) |
+| 65+ | Idoso (senior) |
 
 ## Sistema de envelhecimento
 

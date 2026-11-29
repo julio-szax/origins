@@ -61,7 +61,7 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 ## 4.1 Motor temporal único
 - Todo avanço de tempo passa por uma única função do motor (`advanceTime`); nenhum sistema, tela ou ação altera o calendário por conta própria.
 - Pedidos de avanço: duração fixa, até data/hora, até condição, até evento/compromisso. O relógio em tempo real só chama `advanceTime` a cada tick, convertendo tempo real em tempo de jogo (1x = 60 min de jogo por minuto real; multiplicadores 2, 5 e 10). A proporção fica em constante de configuração.
-- Tempo de jogo guardado como inteiro (minutos desde a origem do mundo); data, hora e idade são derivadas pelo calendário. *(decisão técnica provisória, reversível)*
+- Tempo de jogo guardado como inteiro (minutos desde a origem do mundo); data, hora e idade são derivadas pelo calendário. Ao criar um mundo, a origem (minuto 0) captura automaticamente a data e a hora locais do aparelho. Os campos locais são preservados como coordenada gregoriana sem fuso: cada dia do mundo tem 24 horas fixas e não muda se o fuso/DST do aparelho mudar depois da criação.
 - O avanço é processado em passos curtos; a cada passo os sistemas registrados recebem o intervalo e retornam alterações e sinais. Sistemas futuros se registram por contrato, sem mudar o motor.
 - Sinais de interrupção têm severidade crítica, importante ou rotineira. Crítica para na hora; importante depende da sensibilidade configurada no mundo; rotineira só entra no resumo. O avanço retorna o tempo efetivamente avançado, o motivo da parada e o resumo.
 - Ações: o motor calcula a estimativa (função pura) e, ao confirmar, calcula duração real, resultado e narrativa de forma determinística (seed), depois chama `advanceTime` pela duração real. Sem espera em tempo real. Os fatores de variação são plugáveis; cada sistema entra com os seus quando existir. Se um sinal crítico interromper a ação, o motor mantém o tempo já consumido, preserva o progresso parcial e a ação declara se é retomável (campo do contrato de ação).
@@ -116,12 +116,20 @@ A estrutura pode evoluir se houver justificativa. Não criar pastas vazias para 
 - Autosave periódico a cada 5 minutos de tempo real enquanto a sessão do mundo estiver ativa.
 - Também salvar após acontecimentos importantes; salvamento manual e autosave usam a mesma operação de sobrescrita do único registro do mundo.
 - Não criar snapshots, slots extras ou cópias históricas. Ao encerrar/pausar a sessão, o controlador periódico deve ser parado; o mundo não avança enquanto o app está fechado.
-- A integração do controlador ao ciclo de vida da sessão/interface permanece pendente até existir o fluxo de mundo ativo.
+- A interface mínima inicia o controlador somente enquanto um mundo está aberto e o interrompe ao retornar à lista; o estado atual do mundo é obtido por referência para evitar autosave de uma versão desatualizada.
 
 
 ### Integridade da persistência (Etapa 5)
 
 - `createWorld` cria o registro inicial usando inserção que falha se o ID já existir. Aberturas de banco bloqueadas falham de forma explícita; se a requisição abrir tardiamente após o bloqueio, a conexão tardia é fechada para evitar vazamento.
 - `saveWorld` só sobrescreve um mundo já criado e previamente validado; recusa sobrescrever registros corrompidos ou de versão incompatível. Autosave e salvamento manual não criam mundos implicitamente.
-- Testes automatizados exercitam criação, sobrescrita, isolamento entre mundos, abortos, carregamento e preservação de registros corrompidos com um test double determinístico que modela commit/rollback transacional. A tentativa de executar testes com IndexedDB nativo no runner Node 24 falhou porque o runtime do CI não expõe `indexedDB`; não foi adicionada uma falsa camada nativa. A confirmação em navegador real (especialmente Safari/iOS) continua pendente.
-- O controlador de autosave já suporta o intervalo de cinco minutos e salvamentos acionados por eventos, mas a tela atual ainda não mantém um mundo ativo. A conexão ao ciclo de vida da sessão será feita quando a etapa de interface mínima introduzir esse fluxo; não iniciar timers globais na tela inicial.
+- Testes automatizados exercitam criação, sobrescrita, isolamento entre mundos, abortos, carregamento e preservação de registros corrompidos com um test double determinístico que modela commit/rollback transacional. O runner Node 24 não expõe `indexedDB`, portanto não foi adicionada uma falsa camada nativa. A página diagnóstica temporária usa banco separado e foi validada manualmente no Safari/iPhone: o registro permaneceu após fechar completamente e reabrir o app. Isso confirma a persistência do IndexedDB no navegador/instalação, mas não substitui testes integrados de `worldStore` em navegador.
+- O controlador de autosave já suporta o intervalo de cinco minutos e salvamentos acionados por eventos, mas a tela atual ainda não mantém um mundo ativo. Na etapa 6, conectar o controlador ao ciclo de vida da sessão do mundo ativo; não iniciar timers globais na tela inicial.
+
+
+### Sessão jogável mínima (Etapa 6)
+
+- O personagem principal é persistido dentro do registro único do seu mundo (World.playerCharacter); não há banco/slot separado que possa divergir do mundo.
+- A criação captura uma única origem de calendário local e calcula a data de nascimento retroativamente a partir da idade inicial fixa da fase escolhida.
+- A tela ativa deriva data/hora e idade do calendário; avanços manuais e ações passam pelo motor temporal e salvam o resultado no mesmo registro.
+- O controlador de autosave periódico fica ativo apenas enquanto um mundo está aberto. A velocidade em tempo real não aparece na interface mínima: os controles 1x/2x/5x/10x ficam reservados ao modo observador da Fase 2.
