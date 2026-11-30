@@ -85,11 +85,13 @@ describe('character creation and validation', () => {
     expect(child.development?.potential).toEqual(child.genetics?.attributes);
   });
 
-  it('generates genetic profiles for manually created characters without requiring a seed', () => {
+  it('generates reproducible development and genetic profiles for manually created characters without requiring a seed', () => {
     const first = createCharacter({ id: 'manual-id', name: 'Manual', birthTimeMinutes: 0, mode: 'manual', personality });
     const second = createCharacter({ id: 'manual-id', name: 'Manual', birthTimeMinutes: 0, mode: 'manual', personality });
     expect(first.genetics).toEqual(second.genetics);
-    expect(first.development).toBeUndefined();
+    expect(first.development).toBeDefined();
+    expect(first.development).toEqual(second.development);
+    expect(first.development?.potential).toEqual(first.genetics?.attributes);
   });
 
   it('requires a seed for random or partial creation', () => {
