@@ -98,7 +98,7 @@ export interface Character {
   personality: PersonalityTraits;
   /**
    * Optional only for compatibility with characters saved before Phase 2.
-   * New random/partial characters receive a complete development profile.
+   * Every character created by the Phase 2 creation flow receives a complete profile.
    */
   development?: CharacterDevelopment;
   /** Optional only for compatibility with characters saved before genetic inheritance was introduced. */
