@@ -6,6 +6,7 @@ import type {
   PersonalityTraits,
 } from '../../types/character';
 import type { WorldTimeMinutes } from '../../types/time';
+import { createCharacterDevelopment, validateCharacterDevelopment } from './development';
 
 const PERSONALITY_KEYS: (keyof PersonalityTraits)[] = [
   'openness',
@@ -82,6 +83,7 @@ export function validateCharacter(character: Character): void {
     throw new Error('Invalid character creation mode.');
   }
   validatePersonality(character.personality);
+  if (character.development !== undefined) validateCharacterDevelopment(character.development);
 }
 
 export function createCharacter(input: CharacterCreationInput): Character {
@@ -108,12 +110,19 @@ export function createCharacter(input: CharacterCreationInput): Character {
     }
   }
 
+  const development = input.seed !== undefined
+    ? createCharacterDevelopment(input.seed, input.development)
+    : input.development !== undefined
+      ? createCharacterDevelopment(input.id, input.development)
+      : undefined;
+
   const character: Character = {
     id: input.id,
     name: input.name.trim(),
     birthTimeMinutes: input.birthTimeMinutes,
     creationMode: input.mode,
     personality,
+    ...(development ? { development } : {}),
   };
   validateCharacter(character);
   return character;
