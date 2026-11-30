@@ -192,3 +192,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **influência contextual da confiança sobre relatos**. Confiança, vínculos, personalidade e experiências podem influenciar a receptividade do personagem, mas mesmo alguém de confiança pode estar errado ou mentir. Mecanismos, condições, ritmo, fatores específicos, interações e limites seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a **investigação e busca pela verdade**. Jogador e NPCs podem investigar acontecimentos, procurar evidências, questionar pessoas e tentar descobrir o que realmente ocorreu; NPCs também podem iniciar investigações por iniciativa própria, inclusive sobre acontecimentos ligados às próprias vidas e relacionamentos. A investigação pode confrontar lembranças, relatos e testemunhos, sem alterar o acontecimento objetivo e sem garantir descoberta completa. Tipos/confiabilidade de evidências, procedimentos, critérios de autonomia, custos, ritmo e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
