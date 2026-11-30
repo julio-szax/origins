@@ -370,6 +370,11 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Buscas podem ser iniciadas, interrompidas ou retomadas conforme circunstâncias, vontades, relações e acontecimentos. Resultados e consequências não são garantidos nem predeterminados.
 - Procedimentos e mecânicas específicas permanecem pendentes; nenhuma implementação foi feita.
 
+**Contato entre familiares separados — diretriz aprovada:**
+- Quando familiares estão separados, o contato pode ocorrer por diferentes meios disponíveis e adequados ao contexto, como visitas, cartas, ligações, mensagens, redes sociais/tecnologias equivalentes, intermediários ou oportunidades espontâneas.
+- Disponibilidade, acesso, frequência, iniciativa, vontade e continuidade do contato dependem das circunstâncias e das pessoas envolvidas. Tentativas podem falhar, haver períodos sem contato ou ocorrer retomadas.
+- Não existe frequência padrão, contato obrigatório ou garantia de manutenção do vínculo. Nenhuma mecânica foi implementada por esta decisão.
+
 **Vínculos entre irmãos e familiares durante o acolhimento — diretriz aprovada:**
 - Irmãos e outros familiares podem permanecer juntos, ser acolhidos separadamente, ter arranjos mistos, reencontrar-se posteriormente ou manter contato em diferentes condições, conforme cada situação.
 - Decisões e possibilidades dependem das circunstâncias, necessidades e relações individuais, leis aplicáveis, recursos disponíveis, decisões das pessoas envolvidas e acontecimentos. Não há obrigação universal de manter irmãos juntos ou separá-los.
