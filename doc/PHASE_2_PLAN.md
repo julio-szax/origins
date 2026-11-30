@@ -351,6 +351,12 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - A individualização não significa aleatoriedade: as respostas devem ser coerentes com o personagem e com as circunstâncias, sem resultados universais ou determinísticos.
 - Esta é uma diretriz de design; não define fórmulas, pesos, gatilhos, ritmos ou mecanismos e não representa implementação de mecânicas.
 
+**Diversidade dos modelos de acolhimento — diretriz aprovada:**
+- Cada mundo pode apresentar diferentes modelos de acolhimento de menores, compatíveis com seu contexto histórico, social, cultural e legal, incluindo acolhimento familiar, abrigos, instituições residenciais ou outras formas que façam sentido naquele contexto.
+- Não existe catálogo obrigatório, modelo universal ou garantia de que todas as formas estejam presentes. Estrutura, disponibilidade, funcionamento e qualidade variam conforme o mundo, a região, a instituição e as circunstâncias.
+- A forma de acolhimento e a experiência de cada personagem dependem das circunstâncias concretas e da individualidade dos envolvidos; não se presume um resultado padrão.
+- Esta diretriz não define modelos específicos, critérios de encaminhamento ou mecânicas; nenhuma implementação foi feita.
+
 ## Estrutura familiar — vínculos biológicos/legais e percepção individual (diretriz aprovada)
 
 - O ORIGINS deve distinguir os vínculos de parentesco biológico e legal da percepção individual de família de cada personagem.
