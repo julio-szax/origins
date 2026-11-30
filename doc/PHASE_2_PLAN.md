@@ -357,6 +357,12 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - A forma de acolhimento e a experiência de cada personagem dependem das circunstâncias concretas e da individualidade dos envolvidos; não se presume um resultado padrão.
 - Esta diretriz não define modelos específicos, critérios de encaminhamento ou mecânicas; nenhuma implementação foi feita.
 
+**Transições de entrada, permanência e saída do acolhimento — diretriz aprovada:**
+- A entrada, permanência, saída e transição entre formas de acolhimento dependem das circunstâncias concretas, das leis aplicáveis, dos recursos disponíveis, das decisões das pessoas envolvidas e dos acontecimentos.
+- Possibilidades podem incluir retorno aos pais, acolhimento por parentes ou outra família, mudança para outra instituição, independência, permanência até a maioridade ou outras soluções adequadas ao contexto. Não são opções universais nem garantidas.
+- Situações podem mudar ao longo da vida: novos acolhimentos, retornos ou mudanças de arranjo podem ocorrer quando fizerem sentido.
+- Não há fluxo obrigatório nem resultado predeterminado; decisões e experiências são individualizadas. Procedimentos e mecânicas específicos permanecem pendentes; nenhuma implementação foi feita.
+
 ## Estrutura familiar — vínculos biológicos/legais e percepção individual (diretriz aprovada)
 
 - O ORIGINS deve distinguir os vínculos de parentesco biológico e legal da percepção individual de família de cada personagem.
