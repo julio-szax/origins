@@ -171,3 +171,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada **memória emocional dinâmica**. A intensidade emocional associada a lembranças pode diminuir, aumentar ou mudar de natureza com o tempo e novas experiências, inclusive relacionadas ao acontecimento. A lembrança factual é distinta da carga emocional: o personagem pode recordar claramente um fato sem sentir a emoção ou intensidade original. Isso não apaga o acontecimento nem determina perdão, esquecimento ou reconciliação. Mecanismos, ritmo, fatores, interações e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovado o **esquecimento natural e gradual**. Personagens podem esquecer detalhes ou, em determinadas situações, acontecimentos inteiros; a importância emocional e a repetição influenciam o processo. O esquecimento deve respeitar a individualidade e o contexto, sem resultado rígido ou determinístico. Esquecimento factual e mudança da carga emocional são dimensões distintas. Mecanismos, ritmo, critérios e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
