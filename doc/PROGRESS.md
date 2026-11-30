@@ -186,3 +186,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **consciência variável sobre a própria memória**. Personagens podem desconfiar das próprias lembranças, perceber contradições ou acreditar completamente em recordações falsas, conforme personalidade, contexto e experiências. Essa consciência não garante identificar corretamente uma lembrança falsa nem recuperar a versão objetiva. Mecanismos, fatores, condições, limites e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovadas **memórias individuais**. Cada personagem possui sua própria versão de um acontecimento; conversas podem influenciar essas lembranças, mas não as tornam automaticamente iguais. Mecanismos, condições, ritmo, fatores e limites seguem pendentes; nenhuma implementação foi feita nesta decisão.
