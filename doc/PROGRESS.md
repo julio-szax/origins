@@ -204,3 +204,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 29/11/2026 — Decisão do jogador: aprovada a **autonomia completa das investigações de NPCs**. NPCs podem iniciar, desenvolver, interromper e retomar investigações por conta própria, considerando seus objetivos, conhecimentos, recursos e circunstâncias. A autonomia não garante descoberta da verdade. Critérios de início, prioridade, desenvolvimento, interrupção e retomada, custos, ritmo, métodos e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+- 29/11/2026 — Decisão do jogador: aprovada a **liberdade completa de cooperação em investigações**. NPCs podem investigar individualmente, cooperar espontaneamente, formar grupos, abandonar parcerias ou voltar a investigar sozinhos. A cooperação não é obrigatória e cada NPC mantém autonomia conforme objetivos, conhecimentos, recursos e circunstâncias. Critérios para propor/aceitar/encerrar cooperação, compartilhar informações, organizar grupos, resolver divergências e distribuir esforços permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
