@@ -151,3 +151,12 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Fatores sem relevância para uma reação específica não precisam participar, mas podem ser relevantes em outras situações.
 - Esta regra complementa as reações individualizadas e o desenvolvimento gradual, sem fórmula rígida ou determinismo.
 - Critérios para selecionar fatores relevantes, interações, pesos, mecanismos e intensidades numéricas continuam pendentes. Não implementar valores ou regras inventados.
+
+
+**Interpretação subjetiva das experiências — diretriz aprovada:**
+- A reação de um personagem considera não apenas o acontecimento objetivo, mas também como ele próprio o interpreta.
+- Personagens diferentes podem atribuir significados distintos à mesma situação; por exemplo, uma crítica pode ser entendida como oportunidade de melhorar, humilhação ou demonstração de cuidado.
+- A interpretação individual pode alterar significativamente as consequências psicológicas, comportamentais e sociais da experiência.
+- A interpretação é influenciada pelo contexto individual do personagem, em conjunto com os fatores relevantes para aquela experiência. Ela não altera o fato objetivo ocorrido.
+- A interpretação subjetiva complementa as reações individualizadas e a participação contextual dos fatores; não estabelece uma fórmula rígida nem um resultado determinístico.
+- Os mecanismos de interpretação, fatores específicos, interações, pesos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
