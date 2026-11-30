@@ -265,3 +265,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - A condução dessas investigações deve considerar os objetivos, conhecimentos, recursos e circunstâncias de cada NPC.
 - A autonomia investigativa não garante que o NPC descubra a verdade; investigações podem ficar incompletas, ser interrompidas ou chegar a conclusões incorretas conforme as informações e evidências disponíveis.
 - Critérios para iniciar, priorizar, desenvolver, interromper e retomar investigações, além de custos, ritmo, métodos e limites, ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Liberdade completa de cooperação em investigações — diretriz aprovada:**
+- NPCs podem conduzir investigações individualmente ou cooperar espontaneamente com outros personagens.
+- Podem formar grupos para investigar, abandonar parcerias e voltar a conduzir investigações sozinhos.
+- A cooperação não é obrigatória: cada NPC mantém autonomia para decidir como conduzir suas investigações conforme seus objetivos, conhecimentos, recursos e circunstâncias.
+- Critérios para propor, aceitar ou encerrar cooperação, compartilhar informações, organizar grupos, resolver divergências e distribuir esforços ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
