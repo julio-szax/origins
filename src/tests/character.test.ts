@@ -60,6 +60,36 @@ describe('character creation and validation', () => {
     expect(first.personality).toEqual(second.personality);
     expect(first.development).toEqual(second.development);
     expect(first.development).toBeDefined();
+    expect(first.genetics).toBeDefined();
+    expect(first.development?.potential).toEqual(first.genetics?.attributes);
+  });
+
+
+  it('inherits genetic profiles from supplied parents during character creation', () => {
+    const parentAttributes = Object.fromEntries(
+      Object.keys(createCharacter({ id: 'template', name: 'Template', birthTimeMinutes: 0, mode: 'random', seed: 'template' }).genetics!.attributes)
+        .map((key) => [key, 70]),
+    ) as NonNullable<Character['genetics']>['attributes'];
+    const child = createCharacter({
+      id: 'child',
+      name: 'Child',
+      birthTimeMinutes: 0,
+      mode: 'random',
+      seed: 'child-seed',
+      geneticParents: {
+        mother: { id: 'mother', genetics: { attributes: parentAttributes } },
+        father: { id: 'father', genetics: { attributes: parentAttributes } },
+      },
+    });
+    expect(child.genetics?.parentSources).toEqual({ mother: 'existing', father: 'existing' });
+    expect(child.development?.potential).toEqual(child.genetics?.attributes);
+  });
+
+  it('generates genetic profiles for manually created characters without requiring a seed', () => {
+    const first = createCharacter({ id: 'manual-id', name: 'Manual', birthTimeMinutes: 0, mode: 'manual', personality });
+    const second = createCharacter({ id: 'manual-id', name: 'Manual', birthTimeMinutes: 0, mode: 'manual', personality });
+    expect(first.genetics).toEqual(second.genetics);
+    expect(first.development).toBeUndefined();
   });
 
   it('requires a seed for random or partial creation', () => {
