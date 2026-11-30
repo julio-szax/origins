@@ -100,6 +100,8 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 ## Registro de execução
 
+- 30/11/2026 — Diretriz aprovada: busca e reconexão com familiares separados pode ser iniciada por qualquer personagem, ser unilateral, nunca acontecer, ou ser interrompida/retomada. Motivações, disposição ao contato, resultados e consequências são contextuais e individualizados; sem garantias ou implementação.
+
 - 30/11/2026 — Diretriz aprovada: vínculos entre irmãos/familiares no acolhimento podem envolver convivência conjunta, separação, arranjos mistos, reencontros e contato continuado ou alterado, conforme contexto. Não existe obrigação universal de mantê-los juntos ou separá-los; consequências individuais e relacionais não são predeterminadas. Procedimentos específicos pendentes; sem implementação.
 
 - 30/11/2026 — Diretriz aprovada: transições de acolhimento (entrada, permanência, saída e mudança de arranjo) dependem do contexto, legislação, recursos, decisões e acontecimentos. Possibilidades incluem retorno aos pais, parentes, outra família, instituição, independência ou outras soluções; nenhuma é universal ou garantida. Arranjos podem mudar e acolhimentos posteriores podem acontecer. Sem fluxo fixo; procedimentos específicos pendentes e sem implementação.
