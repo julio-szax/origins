@@ -218,3 +218,11 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - A consciência não garante que o personagem identifique corretamente uma lembrança falsa ou consiga recuperar a versão objetiva do acontecimento.
 - Essa percepção deve respeitar a individualidade e o contexto, sem resultado rígido ou determinístico.
 - Mecanismos, fatores específicos, condições, limites e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Memórias individuais — diretriz aprovada:**
+- Cada personagem mantém sua própria versão e lembrança de um acontecimento.
+- Conversas, relatos e interações podem influenciar essas lembranças individuais.
+- A influência de uma conversa não torna automaticamente iguais as lembranças dos personagens envolvidos.
+- As diferenças entre lembranças devem continuar respeitando a individualidade e o contexto de cada personagem.
+- Mecanismos, condições, ritmo, fatores e limites dessa influência ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
