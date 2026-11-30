@@ -111,12 +111,12 @@ export function createCharacter(input: CharacterCreationInput): Character {
     }
   }
 
+  // Manual mode controls personality entry; every newly created character still
+  // receives an individual development profile. Legacy saves remain compatible
+  // because validation continues to accept characters without this field.
   const generationSeed = input.seed ?? input.id;
   const genetics = inheritCharacterGenetics(generationSeed, input.geneticParents);
-  const shouldCreateDevelopment = input.mode !== 'manual' || input.development !== undefined;
-  const development = shouldCreateDevelopment
-    ? createCharacterDevelopment(generationSeed, input.development, genetics.attributes)
-    : undefined;
+  const development = createCharacterDevelopment(generationSeed, input.development, genetics.attributes);
 
   const character: Character = {
     id: input.id,
