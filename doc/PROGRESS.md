@@ -262,3 +262,12 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Quais experiências/interações influenciam o processo, seus efeitos, condições, ritmo, intensidade e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
 
 - 29/11/2026 — Decisão do jogador: aprovada a **influência do tempo e do contexto na diminuição de ressentimentos e desconfiança**. O tempo pode contribuir para a diminuição, enquanto novas experiências e interações podem acelerar, desacelerar ou reverter esse processo conforme o contexto. A diminuição não é obrigatória nem implica necessariamente perdão, esquecimento ou restauração completa da confiança. Experiências relevantes, efeitos, condições, ritmo, intensidade e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Influência individual de experiências positivas na diminuição de ressentimentos — diretriz aprovada:**
+- Quais experiências positivas contribuem para diminuir ressentimentos e desconfiança depende inteiramente de cada personagem.
+- Cada personagem pode ter razões próprias para superar ou reduzir esses sentimentos; uma atitude ou experiência pode ser significativa para um personagem e irrelevante para outro.
+- Não existe uma lista universal de experiências positivas que produza o mesmo efeito em todos os personagens.
+- Os fatores individuais, critérios de relevância, efeitos, condições e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+- 29/11/2026 — Decisão do jogador: aprovada a **influência individual de experiências positivas na diminuição de ressentimentos**. Quais experiências ajudam depende inteiramente de cada personagem: uma atitude pode ser significativa para um e irrelevante para outro. Não haverá uma lista universal com o mesmo efeito para todos. Fatores individuais, critérios de relevância, efeitos, condições e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
