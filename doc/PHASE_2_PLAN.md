@@ -447,3 +447,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - A reação depende da individualidade, história, vínculo, experiências, circunstâncias atuais e vontade de quem recebe o contato; não há resposta universal ou obrigatória.
 - A iniciativa espontânea de retomar contato não garante uma recepção positiva, reconciliação, retomada do vínculo ou resolução de ressentimentos.
 - Critérios, condições, consequências e mecanismos específicos permanecem pendentes; nenhuma mecânica foi implementada.
+
+
+**Formação natural de amizades na infância e adolescência — diretriz aprovada:**
+- Amizades podem surgir naturalmente de diferentes contextos de convivência e interação, como escola, cursos, vizinhança, brincadeiras, atividades compartilhadas, hobbies, esportes, familiares que aproximam crianças, encontros espontâneos ou iniciativas de aproximação.
+- A convivência ou a presença de interesses em comum não cria automaticamente uma amizade. A aproximação, o desenvolvimento e a intensidade do vínculo dependem das personalidades, experiências, interações, circunstâncias e individualidade dos envolvidos.
+- Não existe processo obrigatório ou resultado garantido para formar amizades; possibilidades e oportunidades variam conforme o contexto.
+- Critérios, ritmo, condições, efeitos e mecânicas específicas permanecem pendentes; nenhuma mecânica foi implementada.
