@@ -370,4 +370,8 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 
 - O reconhecimento social e jurídico dos vínculos familiares depende do contexto da sociedade em que o personagem vive. Diferentes sociedades podem adotar normas culturais, sociais e legais distintas sobre o que é reconhecido como família e sobre os papéis familiares.
 - A variação entre sociedades não elimina a distinção entre as dimensões biológica, legal e afetiva; cada uma deve continuar representada separadamente. Não existe uma definição social ou jurídica universal de família para todos os mundos e sociedades.
+
+- A percepção individual de família interage com o contexto social: normas culturais e jurídicas podem influenciar como cada personagem entende e reconhece seus vínculos, mas não determinam completamente essa percepção.
+- Um personagem pode considerar alguém como família mesmo sem reconhecimento social ou jurídico desse vínculo; também pode não considerar como família alguém cujo vínculo seja reconhecido pela sociedade ou pela lei.
+- A percepção individual não substitui nem altera automaticamente os registros biológicos, legais ou o reconhecimento social; essas dimensões devem permanecer distinguíveis. Critérios, evolução, consequências e mecanismos ainda não foram definidos.
 - Nenhuma mecânica foi implementada por esta decisão.
