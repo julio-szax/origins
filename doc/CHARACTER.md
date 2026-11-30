@@ -237,3 +237,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A influência de uma conversa não torna automaticamente iguais as lembranças dos personagens envolvidos.
 - As diferenças entre lembranças devem continuar respeitando a individualidade e o contexto de cada personagem.
 - Mecanismos, condições, ritmo, fatores e limites dessa influência ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Influência contextual da confiança sobre relatos — diretriz aprovada:**
+- Confiança, vínculos, personalidade e experiências podem influenciar a receptividade de um personagem aos relatos de outras pessoas.
+- Mesmo uma pessoa em quem o personagem confia pode estar errada ou mentir; confiança não torna um relato automaticamente verdadeiro.
+- A influência deve respeitar a individualidade e o contexto, sem resultado rígido ou determinístico.
+- Mecanismos, condições, ritmo, fatores específicos, interações e limites ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
