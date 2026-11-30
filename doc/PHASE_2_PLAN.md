@@ -96,7 +96,7 @@ Não implementar agora as vozes dos atributos, sistema psicológico profundo, as
 ### Decisão do jogador — herança genética (Fase 2, etapa 1)
 
 - Sistema híbrido: quando os pais existem, o personagem herda dos perfis genéticos deles; quando não estão disponíveis, são gerados perfis parentais ocultos e reproduzíveis.
-- Variação natural alta: cada atributo herdado recebe variação independente de até ±15 pontos em torno da média dos dois perfis parentais.
+- Herança por atributo: cada característica escolhe independentemente um dos pais como origem do valor; depois recebe variação natural independente de até ±15 pontos.
 - Pais legados sem perfil genético têm um perfil reconstruído deterministicamente pelo ID, sem modificar seus saves.
-- A genética herdada é persistida separadamente dos atributos atuais. Para personagens aleatórios/parciais, ela fornece a base do potencial; overrides explícitos continuam possíveis.
+- A genética herdada e a origem parental de cada atributo são persistidas separadamente dos atributos atuais. Para personagens aleatórios/parciais, ela fornece a base do potencial; overrides explícitos continuam possíveis.
 - A simulação concreta de condições ambientais pré-natais e iniciais permanece pendente; não é simulada por números fictícios nesta entrega.
