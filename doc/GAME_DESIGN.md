@@ -40,8 +40,6 @@ ORIGINS é um simulador de vida sandbox, predominantemente textual e mobile-firs
 
 **Sincronização global:** cada mundo possui uma única linha temporal compartilhada. Quando o tempo avança por uma ação, avanço manual, modo observador ou evento, todos os personagens e sistemas do mundo avançam pelo mesmo intervalo; não existem relógios independentes por personagem ou região. A simulação pode usar níveis adaptativos de detalhe, mas não pode congelar arbitrariamente a vida de NPCs distantes nem criar divergências temporais.
 
-**Interrupções contextuais no controle direto:** eventos urgentes ou que exijam uma decisão imediata do jogador interrompem a atividade em andamento. Acontecimentos relevantes que não exijam resposta imediata são apresentados ao final da atividade ou no resumo. Interrupções respeitam as regras de tempo já consumido e progresso parcial descritas acima.
-
 **Ações com duração e resultado imediato:** ações que consomem tempo mostram a duração estimada antes da confirmação. Ao confirmar, o motor calcula na hora a duração real, o resultado e a narrativa, avança o calendário pela duração real e aplica os efeitos. O jogador não espera tempo real.
 - A duração real pode diferir da estimada (mais rápida, mais lenta, imprevisto, retrabalho, interrupção, facilidade inesperada), por causas contextuais e não por aleatoriedade sem sentido: atributos, habilidades, experiência, dificuldade, condição física, cansaço, doença, ferramentas, condições externas, personalidade, distração, disciplina, perfeccionismo, procrastinação e imprevistos.
 - O jogador vê estimativa, tempo real e uma explicação narrativa quando a variação for significativa; os cálculos internos não são exibidos.
