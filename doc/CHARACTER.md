@@ -465,3 +465,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A convivência ou a presença de interesses em comum não cria automaticamente uma amizade. A aproximação, o desenvolvimento e a intensidade do vínculo dependem das personalidades, experiências, interações, circunstâncias e individualidade dos envolvidos.
 - Não existe processo obrigatório ou resultado garantido para formar amizades; possibilidades e oportunidades variam conforme o contexto.
 - Critérios, ritmo, condições, efeitos e mecânicas específicas permanecem pendentes; nenhuma mecânica foi implementada.
+
+**Evolução livre das amizades — diretriz aprovada:**
+- Amizades podem se fortalecer por experiências compartilhadas, convivência, confiança, apoio e outros fatores significativos para as pessoas envolvidas.
+- Podem permanecer estáveis por longos períodos, se aprofundar e se tornar vínculos muito próximos, ou enfraquecer com distância, conflitos, mudanças de interesses ou circunstâncias.
+- Amizades também podem mudar de natureza, inclusive se transformar em relações românticas quando houver interesse mútuo, ou assumir outras formas de vínculo.
+- A evolução pode ocorrer em diferentes momentos e fases da vida, de forma livre, individualizada e contextualizada.
+- Não há níveis, estágios ou progressão obrigatória de amizade. Nenhuma mudança é garantida; critérios, ritmo, efeitos e mecanismos específicos permanecem pendentes. Nenhuma mecânica foi implementada.
