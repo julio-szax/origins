@@ -258,3 +258,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Algumas manipulações podem ser extremamente bem executadas, tornando seus vestígios difíceis de perceber ou investigar.
 - A existência de vestígios não garante que investigadores consigam encontrá-los ou interpretá-los corretamente.
 - Tipos de vestígios, relação com habilidades e recursos, dificuldade de detecção, métodos de análise e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Autonomia completa das investigações de NPCs — diretriz aprovada:**
+- NPCs podem iniciar, desenvolver, interromper e retomar investigações por conta própria.
+- A condução dessas investigações deve considerar os objetivos, conhecimentos, recursos e circunstâncias de cada NPC.
+- A autonomia investigativa não garante que o NPC descubra a verdade; investigações podem ficar incompletas, ser interrompidas ou chegar a conclusões incorretas conforme as informações e evidências disponíveis.
+- Critérios para iniciar, priorizar, desenvolver, interromper e retomar investigações, além de custos, ritmo, métodos e limites, ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
