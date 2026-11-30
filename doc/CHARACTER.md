@@ -304,3 +304,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A mudança pode variar conforme a personalidade, os vínculos, os interesses e as circunstâncias dos personagens; não foi definido que precise ser necessariamente negativa.
 - O encerramento da parceria não determina, por si só, o fim de outros vínculos ou uma ruptura definitiva da relação pessoal.
 - Tipos de mudança, intensidade, duração, fatores específicos e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Reconciliação livre após rompimento de parceria investigativa — diretriz aprovada:**
+- O rompimento de uma parceria investigativa sempre provoca alguma mudança na relação pessoal entre os personagens envolvidos, mas essa mudança não precisa ser negativa nem definitiva.
+- Os personagens podem se reconciliar posteriormente por iniciativa própria, conforme suas personalidades, vínculos, interesses, experiências e circunstâncias.
+- A reconciliação não é obrigatória nem garantida; também é possível que a relação permaneça alterada ou que os personagens nunca se reconciliem.
+- A possibilidade de reconciliação não apaga o rompimento nem suas consequências anteriores.
+- Critérios, ritmo, condições, formas e consequências específicas da reconciliação ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
