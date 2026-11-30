@@ -361,3 +361,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Esse princípio geral orienta todas as dimensões dos relacionamentos. Não é necessário transformar cada uma delas em uma pergunta separada cuja resposta seria novamente “depende do personagem”. Novas perguntas só devem ser feitas quando apresentarem uma decisão de design realmente distinta ainda não coberta por essa diretriz.
 - A individualização não significa aleatoriedade: as respostas devem ser coerentes com o personagem e com as circunstâncias, sem resultados universais ou determinísticos.
 - Esta é uma diretriz de design; não define fórmulas, pesos, gatilhos, ritmos ou mecanismos e não representa implementação de mecânicas.
+
+## Estrutura familiar — distinção entre parentesco biológico, legal e vínculo afetivo (diretriz aprovada)
+
+- O ORIGINS deve representar separadamente parentesco biológico, parentesco legal e vínculo familiar afetivo; essas dimensões não devem ser tratadas como equivalentes ou automaticamente coincidentes.
+- A existência de um vínculo em uma dessas dimensões não implica, por si só, a existência dos demais. Por exemplo, o vínculo biológico não determina automaticamente quem exerce um papel parental ou quem é reconhecido afetivamente como família.
+- Essa separação é uma diretriz de modelagem aprovada. Tipos específicos de vínculo, regras de formação/alteração, representação de múltiplos responsáveis, efeitos sociais e legais e mecanismos ainda não foram definidos. Não inventar regras ou estruturas detalhadas antes das decisões necessárias.
+- Nenhuma mecânica foi implementada por esta decisão.
