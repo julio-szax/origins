@@ -195,3 +195,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **investigação e busca pela verdade**. Jogador e NPCs podem investigar acontecimentos, procurar evidências, questionar pessoas e tentar descobrir o que realmente ocorreu; NPCs também podem iniciar investigações por iniciativa própria, inclusive sobre acontecimentos ligados às próprias vidas e relacionamentos. A investigação pode confrontar lembranças, relatos e testemunhos, sem alterar o acontecimento objetivo e sem garantir descoberta completa. Tipos/confiabilidade de evidências, procedimentos, critérios de autonomia, custos, ritmo e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a **manipulação de evidências**. NPCs podem falsificar, esconder, destruir ou alterar evidências, e investigações podem seguir pistas falsas. A manipulação afeta as evidências e a compreensão dos investigadores, não o acontecimento objetivo. Métodos, frequência, detecção, rastros, confiabilidade, consequências e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
