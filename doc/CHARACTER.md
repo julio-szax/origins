@@ -377,6 +377,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - As experiências vividas nessas instituições podem influenciar, de maneira individualizada, a personalidade, a saúde mental, os relacionamentos, o comportamento e o desenvolvimento do personagem. A intensidade e a duração dessas influências dependem do personagem e do que ele vivenciou; não há consequências padronizadas ou obrigatórias para todos.
 - Os vínculos construídos durante o acolhimento podem continuar depois que o personagem deixa a instituição. A evolução de cada vínculo é individualizada e depende das pessoas envolvidas, de suas experiências e dos esforços para manter contato; a saída da instituição, por si só, não determina que o vínculo permaneça igual ou enfraqueça.
 - Personagens podem procurar autonomamente pessoas com quem conviveram durante o acolhimento, mesmo após muitos anos; o jogador também pode tomar a iniciativa de procurá-las. Reencontros casuais também podem acontecer, sem que sejam garantidos.
+**Localização de antigos conhecidos das instituições de acolhimento — diretriz aprovada:**
+- Personagens podem tentar localizar pessoas com quem conviveram por todas as possibilidades disponíveis no mundo: contatos antigos, lembranças, conhecidos em comum, registros das instituições, redes sociais ou tecnologias equivalentes e outras oportunidades naturais.
+- Os meios existentes, o acesso a eles e sua eficácia dependem do mundo, da época, das circunstâncias e das informações disponíveis. A existência de um meio de busca não garante que a pessoa seja localizada.
+- Esta diretriz complementa a possibilidade de busca autônoma por NPCs, iniciativa do jogador e reencontros casuais. Não define procedimentos, probabilidades ou mecânicas; nenhuma implementação decorre desta decisão.
+
 - A percepção individual pode coincidir ou não com os vínculos biológicos e legais: um personagem pode considerar alguém como família sem parentesco biológico ou legal, ou não considerar como família alguém com quem possua um desses vínculos.
 - A percepção individual representa o reconhecimento afetivo/pessoal do personagem; não constitui uma camada social ou cultural separada.
 - Não haverá, como camada própria deste modelo, reconhecimento social/cultural de família nem regras variáveis de sociedade para definir quem conta como família.
