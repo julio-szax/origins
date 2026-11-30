@@ -210,3 +210,10 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 29/11/2026 — Decisão do jogador: aprovada a **liberdade completa no compartilhamento de informações investigativas**. NPCs podem compartilhar tudo, compartilhar apenas parte, mentir, omitir informações ou esconder descobertas, conforme suas motivações e circunstâncias. Cooperar não obriga a revelar tudo nem garante informações verdadeiras ou completas. Fatores que influenciam essas escolhas, detecção de mentiras/omissões, consequências e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Conflitos naturais entre investigadores — diretriz aprovada:**
+- Divergências entre NPCs que cooperam em investigações podem gerar discussões, desconfiança, rupturas ou mudanças na cooperação.
+- A forma como os conflitos se desenvolvem deve considerar a personalidade, os vínculos e os interesses dos personagens envolvidos.
+- Discordâncias não devem produzir sempre o mesmo resultado; a continuidade, transformação ou ruptura da cooperação depende do contexto.
+- Critérios, intensidade, frequência, consequências específicas e mecanismos de resolução ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
