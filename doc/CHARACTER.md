@@ -382,6 +382,13 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Os meios existentes, o acesso a eles e sua eficácia dependem do mundo, da época, das circunstâncias e das informações disponíveis. A existência de um meio de busca não garante que a pessoa seja localizada.
 - Esta diretriz complementa a possibilidade de busca autônoma por NPCs, iniciativa do jogador e reencontros casuais. Não define procedimentos, probabilidades ou mecânicas; nenhuma implementação decorre desta decisão.
 
+**Registros de pessoas atendidas pelas instituições de acolhimento — diretriz aprovada:**
+- Não existe um padrão universal para a existência, conservação ou qualidade dos registros de pessoas que passaram pelas instituições de acolhimento.
+- Esses aspectos dependem inteiramente de cada instituição e de sua história. Os registros podem ser completos, incompletos, restritos, perdidos, destruídos ou inexistentes, conforme o caso.
+- A possibilidade de procurar informações em registros não garante que existam dados úteis, que o acesso seja possível ou que a pessoa seja localizada.
+- A diretriz não define políticas, prazos de conservação, regras de acesso ou procedimentos específicos; nenhuma mecânica foi implementada por esta decisão.
+
+
 - A percepção individual pode coincidir ou não com os vínculos biológicos e legais: um personagem pode considerar alguém como família sem parentesco biológico ou legal, ou não considerar como família alguém com quem possua um desses vínculos.
 - A percepção individual representa o reconhecimento afetivo/pessoal do personagem; não constitui uma camada social ou cultural separada.
 - Não haverá, como camada própria deste modelo, reconhecimento social/cultural de família nem regras variáveis de sociedade para definir quem conta como família.
