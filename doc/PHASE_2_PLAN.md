@@ -100,3 +100,15 @@ Não implementar agora as vozes dos atributos, sistema psicológico profundo, as
 - Pais legados sem perfil genético têm um perfil reconstruído deterministicamente pelo ID, sem modificar seus saves.
 - A genética herdada e a origem parental de cada atributo são persistidas separadamente dos atributos atuais. Para personagens aleatórios/parciais, ela fornece a base do potencial; overrides explícitos continuam possíveis.
 - **Influência ambiental alta aprovada:** condições ambientais podem modificar significativamente a expressão das predisposições genéticas e o desenvolvimento ao longo da vida, sem determinar rigidamente o resultado individual. Em particular, condições durante a gestação e a infância podem modificar significativamente o potencial de desenvolvimento de longo prazo. Depois desses períodos, o ambiente afeta principalmente a evolução das capacidades atuais; mudanças no potencial exigem circunstâncias excepcionais. Fatores específicos, mecanismos e intensidades numéricas permanecem pendentes de definição; não usar valores fictícios.
+
+Os oito fatores ambientais aprovados para orientar a modelagem são:
+1. Nutrição.
+2. Saúde e condições físicas.
+3. Estresse e experiências traumáticas.
+4. Estimulação cognitiva.
+5. Afeto e vínculos emocionais.
+6. Segurança e estabilidade.
+7. Educação e oportunidades de aprendizado.
+8. Condições socioeconômicas.
+
+A lista define dimensões relevantes, não fórmulas ou pesos. Interações entre fatores, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios.
