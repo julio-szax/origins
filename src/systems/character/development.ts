@@ -52,6 +52,12 @@ export function validateCharacterGenetics(value: unknown): asserts value is Char
       throw new Error('Genetic parent source is invalid.');
     }
   }
+  if (!isRecord(value.inheritedFrom)) throw new Error('Genetic inheritance origins are required.');
+  for (const key of ATTRIBUTE_KEYS) {
+    if (value.inheritedFrom[key] !== 'mother' && value.inheritedFrom[key] !== 'father') {
+      throw new Error('Genetic inheritance origin for ' + key + ' is invalid.');
+    }
+  }
 }
 
 /** Generates a stable genetic profile for a character or an unrepresented parent. */
@@ -77,8 +83,9 @@ function resolveParentProfile(
 }
 
 /**
- * Combines both parental profiles equally and applies independent, reproducible
- * variation per attribute. Missing parents are represented by hidden profiles.
+ * Selects one biological parent's value independently for each attribute,
+ * then applies independent, reproducible natural variation. Missing parents
+ * are represented by hidden profiles.
  */
 export function inheritCharacterGenetics(
   seed: string | number,
@@ -87,13 +94,19 @@ export function inheritCharacterGenetics(
   const mother = resolveParentProfile(seed, 'mother', parents.mother);
   const father = resolveParentProfile(seed, 'father', parents.father);
   const random = createSeededRandom(String(seed) + ':genetic-variation');
+  const inheritedFrom = {} as CharacterGenetics['inheritedFrom'];
   const attributes = Object.fromEntries(ATTRIBUTE_KEYS.map((key) => {
-    const parentalMean = (mother.profile.attributes[key] + father.profile.attributes[key]) / 2;
+    const selectedParent = random() < 0.5 ? 'mother' : 'father';
+    const parentalValue = selectedParent === 'mother'
+      ? mother.profile.attributes[key]
+      : father.profile.attributes[key];
     const variation = Math.floor(random() * (GENETIC_VARIATION_RANGE * 2 + 1)) - GENETIC_VARIATION_RANGE;
-    return [key, Math.max(1, Math.min(100, Math.round(parentalMean) + variation))];
+    inheritedFrom[key] = selectedParent;
+    return [key, Math.max(1, Math.min(100, parentalValue + variation))];
   })) as AttributeValues;
   const genetics: CharacterGenetics = {
     attributes,
+    inheritedFrom,
     parentSources: { mother: mother.source, father: father.source },
   };
   validateCharacterGenetics(genetics);
