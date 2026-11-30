@@ -437,3 +437,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Tipos específicos de vínculo, aplicação das leis locais sobre maioridade, circunstâncias e procedimentos para atribuir, substituir ou remover responsáveis legais, evolução da percepção e consequências permanecem pendentes. Não inventar regras ou estruturas detalhadas antes das decisões necessárias.
 - Nenhuma mecânica foi implementada por esta decisão.
 
+
+
+**Insistência após recusa de contato familiar — diretriz aprovada:**
+- Após uma recusa de contato, quem iniciou a tentativa pode respeitar a decisão e parar, tentar novamente depois, insistir, desistir definitivamente ou buscar outra abordagem disponível.
+- A escolha depende da individualidade, motivação, vínculo, interpretação da recusa e circunstâncias; insistir não é obrigatório nem tem resultado universal.
+- Insistência pode afetar o vínculo e a relação, inclusive de forma negativa, conforme o contexto e a percepção de cada envolvido. Não presume sucesso, reconciliação ou mudança de vontade da pessoa que recusou.
+- Critérios, frequência, limites, consequências e mecanismos específicos permanecem pendentes; nenhuma mecânica foi implementada.
