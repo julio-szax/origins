@@ -293,3 +293,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovado que o reconhecimento social e jurídico da família depende do contexto de cada sociedade. Normas culturais, sociais e legais podem variar entre sociedades, sem eliminar a representação separada dos vínculos biológicos, legais e afetivos e sem impor uma definição universal de família. Detalhes das variações e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a interação entre contexto social e percepção individual da família. As normas culturais e jurídicas da sociedade influenciam, mas não determinam completamente, quem cada personagem considera família. Um personagem pode reconhecer como família alguém sem reconhecimento social/jurídico, ou não reconhecer alguém cujo vínculo seja social/juridicamente reconhecido. A percepção individual permanece distinguível dos registros biológicos, legais e sociais. Critérios, evolução, consequências e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
