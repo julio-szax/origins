@@ -253,3 +253,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Investigar não garante descobrir a verdade completa: evidências podem ser incompletas, relatos podem estar equivocados ou ser mentirosos e algumas questões podem permanecer sem solução.
 - A investigação deve coexistir com memórias imperfeitas, influência social, confiança contextual e consciência variável das próprias lembranças.
 - Procedimentos, tipos e confiabilidade de evidências, critérios de investigação autônoma, custos, ritmo, resultados e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Manipulação de evidências — diretriz aprovada:**
+- NPCs podem falsificar, esconder, destruir ou alterar evidências relacionadas a acontecimentos.
+- Investigações podem seguir pistas falsas ou ser conduzidas a conclusões incorretas por evidências manipuladas.
+- A manipulação afeta as evidências disponíveis e a compreensão dos investigadores; não altera o acontecimento objetivo que ocorreu.
+- A possibilidade de manipulação deve coexistir com investigações conduzidas pelo jogador e por NPCs, inclusive investigações autônomas.
+- Métodos, frequência, detecção, rastros, confiabilidade, consequências e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
