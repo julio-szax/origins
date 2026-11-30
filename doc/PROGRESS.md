@@ -207,3 +207,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 29/11/2026 — Decisão do jogador: aprovada a **liberdade completa de cooperação em investigações**. NPCs podem investigar individualmente, cooperar espontaneamente, formar grupos, abandonar parcerias ou voltar a investigar sozinhos. A cooperação não é obrigatória e cada NPC mantém autonomia conforme objetivos, conhecimentos, recursos e circunstâncias. Critérios para propor/aceitar/encerrar cooperação, compartilhar informações, organizar grupos, resolver divergências e distribuir esforços permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+- 29/11/2026 — Decisão do jogador: aprovada a **liberdade completa no compartilhamento de informações investigativas**. NPCs podem compartilhar tudo, compartilhar apenas parte, mentir, omitir informações ou esconder descobertas, conforme suas motivações e circunstâncias. Cooperar não obriga a revelar tudo nem garante informações verdadeiras ou completas. Fatores que influenciam essas escolhas, detecção de mentiras/omissões, consequências e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
