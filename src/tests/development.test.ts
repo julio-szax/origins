@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
   ATTRIBUTE_GROUPS,
+  ATTRIBUTE_KEYS,
+  GENETIC_VARIATION_RANGE,
+  createGeneticProfile,
+  inheritCharacterGenetics,
   createCharacterDevelopment,
   getEffectiveAttribute,
   getGeneralAptitudes,
   getPotentialTier,
   validateCharacterDevelopment,
 } from '../systems/character/development';
-import type { AttributeValues } from '../types/character';
+import type { AttributeValues, GeneticProfile } from '../types/character';
 
 const attributes: AttributeValues = {
   intelligence: 80,
@@ -54,6 +58,59 @@ describe('character development generation', () => {
     const profile = createCharacterDevelopment('seed');
     expect(profile.interests).toEqual([]);
     expect(profile.performanceModifiers).toEqual([]);
+  });
+});
+
+
+const geneticProfile = (value: number): GeneticProfile => ({
+  attributes: Object.fromEntries(ATTRIBUTE_KEYS.map((key) => [key, value])) as AttributeValues,
+});
+
+describe('hybrid genetic inheritance', () => {
+  it('uses generated hidden parental profiles when no parents are supplied', () => {
+    const first = inheritCharacterGenetics('child-seed');
+    const second = inheritCharacterGenetics('child-seed');
+    expect(first).toEqual(second);
+    expect(first.parentSources).toEqual({ mother: 'generated', father: 'generated' });
+    expect(first.attributes).toEqual(inheritCharacterGenetics('child-seed').attributes);
+  });
+
+  it('inherits from existing parental profiles with high variation capped at 15 points', () => {
+    const parents = {
+      mother: { id: 'mother-1', genetics: geneticProfile(50) },
+      father: { id: 'father-1', genetics: geneticProfile(60) },
+    };
+    const child = inheritCharacterGenetics('child-seed', parents);
+    expect(child.parentSources).toEqual({ mother: 'existing', father: 'existing' });
+    expect(GENETIC_VARIATION_RANGE).toBe(15);
+    for (const key of ATTRIBUTE_KEYS) {
+      expect(child.attributes[key]).toBeGreaterThanOrEqual(40);
+      expect(child.attributes[key]).toBeLessThanOrEqual(70);
+    }
+    expect(child).toEqual(inheritCharacterGenetics('child-seed', parents));
+  });
+
+  it('combines a known parent with a generated hidden parent', () => {
+    const child = inheritCharacterGenetics('mixed-seed', {
+      mother: { id: 'known-mother', genetics: geneticProfile(80) },
+    });
+    expect(child.parentSources).toEqual({ mother: 'existing', father: 'generated' });
+  });
+
+  it('reconstructs legacy parent genetics deterministically from stable IDs', () => {
+    const first = inheritCharacterGenetics('legacy-child', {
+      mother: { id: 'legacy-mother' },
+    });
+    const second = inheritCharacterGenetics('legacy-child', {
+      mother: { id: 'legacy-mother' },
+    });
+    expect(first).toEqual(second);
+    expect(first.parentSources.mother).toBe('existing');
+  });
+
+  it('creates stable standalone genetic profiles', () => {
+    expect(createGeneticProfile('same-parent')).toEqual(createGeneticProfile('same-parent'));
+    expect(createGeneticProfile('same-parent')).not.toEqual(createGeneticProfile('other-parent'));
   });
 });
 
