@@ -253,3 +253,12 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Condições, ritmo, intensidade, fatores envolvidos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
 
 - 29/11/2026 — Decisão do jogador: aprovada a **diminuição natural de ressentimentos e desconfiança com o tempo**. Esses sentimentos podem diminuir mesmo sem pedido de desculpas ou reconciliação formal; isso não implica necessariamente perdão, esquecimento ou restauração completa da confiança. Condições, ritmo, intensidade, fatores e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Influência do tempo e do contexto na diminuição de ressentimentos e desconfiança — diretriz aprovada:**
+- Ressentimentos e desconfiança podem diminuir naturalmente com a passagem do tempo, mesmo sem pedido de desculpas ou reconciliação formal.
+- O tempo não atua isoladamente: novas experiências e interações podem acelerar, desacelerar ou reverter a diminuição desses sentimentos, conforme o contexto.
+- A diminuição não é obrigatória nem ocorre necessariamente no mesmo ritmo para todos os personagens; também não implica, por si só, perdão, esquecimento ou restauração completa da confiança.
+- Quais experiências/interações influenciam o processo, seus efeitos, condições, ritmo, intensidade e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+- 29/11/2026 — Decisão do jogador: aprovada a **influência do tempo e do contexto na diminuição de ressentimentos e desconfiança**. O tempo pode contribuir para a diminuição, enquanto novas experiências e interações podem acelerar, desacelerar ou reverter esse processo conforme o contexto. A diminuição não é obrigatória nem implica necessariamente perdão, esquecimento ou restauração completa da confiança. Experiências relevantes, efeitos, condições, ritmo, intensidade e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
