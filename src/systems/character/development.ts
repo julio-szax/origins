@@ -6,6 +6,9 @@ import type {
   CharacterDevelopment,
   CharacterDevelopmentInput,
   CharacterInterest,
+  CharacterGenetics,
+  GeneticParentInput,
+  GeneticProfile,
 } from '../../types/character';
 import type { WorldTimeMinutes } from '../../types/time';
 
@@ -30,6 +33,72 @@ export const ATTRIBUTE_KEYS: readonly AttributeKey[] = Object.freeze([
 ]);
 
 export type PotentialTier = 'low' | 'moderate' | 'high';
+
+/** High natural variation approved for inherited attribute predispositions. */
+export const GENETIC_VARIATION_RANGE = 15;
+
+export function validateGeneticProfile(value: unknown): asserts value is GeneticProfile {
+  if (!isRecord(value)) throw new Error('Genetic profile must be an object.');
+  validateAttributeValues(value.attributes, 'Genetic attributes');
+}
+
+export function validateCharacterGenetics(value: unknown): asserts value is CharacterGenetics {
+  if (!isRecord(value) || !isRecord(value.parentSources)) {
+    throw new Error('Character genetics must include parent sources.');
+  }
+  validateAttributeValues(value.attributes, 'Inherited genetic attributes');
+  for (const parent of ['mother', 'father'] as const) {
+    if (value.parentSources[parent] !== 'existing' && value.parentSources[parent] !== 'generated') {
+      throw new Error('Genetic parent source is invalid.');
+    }
+  }
+}
+
+/** Generates a stable genetic profile for a character or an unrepresented parent. */
+export function createGeneticProfile(seed: string | number): GeneticProfile {
+  return { attributes: generateAttributeValues(createSeededRandom(String(seed) + ':genetic-profile')) };
+}
+
+function resolveParentProfile(
+  seed: string | number,
+  role: 'mother' | 'father',
+  parent?: GeneticParentInput,
+): { profile: GeneticProfile; source: 'existing' | 'generated' } {
+  if (!parent) {
+    return { profile: createGeneticProfile(String(seed) + ':hidden-' + role), source: 'generated' };
+  }
+  if (!parent.id.trim()) throw new Error('Genetic parent ID is required.');
+  if (parent.genetics !== undefined) {
+    validateGeneticProfile(parent.genetics);
+    return { profile: parent.genetics, source: 'existing' };
+  }
+  // Legacy characters have no stored genotype; derive one without mutating their save.
+  return { profile: createGeneticProfile(parent.id + ':legacy-genetics'), source: 'existing' };
+}
+
+/**
+ * Combines both parental profiles equally and applies independent, reproducible
+ * variation per attribute. Missing parents are represented by hidden profiles.
+ */
+export function inheritCharacterGenetics(
+  seed: string | number,
+  parents: { mother?: GeneticParentInput; father?: GeneticParentInput } = {},
+): CharacterGenetics {
+  const mother = resolveParentProfile(seed, 'mother', parents.mother);
+  const father = resolveParentProfile(seed, 'father', parents.father);
+  const random = createSeededRandom(String(seed) + ':genetic-variation');
+  const attributes = Object.fromEntries(ATTRIBUTE_KEYS.map((key) => {
+    const parentalMean = (mother.profile.attributes[key] + father.profile.attributes[key]) / 2;
+    const variation = Math.floor(random() * (GENETIC_VARIATION_RANGE * 2 + 1)) - GENETIC_VARIATION_RANGE;
+    return [key, Math.max(1, Math.min(100, Math.round(parentalMean) + variation))];
+  })) as AttributeValues;
+  const genetics: CharacterGenetics = {
+    attributes,
+    parentSources: { mother: mother.source, father: father.source },
+  };
+  validateCharacterGenetics(genetics);
+  return genetics;
+}
 
 export interface GeneralAptitudes {
   intellect: number;
@@ -154,11 +223,12 @@ export function validateCharacterDevelopment(value: unknown): asserts value is C
 export function createCharacterDevelopment(
   seed: string | number,
   input: CharacterDevelopmentInput = {},
+  geneticAttributes?: AttributeValues,
 ): CharacterDevelopment {
   const random = createSeededRandom(String(seed) + ':development');
   const generated: CharacterDevelopment = {
     attributes: generateAttributeValues(random),
-    potential: generateAttributeValues(random),
+    potential: geneticAttributes ? { ...geneticAttributes } : generateAttributeValues(random),
     interests: [],
     performanceModifiers: [],
   };
