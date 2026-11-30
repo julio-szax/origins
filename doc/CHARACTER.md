@@ -388,6 +388,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A possibilidade de procurar informações em registros não garante que existam dados úteis, que o acesso seja possível ou que a pessoa seja localizada.
 - A diretriz não define políticas, prazos de conservação, regras de acesso ou procedimentos específicos; nenhuma mecânica foi implementada por esta decisão.
 
+**Acesso aos registros das instituições de acolhimento — diretriz aprovada:**
+- Não haverá uma regra universal de acesso aos registros. A possibilidade de consulta depende das leis aplicáveis, das regras e práticas de cada instituição e das circunstâncias concretas.
+- Portanto, a existência de registros não significa que qualquer personagem possa consultá-los; acesso, restrições e condições variam conforme o contexto.
+- Esta diretriz não define requisitos legais, categorias de pessoas autorizadas, procedimentos ou exceções específicas. Esses detalhes permanecem pendentes; nenhuma mecânica foi implementada por esta decisão.
+
 
 - A percepção individual pode coincidir ou não com os vínculos biológicos e legais: um personagem pode considerar alguém como família sem parentesco biológico ou legal, ou não considerar como família alguém com quem possua um desses vínculos.
 - A percepção individual representa o reconhecimento afetivo/pessoal do personagem; não constitui uma camada social ou cultural separada.
