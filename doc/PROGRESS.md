@@ -189,3 +189,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovadas **memórias individuais**. Cada personagem possui sua própria versão de um acontecimento; conversas podem influenciar essas lembranças, mas não as tornam automaticamente iguais. Mecanismos, condições, ritmo, fatores e limites seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a **influência contextual da confiança sobre relatos**. Confiança, vínculos, personalidade e experiências podem influenciar a receptividade do personagem, mas mesmo alguém de confiança pode estar errado ou mentir. Mecanismos, condições, ritmo, fatores específicos, interações e limites seguem pendentes; nenhuma implementação foi feita nesta decisão.
