@@ -144,3 +144,10 @@ A diretriz define o comportamento esperado, não taxas, fórmulas, limiares ou m
 - Esta diretriz vale junto ao desenvolvimento gradual: experiências recorrentes, marcantes e posteriores podem fortalecer, acelerar, enfraquecer ou redirecionar tendências de formas próprias para cada personagem.
 
 Os fatores que modulam cada resposta, suas interações, pesos e mecanismos ainda não foram definidos. Não presumir que todos os fatores participem de toda reação nem inventar probabilidades ou intensidades numéricas.
+
+**Participação contextual dos fatores nas reações — decisão aprovada:**
+- Cada experiência considera os fatores individuais conforme sua relevância para aquela situação; não há uma lista fixa de fatores obrigatórios para todas as reações.
+- A combinação pode variar por tipo de experiência. Exemplo: rejeição pode envolver principalmente personalidade, histórico emocional e vínculos; lesão pode envolver mais genética, saúde, idade e experiências físicas; conquista acadêmica pode envolver capacidades cognitivas, educação, estímulos e experiências de aprendizagem.
+- Fatores sem relevância para uma reação específica não precisam participar, mas podem ser relevantes em outras situações.
+- Esta regra complementa as reações individualizadas e o desenvolvimento gradual, sem fórmula rígida ou determinismo.
+- Critérios para selecionar fatores relevantes, interações, pesos, mecanismos e intensidades numéricas continuam pendentes. Não implementar valores ou regras inventados.
