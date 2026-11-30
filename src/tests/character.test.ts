@@ -7,6 +7,7 @@ import {
   validateCharacter,
 } from '../systems/character/character';
 import { createAgingSystem } from '../systems/character/agingSystem';
+import { ATTRIBUTE_KEYS } from '../systems/character/development';
 import type { Character } from '../types/character';
 import type { World } from '../types/world';
 
@@ -67,8 +68,7 @@ describe('character creation and validation', () => {
 
   it('inherits genetic profiles from supplied parents during character creation', () => {
     const parentAttributes = Object.fromEntries(
-      Object.keys(createCharacter({ id: 'template', name: 'Template', birthTimeMinutes: 0, mode: 'random', seed: 'template' }).genetics!.attributes)
-        .map((key) => [key, 70]),
+      ATTRIBUTE_KEYS.map((key) => [key, 70]),
     ) as NonNullable<Character['genetics']>['attributes'];
     const child = createCharacter({
       id: 'child',
