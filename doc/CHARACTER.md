@@ -386,6 +386,12 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Disponibilidade, acesso, frequência, iniciativa, vontade e continuidade do contato dependem das circunstâncias e das pessoas envolvidas. Tentativas podem falhar, haver períodos sem contato ou ocorrer retomadas.
 - Não existe frequência padrão, contato obrigatório ou garantia de manutenção do vínculo. Nenhuma mecânica foi implementada por esta decisão.
 
+**Reações a tentativas inesperadas de contato familiar — diretriz aprovada:**
+- Ao receber uma tentativa de contato de familiar, o personagem pode responder, ignorar, recusar, adiar, agir com cautela ou desconfiança, aceitar mantendo limites ou reagir de outra forma que faça sentido na situação.
+- A reação depende da individualidade e do contexto, incluindo personalidade, experiências e memórias, vínculo anterior, circunstâncias atuais e vontade do personagem. Nenhuma reação é obrigatória ou universal.
+- A resposta pode mudar com o tempo e com novas experiências; aceitar contato não implica retomar o vínculo como era antes, e recusar ou ignorar uma tentativa não determina necessariamente uma decisão permanente.
+- Não há resultado predeterminado. Nenhuma mecânica foi implementada por esta decisão.
+
 **Vínculos entre irmãos e familiares durante o acolhimento — diretriz aprovada:**
 - Irmãos e outros familiares podem permanecer juntos, ser acolhidos separadamente, ter arranjos mistos, reencontrar-se posteriormente ou manter contato em diferentes condições, conforme cada situação.
 - Decisões e possibilidades dependem das circunstâncias, necessidades e relações individuais, leis aplicáveis, recursos disponíveis, decisões das pessoas envolvidas e acontecimentos. Não há obrigação universal de manter irmãos juntos ou separá-los.
