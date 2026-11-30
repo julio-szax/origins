@@ -1,6 +1,6 @@
 # PROGRESS — Estado do projeto
 
-**Última atualização:** 29/11/2026
+**Última atualização:** 30/11/2026
 **Fase atual:** Fase 1, etapa 6 (interface mínima), em desenvolvimento na branch `feature/ui-stage-6`. Etapas 1–5 integradas na `main`; persistência em IndexedDB nativo validada manualmente no Safari/iPhone com a página diagnóstica.
 
 ## Implementado (Fase 0 — concluída)
@@ -134,3 +134,6 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — O jogador confirmou que o Preview da Etapa 6 funcionou. Backlog futuro solicitado: histórico consultável de ações e eventos do mundo; opção de aleatorizar o nome do personagem durante a criação. Registrado em `doc/ROADMAP.md`; nenhum desses itens foi implementado nesta etapa.
 
 - 29/11/2026 — PR #5 da Etapa 6 integrado à `main` pelo commit `684fc61270509dcaf7081c6cfa87bdcf6692420a`. A implantação de produção da `main` recebeu status Vercel success. As etapas da Fase 1 estão integradas; a Fase 2 ainda não foi iniciada, conforme orientação do jogador.
+
+
+- 30/11/2026 — Auditoria geral de design concluída (consolidação documental em branch própria, sem merge): aprovado tempo global sincronizado por mundo; interrupções contextuais para eventos urgentes ou que exijam decisão imediata; controle manual das escolhas cotidianas durante o expediente e eventos de trabalho com consequências; continuidade do mundo após a morte do personagem mantendo Permadeath; simulação adaptativa de NPCs; economia geral dinâmica em nível intermediário; direitos individuais/acesso à justiça, proteção infantil e relações trabalhistas em nível intermediário. Integrações registradas entre tempo, NPCs, memória, família/gerações, economia, carreira, saúde, relações, justiça e proteção social. Ver GAME_DESIGN.md seções 3.1, 8 e 14–16 e SYSTEMS.md. Nenhum código ou save foi alterado; auditoria documental não inicia nem modifica a implementação da Fase 2.
