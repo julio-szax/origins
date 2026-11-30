@@ -108,7 +108,13 @@ Os oito fatores ambientais aprovados para orientar a modelagem são:
 7. Educação e oportunidades de aprendizado.
 8. Condições socioeconômicas.
 
-A lista define dimensões relevantes, não fórmulas ou pesos. Interações entre fatores, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
+**Modelo híbrido aprovado para representar o ambiente:** cada um dos oito fatores mantém seu próprio estado/intensidade, e o sistema também deriva uma avaliação ambiental geral a partir deles. A avaliação geral é complementar e não substitui os fatores individuais. A fórmula, os pesos e a forma de apresentação dessa avaliação ainda não foram definidos.
+
+**Consequências combinadas e não uniformes:** os efeitos do ambiente dependem de quais fatores estão mais altos ou mais baixos e de como se combinam; não devem ser reduzidos a uma única escala de "bom" ou "ruim". Perfis diferentes podem produzir consequências distintas mesmo quando a avaliação geral for semelhante. Uma mesma experiência pode contribuir para características com vantagens e dificuldades em contextos diferentes.
+
+Exemplo de direção de design aprovada: pouca atenção e afeto dos pais durante a infância podem contribuir para tendências como maior timidez e independência. A independência pode ser útil em algumas situações, enquanto a timidez pode dificultar outras. Isso é uma possibilidade de desenvolvimento, não uma consequência automática ou garantida. Personalidade, genética, outras relações e experiências também influenciam o resultado.
+
+A lista define dimensões relevantes, não fórmulas ou pesos. Interações específicas, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
 
 ### Interesses
 
