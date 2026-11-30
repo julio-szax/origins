@@ -319,3 +319,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - O perdão não é requisito automático para reconciliação ou retomada do relacionamento; a disposição para perdoar, superar ressentimentos ou manter mágoas depende da personalidade de cada personagem.
 - Retomar a relação não apaga automaticamente ressentimentos, desconfiança ou outras consequências do conflito.
 - Critérios, intensidade, duração e mecanismos relacionados ao perdão e à convivência sem perdão completo ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Influência dinâmica de ressentimentos e desconfiança nas relações retomadas — diretriz aprovada:**
+- Ressentimentos e desconfiança que permaneçam após conflitos ou reconciliações podem se manifestar dinamicamente no comportamento dos personagens.
+- Essas manifestações podem aparecer em discussões, decisões, conversas e atitudes, conforme o contexto.
+- Retomar uma relação ou conviver novamente não elimina automaticamente sentimentos não resolvidos; sua expressão não é obrigatória em toda interação nem segue um resultado fixo.
+- Critérios, intensidade, frequência, duração, gatilhos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
