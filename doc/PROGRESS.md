@@ -280,3 +280,11 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Fatores específicos, critérios de interpretação, efeitos, intensidade e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
 
 - 29/11/2026 — Decisão do jogador: aprovado o **impacto individualizado de experiências negativas durante a reconstrução de relações**. O impacto depende de cada personagem, podendo considerar personalidade, experiências anteriores e importância atribuída ao acontecimento. O mesmo evento não precisa produzir o mesmo impacto em personagens diferentes, nem seguir uma resposta universal ou necessariamente proporcional apenas à gravidade objetiva. Fatores específicos, critérios de interpretação, efeitos, intensidade e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+## Princípio geral das relações — diretriz aprovada
+
+- As respostas e decisões relacionadas a relacionamentos dependem de cada personagem; não existe uma resposta universal para todos.
+- Perdão, ressentimento, confiança, mágoas, reconciliação, retomada ou manutenção de vínculos e recuperação de relações devem respeitar a individualidade, a personalidade, a história, as experiências e o contexto de cada personagem.
+- Esse princípio geral orienta todas as dimensões dos relacionamentos. Não é necessário transformar cada uma delas em uma pergunta separada cuja resposta seria novamente “depende do personagem”. Novas perguntas só devem ser feitas quando apresentarem uma decisão de design realmente distinta ainda não coberta por essa diretriz.
+- A individualização não significa aleatoriedade: as respostas devem ser coerentes com o personagem e com as circunstâncias, sem resultados universais ou determinísticos.
+- Esta é uma diretriz de design; não define fórmulas, pesos, gatilhos, ritmos ou mecanismos e não representa implementação de mecânicas.
