@@ -1,0 +1,83 @@
+# FASE 2 — Plano de implementação
+
+## Objetivo
+Transformar a fundação jogável da Fase 1 em uma simulação cotidiana: o personagem passa a ter capacidades, necessidades, preferências, atividades e relações básicas. A simulação continua local, determinística quando aplicável, testável e compatível com o motor temporal existente.
+
+Este documento organiza o escopo aprovado; não antecipa implementação de fases futuras.
+
+## Regras de execução
+- Trabalhar em incrementos pequenos, sequenciais e testáveis.
+- O motor temporal da Fase 1 continua sendo a única autoridade para avanço de tempo.
+- Não duplicar estado derivável nem introduzir regras na interface.
+- Jogador e NPCs devem compartilhar os mesmos fundamentos quando a simulação de NPCs entrar no escopo.
+- A autonomia completa de NPCs e o ecossistema social profundo permanecem na Fase 4.
+- A ordem abaixo pode ser ajustada somente quando uma dependência técnica real justificar; registrar o impacto no roadmap.
+- Cada etapa precisa de critérios de aceite e testes antes de avançar.
+
+## Etapas propostas
+
+### Etapa 1 — Atributos, potencial, aptidões e interesses
+**Escopo:**
+- Dez atributos: Inteligência, Memória, Criatividade, Autocontrole, Empatia, Força, Resistência, Agilidade, Coordenação e Percepção.
+- Organização em Intelecto, Psique, Físico e Motricidade.
+- Valores internos de 1 a 100.
+- Potencial de desenvolvimento separado da capacidade atual; indicador visual de três níveis, sem expor o valor interno exato.
+- Aptidões gerais derivadas dos atributos, sem aptidões específicas por habilidade.
+- Interesses em escala única, numerosos e dinâmicos.
+- Influência de atributos, aptidões, interesses, idade, experiências, ambiente e condições na evolução.
+- Separação entre capacidade real e modificadores temporários de desempenho.
+- Contratos de domínio, validação, integração com personagem/mundo e testes; interface somente se necessária para demonstrar o estado real.
+
+**Fora do escopo:** habilidades, catálogo de conhecimento, aprendizado, necessidades, humor, autonomia, relações e vozes mentais.
+
+**Aceite:** atributos e interesses possuem contratos validados e persistíveis; valores e limites são testados; potencial não é confundido com capacidade atual; modificadores temporários não alteram atributos permanentes; mudanças são reproduzíveis; dados antigos continuam carregáveis por migração explícita e testada, se o esquema persistido exigir alteração.
+
+### Etapa 2 — Necessidades, humor e satisfação
+Necessidades configuráveis, humor temporário e satisfação mais ampla; efeitos contextuais e integração com avanço temporal.
+
+### Etapa 3 — Habilidades e conhecimentos
+Catálogo amplo predefinido, categorias e pesquisa; habilidade prática separada de conhecimento teórico; níveis numéricos e descrições contextuais.
+
+### Etapa 4 — Aprendizado e manutenção
+Prática, estudo, ensino, autodidatismo, observação, erros, fontes de informação, transferência entre áreas, esquecimento gradual e reaprendizado.
+
+### Etapa 5 — Atividades e ações cotidianas
+Atividades reais com duração, custos, requisitos e resultados; uso do contrato de ações da Fase 1.
+
+### Etapa 6 — Rotinas, prioridades e modo observador
+Agendas adaptáveis, automações configuráveis, decisões autônomas do personagem e controle de velocidade 1x/2x/5x/10x exclusivamente no modo observador.
+
+### Etapa 7 — Relações básicas e família
+Vínculos iniciais, amizade, confiança, intimidade, romance e rivalidade em escopo básico; relações familiares fundamentais.
+
+### Etapa 8 — Eventos contextuais e integração
+Conectar os sistemas implementados, validar consequências, resumos e interrupções, com eventos coerentes e reproduzíveis.
+
+## Design aprovado relacionado à Etapa 1
+
+### Atributos
+- **Intelecto:** Inteligência (raciocínio e resolução de problemas), Memória (armazenamento e recuperação de informações), Criatividade (imaginação e soluções originais).
+- **Psique:** Autocontrole (controle de impulsos e disciplina), Empatia (compreensão de emoções e intenções alheias).
+- **Físico:** Força (capacidade muscular e esforço físico), Resistência (manutenção do esforço e tolerância à fadiga).
+- **Motricidade:** Agilidade (rapidez de reação e mobilidade), Coordenação (precisão e controle motor), Percepção (notar estímulos, detalhes e mudanças).
+
+### Conceitos que não podem ser confundidos
+- Atributo: capacidade geral atual.
+- Potencial: margem/predisposição de desenvolvimento a longo prazo.
+- Aptidão: facilidade natural derivada dos atributos; não garante sucesso nem bloqueia aprendizado.
+- Interesse: preferência/motivação por atividades ou áreas; pode mudar.
+- Habilidade: competência prática adquirida.
+- Conhecimento: compreensão de conceitos, fatos e procedimentos.
+
+Habilidades e conhecimentos serão tratados nas etapas posteriores, mas os contratos da Etapa 1 não devem impedir sua integração.
+
+### Evolução e modificadores
+Atributos podem mudar gradualmente com experiências, treinamento, ambiente, saúde e envelhecimento. O potencial é principalmente estável, definido por genética e ambiente inicial, com mudanças pequenas apenas em circunstâncias excepcionais. Condições temporárias (fadiga, doença ou lesão) afetam o desempenho sem alterar automaticamente a capacidade permanente. Condições duradouras podem modificar a capacidade real quando houver justificativa.
+
+A interface futura deverá distinguir capacidade, modificadores e desempenho efetivo. O potencial será apresentado por três níveis visuais, sem chamas e sem mostrar seu valor numérico exato.
+
+### Aptidões e interesses
+Aptidões são gerais e derivadas dos atributos; não existem aptidões individuais por habilidade. Interesses usam uma escala única e podem ser amplos ou específicos, numerosos e mutáveis. Aptidões podem influenciar fortemente o surgimento e a intensidade dos interesses, mas experiências, oportunidades e personalidade também contam. Interesses influenciam moderadamente a prática e a motivação. Interesses compartilhados podem facilitar conversas, sem garantir compatibilidade.
+
+### Limites de implementação
+Não implementar agora as vozes dos atributos, sistema psicológico profundo, aspirações, memória social profunda ou ecossistema familiar avançado. Preservar espaço arquitetural sem criar estruturas vazias ou simulação fictícia.
