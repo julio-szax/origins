@@ -342,3 +342,11 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Personalidade, experiências anteriores e importância atribuída ao acontecimento podem influenciar a reação e suas consequências.
 - O mesmo acontecimento não precisa produzir o mesmo impacto em personagens diferentes; não há uma resposta universal ou necessariamente proporcional apenas à gravidade objetiva do evento.
 - Fatores específicos, critérios de interpretação, efeitos, intensidade e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+## Princípio geral das relações — diretriz aprovada
+
+- As respostas e decisões relacionadas a relacionamentos dependem de cada personagem; não existe uma resposta universal para todos.
+- Perdão, ressentimento, confiança, mágoas, reconciliação, retomada ou manutenção de vínculos e recuperação de relações devem respeitar a individualidade, a personalidade, a história, as experiências e o contexto de cada personagem.
+- Esse princípio geral orienta todas as dimensões dos relacionamentos. Não é necessário transformar cada uma delas em uma pergunta separada cuja resposta seria novamente “depende do personagem”. Novas perguntas só devem ser feitas quando apresentarem uma decisão de design realmente distinta ainda não coberta por essa diretriz.
+- A individualização não significa aleatoriedade: as respostas devem ser coerentes com o personagem e com as circunstâncias, sem resultados universais ou determinísticos.
+- Esta é uma diretriz de design; não define fórmulas, pesos, gatilhos, ritmos ou mecanismos e não representa implementação de mecânicas.
