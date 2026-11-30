@@ -104,10 +104,10 @@ describe('character creation and validation', () => {
       ...character,
       development: {
         attributes: { intelligence: 50 },
-        potential: {} as never,
+        potential: {},
         interests: [],
         performanceModifiers: [],
-      },
+      } as never,
     })).toThrow(/attributes/i);
   });
 
