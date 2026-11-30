@@ -99,4 +99,4 @@ Não implementar agora as vozes dos atributos, sistema psicológico profundo, as
 - Herança por atributo: cada característica escolhe independentemente um dos pais como origem do valor; depois recebe variação natural independente de até ±15 pontos.
 - Pais legados sem perfil genético têm um perfil reconstruído deterministicamente pelo ID, sem modificar seus saves.
 - A genética herdada e a origem parental de cada atributo são persistidas separadamente dos atributos atuais. Para personagens aleatórios/parciais, ela fornece a base do potencial; overrides explícitos continuam possíveis.
-- A simulação concreta de condições ambientais pré-natais e iniciais permanece pendente; não é simulada por números fictícios nesta entrega.
+- **Influência ambiental alta aprovada:** condições ambientais podem modificar significativamente a expressão das predisposições genéticas e o desenvolvimento ao longo da vida, incluindo os períodos pré-natal e infantil, sem determinar rigidamente o resultado individual. Fatores específicos, mecanismos e intensidades numéricas permanecem pendentes de definição; não usar valores fictícios.
