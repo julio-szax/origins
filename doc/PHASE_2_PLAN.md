@@ -116,3 +116,13 @@ Os oito fatores ambientais aprovados para orientar a modelagem são:
 **Consequências não uniformes aprovadas como diretriz:** efeitos dependem dos fatores específicos e de suas combinações; não reduzir o ambiente a uma única escala de bom/ruim. Exemplo: pouca atenção e afeto parental na infância podem contribuir para tendências de timidez e independência, características que podem trazer vantagens e dificuldades em contextos diferentes. Não é resultado automático nem garantido; personalidade, genética, outras relações e experiências também influenciam.
 
 Interações específicas, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes; não presumir efeitos iguais ou lineares nem introduzir números fictícios.
+
+**Áreas de consequência ambiental aprovadas:**
+1. Personalidade e comportamento (por exemplo: timidez, independência, confiança e sociabilidade).
+2. Capacidades e aptidões (por exemplo: memória, autocontrole e coordenação).
+3. Saúde física e mental.
+4. Interesses, preferências e motivações.
+5. Relacionamentos e capacidade de criar vínculos.
+6. Potencial de desenvolvimento a longo prazo.
+
+Essas áreas podem ser influenciadas de maneiras diferentes pelas combinações dos fatores ambientais. As consequências podem ser positivas, negativas ou mistas e não devem ser determinísticas. A lista define escopo de influência, não mecanismos ou valores numéricos; esses detalhes continuam pendentes.
