@@ -290,3 +290,5 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Esta é uma diretriz de design; não define fórmulas, pesos, gatilhos, ritmos ou mecanismos e não representa implementação de mecânicas.
 
 - 30/11/2026 — Revisão da decisão do jogador: o modelo familiar foi simplificado para distinguir parentesco biológico e legal da percepção individual de família. A percepção pode coincidir ou não com os vínculos biológicos/legais e representa o reconhecimento afetivo/pessoal do personagem. A camada autônoma de reconhecimento social/cultural foi descartada. Tipos de vínculo, formação/alteração, múltiplos responsáveis, evolução da percepção e consequências permanecem pendentes; nenhuma mecânica foi implementada.
+
+- 30/11/2026 — Decisão do jogador: cada personagem pode ter no máximo **dois responsáveis legais simultaneamente**. O limite se aplica à responsabilidade legal e não determina, por si só, a quantidade de vínculos biológicos ou de pessoas que o personagem considera família. Regras detalhadas de atribuição, alteração e consequências permanecem pendentes; nenhuma mecânica foi implementada.
