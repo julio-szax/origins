@@ -227,3 +227,12 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 29/11/2026 — Decisão do jogador: aprovada a **reconciliação livre após rompimento de parceria investigativa**. Romper a parceria sempre altera a relação pessoal, mas a mudança não precisa ser negativa nem definitiva. Os personagens podem se reconciliar posteriormente por iniciativa própria, conforme personalidade, vínculos, interesses, experiências e circunstâncias; a reconciliação não é obrigatória nem garantida e não apaga o rompimento ou suas consequências. Critérios, ritmo, condições, formas e consequências específicas permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Relação sem perdão obrigatório — diretriz aprovada:**
+- Personagens podem retomar ou manter uma relação após um conflito ou rompimento sem necessariamente terem perdoado completamente um ao outro.
+- O perdão não é requisito automático para reconciliação ou retomada do relacionamento; a disposição para perdoar, superar ressentimentos ou manter mágoas depende da personalidade de cada personagem.
+- Retomar a relação não apaga automaticamente ressentimentos, desconfiança ou outras consequências do conflito.
+- Critérios, intensidade, duração e mecanismos relacionados ao perdão e à convivência sem perdão completo ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+- 29/11/2026 — Decisão do jogador: aprovada a **relação sem perdão obrigatório**. Personagens podem retomar ou manter uma relação sem necessariamente perdoar completamente; a disposição para perdoar, superar ressentimentos ou manter mágoas depende da personalidade de cada um. Retomar a relação não apaga automaticamente ressentimentos, desconfiança ou consequências do conflito. Critérios, intensidade, duração e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
