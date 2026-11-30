@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 30/11/2026
-**Fase atual:** Fase 1, etapa 6 (interface mínima), em desenvolvimento na branch `feature/ui-stage-6`. Etapas 1–5 integradas na `main`; persistência em IndexedDB nativo validada manualmente no Safari/iPhone com a página diagnóstica.
+**Fase atual:** Fase 1 concluída e integrada à `main` (etapas 1–6). Fase 2: fundação do desenvolvimento de personagem em revisão no PR #8 (`feature/phase-2-daily-life`), ainda não integrada. Persistência em IndexedDB nativo validada manualmente no Safari/iPhone com a página diagnóstica.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -25,7 +25,7 @@
 - Interrupções contextuais: eventos críticos, urgentes ou que exijam decisão imediata interrompem a atividade; acontecimentos relevantes sem resposta imediata são apresentados ao final ou no resumo; ocorrências rotineiras ficam no resumo. Sensibilidade de notificações não transforma automaticamente todo evento relevante em interrupção.
 - Ações com duração: estimativa antes de confirmar; ao confirmar, duração real, resultado e narrativa saem imediatamente, sem esperar tempo real; variação por fatores contextuais.
 - Um único motor temporal para tudo.
-- Permadeath é regra global e permanente do jogo, não escolhida na criação nem alterável pelo jogador. Todos os mundos têm um único save ativo; autosave e salvamento manual sobrescrevem o mesmo registro, sem slots alternativos, rollback ou restauração. Os efeitos da morte ficam para depois.
+- Permadeath é regra global e permanente do jogo, não escolhida na criação nem alterável pelo jogador. Todos os mundos têm um único save ativo; autosave e salvamento manual sobrescrevem o mesmo registro, sem slots alternativos, rollback ou restauração. A morte encerra a vida do personagem, não o mundo: o jogador pode assumir descendente/familiar, outro NPC, criar novo personagem ou continuar observando. A implementação técnica dos efeitos da morte fica para fases posteriores.
 - Ação interrompida por evento crítico: é interrompida, o tempo consumido não é devolvido, o progresso parcial é preservado quando aplicável; retomável quando fizer sentido para a atividade, caso contrário termina parcialmente.
 - Detalhes: `GAME_DESIGN.md` 3.1, `ARCHITECTURE.md` 4.1, `ROADMAP.md` Fase 1.
 
@@ -136,4 +136,4 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — PR #5 da Etapa 6 integrado à `main` pelo commit `684fc61270509dcaf7081c6cfa87bdcf6692420a`. A implantação de produção da `main` recebeu status Vercel success. As etapas da Fase 1 estão integradas; a Fase 2 ainda não foi iniciada, conforme orientação do jogador.
 
 
-- 30/11/2026 — Auditoria geral de design concluída (consolidação documental em branch própria, sem merge): aprovado tempo global sincronizado por mundo; interrupções contextuais para eventos urgentes ou que exijam decisão imediata; controle manual das escolhas cotidianas durante o expediente e eventos de trabalho com consequências; continuidade do mundo após a morte do personagem mantendo Permadeath; simulação adaptativa de NPCs; economia geral dinâmica em nível intermediário; direitos individuais/acesso à justiça, proteção infantil e relações trabalhistas em nível intermediário. Integrações registradas entre tempo, NPCs, memória, família/gerações, economia, carreira, saúde, relações, justiça e proteção social. Ver GAME_DESIGN.md seções 3.1, 8 e 14–16 e SYSTEMS.md. Nenhum código ou save foi alterado; auditoria documental não inicia nem modifica a implementação da Fase 2.
+- 30/11/2026 — Auditoria geral de design concluída (consolidação documental em branch própria, sem merge): aprovado tempo global sincronizado por mundo; interrupções contextuais para eventos urgentes ou que exijam decisão imediata; controle manual das escolhas cotidianas durante o expediente e eventos de trabalho com consequências; continuidade do mundo após a morte do personagem mantendo Permadeath; simulação adaptativa de NPCs; economia geral dinâmica; direitos individuais/acesso à justiça, proteção infantil e relações trabalhistas em nível intermediário. Integrações registradas entre tempo, NPCs, memória, família/gerações, economia, carreira, saúde, relações, justiça e proteção social. Ver GAME_DESIGN.md seções 3.1, 8 e 14–16 e SYSTEMS.md. Nenhum código ou save foi alterado; auditoria documental não inicia nem modifica a implementação da Fase 2.
