@@ -1,6 +1,6 @@
 # PROGRESS — Estado do projeto
 
-**Última atualização:** 29/11/2026
+**Última atualização:** 30/11/2026
 **Fase atual:** Fase 2 — Vida cotidiana, etapa 1 (atributos, potencial, aptidões e interesses), iniciada na branch `feature/phase-2-daily-life`. A Fase 1 está concluída e integrada na `main`.
 
 ## Implementado (Fase 0 — concluída)
@@ -96,7 +96,7 @@
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Concluir a Fase 2, etapa 1: especificar e implementar os contratos de atributos, potencial, aptidões e interesses, integrados ao personagem e à persistência, com validação e testes determinísticos.
+Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolução gradual dos atributos/interesses, mantendo a herança genética já implementada.
 
 ## Registro de execução
 - 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. CI GitHub (lint, testes e build) passou no commit `f8807fb`; Preview Vercel ficou READY. Adicionado controlador de autosave de 5 minutos e salvamento por eventos importantes/manual pela mesma operação; testes do controlador adicionados. Testes de persistência cobrem criação única, sobrescrita do save atual, carregamento, save ausente e identificação de saves corrompidos usando um test double determinístico de IndexedDB. Ainda falta validar em navegador real e integrar o controlador ao ciclo de vida da sessão/interface.
@@ -138,3 +138,6 @@ Concluir a Fase 2, etapa 1: especificar e implementar os contratos de atributos,
 
 
 - 29/11/2026 — Fase 2, etapa 1: decisão do jogador registrada para geração individual de atributos (opção B). Implementados contratos de atributos, potencial, interesses e modificadores de desempenho em `src/types/character.ts`; domínio determinístico em `src/systems/character/development.ts`; integração à criação/validação do personagem em `src/systems/character/character.ts`. Aptidões gerais são derivadas por grupo e não persistidas; potencial possui indicador de três níveis; modificadores contextuais não alteram atributos permanentes. Personagens legados sem `development` continuam válidos, sem alteração de versão ou migração de save. Interesses começam vazios até haver experiências/oportunidades justificáveis. Testes específicos adicionados em `src/tests/development.test.ts`, ampliados em `src/tests/character.test.ts` e integração de persistência coberta em `src/tests/worldStore.test.ts`. Documentação atualizada em `doc/CHARACTER.md` e `doc/PHASE_2_PLAN.md`. CI GitHub run #110 passou em `177aed32`: `npm ci`, lint, 93 testes e build. Preview Vercel não foi gerado porque a conta atingiu o limite de deploys (retry em 24 horas). Netlify Deploy Preview #8 está READY em `https://deploy-preview-8--origins-rpg.netlify.app`; não foi necessário teste visual porque esta entrega não altera a interface.
+
+
+- 30/11/2026 — Fase 2, etapa 1: aprovada herança genética híbrida com variação alta (até ±15 pontos por atributo). Implementados perfis genéticos persistidos, combinação parental pela média com variação determinística, geração de perfis parentais ocultos quando ausentes e reconstrução determinística para pais legados sem genética salva. O perfil herdado passa a fornecer a base do potencial em personagens aleatórios/parciais; capacidade atual permanece separada. Testes adicionados para reprodução por seed, pais conhecidos/ocultos/mistos, pais legados e integração na criação. Condições ambientais pré-natais/iniciais ainda não são simuladas. Alterações na branch `feature/phase-2-daily-life`; aguardando CI.
