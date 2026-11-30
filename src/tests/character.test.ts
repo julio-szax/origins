@@ -7,6 +7,7 @@ import {
   validateCharacter,
 } from '../systems/character/character';
 import { createAgingSystem } from '../systems/character/agingSystem';
+import { ATTRIBUTE_KEYS } from '../systems/character/development';
 import type { Character } from '../types/character';
 import type { World } from '../types/world';
 
@@ -58,6 +59,39 @@ describe('character creation and validation', () => {
     const first = createCharacter({ id: 'a', name: 'A', birthTimeMinutes: 0, mode: 'random', seed: 'same-seed' });
     const second = createCharacter({ id: 'b', name: 'B', birthTimeMinutes: 0, mode: 'random', seed: 'same-seed' });
     expect(first.personality).toEqual(second.personality);
+    expect(first.development).toEqual(second.development);
+    expect(first.development).toBeDefined();
+    expect(first.genetics).toBeDefined();
+    expect(first.development?.potential).toEqual(first.genetics?.attributes);
+  });
+
+
+  it('inherits genetic profiles from supplied parents during character creation', () => {
+    const parentAttributes = Object.fromEntries(
+      ATTRIBUTE_KEYS.map((key) => [key, 70]),
+    ) as NonNullable<Character['genetics']>['attributes'];
+    const child = createCharacter({
+      id: 'child',
+      name: 'Child',
+      birthTimeMinutes: 0,
+      mode: 'random',
+      seed: 'child-seed',
+      geneticParents: {
+        mother: { id: 'mother', genetics: { attributes: parentAttributes } },
+        father: { id: 'father', genetics: { attributes: parentAttributes } },
+      },
+    });
+    expect(child.genetics?.parentSources).toEqual({ mother: 'existing', father: 'existing' });
+    expect(child.development?.potential).toEqual(child.genetics?.attributes);
+  });
+
+  it('generates reproducible development and genetic profiles for manually created characters without requiring a seed', () => {
+    const first = createCharacter({ id: 'manual-id', name: 'Manual', birthTimeMinutes: 0, mode: 'manual', personality });
+    const second = createCharacter({ id: 'manual-id', name: 'Manual', birthTimeMinutes: 0, mode: 'manual', personality });
+    expect(first.genetics).toEqual(second.genetics);
+    expect(first.development).toBeDefined();
+    expect(first.development).toEqual(second.development);
+    expect(first.development?.potential).toEqual(first.genetics?.attributes);
   });
 
   it('requires a seed for random or partial creation', () => {
@@ -69,6 +103,11 @@ describe('character creation and validation', () => {
     const result = createCharacter({ id: 'a', name: 'A', birthTimeMinutes: 0, mode: 'random', seed: 123 });
     for (const value of Object.values(result.personality)) {
       expect(value).toBeGreaterThanOrEqual(0);
+      expect(value).toBeLessThanOrEqual(100);
+    }
+    expect(result.development).toBeDefined();
+    for (const value of Object.values(result.development!.attributes)) {
+      expect(value).toBeGreaterThanOrEqual(1);
       expect(value).toBeLessThanOrEqual(100);
     }
   });
@@ -93,6 +132,15 @@ describe('character creation and validation', () => {
     expect(() => validateCharacter({ ...character, name: '  ' })).toThrow();
     expect(() => validateCharacter({ ...character, birthTimeMinutes: 1.5 })).toThrow();
     expect(() => validateCharacter({ ...character, personality: { ...personality, openness: 101 } })).toThrow();
+    expect(() => validateCharacter({
+      ...character,
+      development: {
+        attributes: { intelligence: 50 },
+        potential: {},
+        interests: [],
+        performanceModifiers: [],
+      } as never,
+    })).toThrow(/attributes/i);
   });
 
   it('allows a character to have been born before the world calendar starts', () => {

@@ -6,6 +6,7 @@ import type {
   PersonalityTraits,
 } from '../../types/character';
 import type { WorldTimeMinutes } from '../../types/time';
+import { createCharacterDevelopment, inheritCharacterGenetics, validateCharacterDevelopment, validateCharacterGenetics } from './development';
 
 const PERSONALITY_KEYS: (keyof PersonalityTraits)[] = [
   'openness',
@@ -82,6 +83,8 @@ export function validateCharacter(character: Character): void {
     throw new Error('Invalid character creation mode.');
   }
   validatePersonality(character.personality);
+  if (character.development !== undefined) validateCharacterDevelopment(character.development);
+  if (character.genetics !== undefined) validateCharacterGenetics(character.genetics);
 }
 
 export function createCharacter(input: CharacterCreationInput): Character {
@@ -108,12 +111,21 @@ export function createCharacter(input: CharacterCreationInput): Character {
     }
   }
 
+  // Manual mode controls personality entry; every newly created character still
+  // receives an individual development profile. Legacy saves remain compatible
+  // because validation continues to accept characters without this field.
+  const generationSeed = input.seed ?? input.id;
+  const genetics = inheritCharacterGenetics(generationSeed, input.geneticParents);
+  const development = createCharacterDevelopment(generationSeed, input.development, genetics.attributes);
+
   const character: Character = {
     id: input.id,
     name: input.name.trim(),
     birthTimeMinutes: input.birthTimeMinutes,
     creationMode: input.mode,
     personality,
+    genetics,
+    ...(development ? { development } : {}),
   };
   validateCharacter(character);
   return character;

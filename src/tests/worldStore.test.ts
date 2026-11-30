@@ -10,6 +10,7 @@ import {
 } from '../storage/worldStore';
 import { PERMADEATH_POLICY } from '../systems/world/permadeath';
 import type { World } from '../types/world';
+import { createCharacter } from '../systems/character/character';
 import { createMemoryIndexedDb } from './helpers/memoryIndexedDb';
 
 const validWorld: World = {
@@ -107,6 +108,31 @@ describe('IndexedDB world persistence', () => {
     await expect(listWorlds(database)).resolves.toMatchObject([
       { id: validWorld.id, readable: true, characterName: 'Alex' },
     ]);
+  });
+
+  it('persists generated character attributes, potential, interests, modifiers and genetics in the single world save', async () => {
+    const database = createMemoryIndexedDb();
+    const playerCharacter = createCharacter({
+      id: 'character-with-development',
+      name: 'Alex',
+      birthTimeMinutes: -525600,
+      mode: 'random',
+      seed: 'development-save-test',
+    });
+    await createWorld({
+      id: validWorld.id,
+      settings: validWorld.settings,
+      calendarOriginIso: validWorld.calendarOriginIso,
+      playerCharacter,
+    }, database);
+
+    const loaded = await loadWorld(validWorld.id, database);
+    expect(loaded?.playerCharacter?.development).toEqual(playerCharacter.development);
+    expect(loaded?.playerCharacter?.development?.attributes).toHaveProperty('intelligence');
+    expect(loaded?.playerCharacter?.development?.potential).toHaveProperty('perception');
+    expect(loaded?.playerCharacter?.genetics).toEqual(playerCharacter.genetics);
+    expect(loaded?.playerCharacter?.genetics?.inheritedFrom).toHaveProperty('memory');
+    expect(loaded?.playerCharacter?.genetics?.parentSources).toEqual({ mother: 'generated', father: 'generated' });
   });
 
   it('overwrites the current save and loads only its latest state', async () => {
