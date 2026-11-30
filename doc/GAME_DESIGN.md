@@ -153,7 +153,7 @@ Planejados para expansão integrada:
 - Automação profissional existente continua sendo uma configuração separada; a decisão de controle manual aqui descreve o expediente quando o jogador está controlando diretamente o personagem.
 
 ## 15. Economia geral e desigualdade
-- A economia geral é dinâmica, em profundidade intermediária: oferta e demanda, preços, salários, inflação, custo de vida, desemprego, desigualdade e classes econômicas evoluem ao longo do tempo.
+- A economia geral é dinâmica: oferta e demanda, preços, salários, inflação, custo de vida, desemprego, desigualdade e classes econômicas evoluem ao longo do tempo.
 - Crescimento, retração e crises econômicas podem afetar regiões, setores, empresas, famílias e oportunidades individuais.
 - Políticas públicas e acontecimentos históricos podem influenciar os resultados econômicos.
 - A economia geral deve produzir consequências coerentes sem exigir simulação especializada de cada transação ou agente econômico.
