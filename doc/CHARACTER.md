@@ -244,3 +244,12 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Mesmo uma pessoa em quem o personagem confia pode estar errada ou mentir; confiança não torna um relato automaticamente verdadeiro.
 - A influência deve respeitar a individualidade e o contexto, sem resultado rígido ou determinístico.
 - Mecanismos, condições, ritmo, fatores específicos, interações e limites ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Investigação e busca pela verdade — diretriz aprovada:**
+- O jogador e os NPCs podem investigar acontecimentos, procurar evidências, questionar pessoas e tentar descobrir o que realmente ocorreu.
+- A investigação permite confrontar lembranças individuais, relatos, testemunhos e outras evidências; versões diferentes ou distorcidas não alteram o acontecimento objetivo.
+- NPCs também podem conduzir investigações por iniciativa própria, inclusive sobre acontecimentos ligados às próprias vidas e relacionamentos.
+- Investigar não garante descobrir a verdade completa: evidências podem ser incompletas, relatos podem estar equivocados ou ser mentirosos e algumas questões podem permanecer sem solução.
+- A investigação deve coexistir com memórias imperfeitas, influência social, confiança contextual e consciência variável das próprias lembranças.
+- Procedimentos, tipos e confiabilidade de evidências, critérios de investigação autônoma, custos, ritmo, resultados e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
