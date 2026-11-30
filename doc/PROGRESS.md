@@ -100,6 +100,9 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 ## Registro de execução
 
+- 30/11/2026 — Decisão do jogador: aprovadas reações bastante individualizadas às experiências. A mesma experiência pode produzir efeitos e intensidades diferentes conforme genética, personalidade, idade, histórico de vida e vínculos/relacionamentos. Esses elementos contextualizam as respostas sem fórmula rígida ou determinismo; personagens semelhantes ainda podem reagir de formas diferentes. Registrado em `CHARACTER.md` e `PHASE_2_PLAN.md`; pesos, interações e mecanismos permanecem pendentes, sem implementação nesta decisão.
+
+
 - 30/11/2026 — Decisão do jogador: aprovada a diretriz de desenvolvimento gradual das características. Experiências recorrentes podem fortalecer tendências; experiências muito marcantes podem acelerar mudanças; novas experiências/contextos podem enfraquecer, modificar ou redirecionar tendências; o desenvolvimento continua na vida adulta; genética influencia sem determinar. Preservada a regra de que a influência ambiental sobre potencial é maior na gestação/infância e, depois, mudanças exigem circunstâncias excepcionais. Registrado em `CHARACTER.md` e `PHASE_2_PLAN.md`; taxas, fórmulas, limiares e mecanismos continuam pendentes, sem implementação nesta decisão.
 
 
