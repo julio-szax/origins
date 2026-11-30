@@ -392,6 +392,7 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Não haverá uma regra universal de acesso aos registros. A possibilidade de consulta depende das leis aplicáveis, das regras e práticas de cada instituição e das circunstâncias concretas.
 - Portanto, a existência de registros não significa que qualquer personagem possa consultá-los; acesso, restrições e condições variam conforme o contexto.
 - Esta diretriz não define requisitos legais, categorias de pessoas autorizadas, procedimentos ou exceções específicas. Esses detalhes permanecem pendentes; nenhuma mecânica foi implementada por esta decisão.
+- O acesso aos registros depende das leis aplicáveis, das regras e práticas da instituição e das circunstâncias concretas; não há regra universal. A existência de registros não garante que qualquer personagem possa consultá-los. A aplicação também considera a individualidade dos envolvidos e o contexto, sem pressupor resultados fixos. Requisitos, pessoas autorizadas, procedimentos e exceções específicas permanecem pendentes.
 
 
 - A percepção individual pode coincidir ou não com os vínculos biológicos e legais: um personagem pode considerar alguém como família sem parentesco biológico ou legal, ou não considerar como família alguém com quem possua um desses vínculos.
