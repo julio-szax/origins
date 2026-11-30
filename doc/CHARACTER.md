@@ -77,3 +77,33 @@ Desenvolvimento infantil: infância e adolescência são períodos relevantes pa
 - `src/systems/character/character.ts` — criação, validação, personalidade, idade e fase.
 - `src/systems/character/agingSystem.ts` — sistema de envelhecimento e sinais.
 - `src/tests/character.test.ts` — testes do domínio.
+
+
+## Desenvolvimento do personagem — Fase 2, etapa 1
+
+O contrato `Character.development` reúne o estado de desenvolvimento atual e é opcional apenas para compatibilidade com personagens salvos antes da Fase 2. Personagens novos criados pelos modos aleatório/parcial recebem o perfil completo.
+
+### Atributos e potencial
+
+- Dez capacidades gerais, cada uma na escala interna de 1 a 100.
+- Potencial é armazenado separadamente da capacidade atual; não é derivado dela e não precisa ser maior que o valor atual.
+- O valor interno de potencial não deve ser exibido diretamente. `getPotentialTier` fornece os níveis de apresentação baixo (1–33), moderado (34–66) e alto (67–100); os limites são parâmetros técnicos revisáveis.
+- Aptidões gerais são calculadas sob demanda pela média dos atributos em Intelecto, Psique, Físico e Motricidade. Não são persistidas, evitando duplicação de estado.
+
+### Geração inicial individual
+
+A geração aleatória usa a seed do personagem e é reproduzível. Cada atributo atual e cada potencial são gerados separadamente; o gerador favorece valores intermediários sem impedir valores baixos ou altos. Valores explícitos em `CharacterCreationInput.development` substituem somente os campos informados.
+
+A seed fornece individualização reproduzível nesta etapa, mas ainda não representa herança genética real nem simula fatores ambientais específicos. O contrato aceita valores iniciais explícitos para permitir que os futuros sistemas de genética, família e ambiente contribuam sem alterar o modelo de personagem. Não se deve interpretar o gerador atual como modelo hereditário completo.
+
+### Interesses
+
+Interesses são uma lista sem limite artificial, cada um com identificador estável, nome, intensidade de 0 a 100 e categoria opcional extensível. A lista inicial fica vazia: nenhum interesse é inventado sem experiências, oportunidades ou conteúdo de jogo que o justifique. A evolução dinâmica e as fontes que criam interesses serão conectadas nas etapas de atividades e simulação.
+
+### Desempenho contextual
+
+Modificadores de desempenho são registros separados dos atributos permanentes. Cada modificador identifica atributo, efeito aditivo, motivo, início e, opcionalmente, expiração. `getEffectiveAttribute` calcula o desempenho no instante consultado e limita o resultado à escala 1–100 sem mutar a capacidade armazenada. Condições duradouras que alterem a capacidade real devem fazê-lo por uma mudança explícita de atributo, não por um modificador temporário.
+
+### Compatibilidade
+
+Personagens antigos podem não possuir `development`; eles continuam válidos e carregáveis. Não houve alteração da versão do save nem migração destrutiva. A criação atual de novos personagens aleatórios já grava o novo perfil dentro de `World.playerCharacter`.
