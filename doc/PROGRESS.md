@@ -217,3 +217,10 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - A forma como os conflitos se desenvolvem deve considerar a personalidade, os vínculos e os interesses dos personagens envolvidos.
 - Discordâncias não devem produzir sempre o mesmo resultado; a continuidade, transformação ou ruptura da cooperação depende do contexto.
 - Critérios, intensidade, frequência, consequências específicas e mecanismos de resolução ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Mudança obrigatória na relação após rompimento de parceria investigativa — diretriz aprovada:**
+- Romper uma parceria investigativa sempre provoca alguma mudança na relação entre os personagens envolvidos.
+- A mudança pode variar conforme a personalidade, os vínculos, os interesses e as circunstâncias dos personagens; não foi definido que precise ser necessariamente negativa.
+- O encerramento da parceria não determina, por si só, o fim de outros vínculos ou uma ruptura definitiva da relação pessoal.
+- Tipos de mudança, intensidade, duração, fatores específicos e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
