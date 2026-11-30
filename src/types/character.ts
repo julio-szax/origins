@@ -20,12 +20,70 @@ export interface PersonalityTraits {
   emotionalStability: number;
 }
 
+export type AttributeKey =
+  | 'intelligence'
+  | 'memory'
+  | 'creativity'
+  | 'selfControl'
+  | 'empathy'
+  | 'strength'
+  | 'endurance'
+  | 'agility'
+  | 'coordination'
+  | 'perception';
+
+export type AttributeValues = Record<AttributeKey, number>;
+
+export type AttributeGroup = 'intellect' | 'psyche' | 'physical' | 'motor';
+
+export interface CharacterInterest {
+  id: string;
+  label: string;
+  /** Interest intensity: 0 means no current interest; 100 means extremely strong. */
+  value: number;
+  /** Extensible grouping label; the game does not restrict interest categories. */
+  category?: string;
+}
+
+export interface AttributePerformanceModifier {
+  id: string;
+  attribute: AttributeKey;
+  /** Additive points applied to performance, never to the permanent attribute. */
+  value: number;
+  reason: string;
+  startsAtMinutes: WorldTimeMinutes;
+  /** Omit for a modifier with no scheduled expiration. */
+  expiresAtMinutes?: WorldTimeMinutes;
+}
+
+export interface CharacterDevelopment {
+  /** Current lasting capacities, not temporary performance. */
+  attributes: AttributeValues;
+  /** Long-term development potential; intentionally separate from current capacity. */
+  potential: AttributeValues;
+  interests: CharacterInterest[];
+  /** Temporary/contextual effects kept separate from permanent attributes. */
+  performanceModifiers: AttributePerformanceModifier[];
+}
+
 export interface Character {
   id: string;
   name: string;
   birthTimeMinutes: WorldTimeMinutes;
   creationMode: CharacterCreationMode;
   personality: PersonalityTraits;
+  /**
+   * Optional only for compatibility with characters saved before Phase 2.
+   * New random/partial characters receive a complete development profile.
+   */
+  development?: CharacterDevelopment;
+}
+
+export interface CharacterDevelopmentInput {
+  attributes?: Partial<AttributeValues>;
+  potential?: Partial<AttributeValues>;
+  interests?: CharacterInterest[];
+  performanceModifiers?: AttributePerformanceModifier[];
 }
 
 export interface CharacterCreationInput {
@@ -35,6 +93,7 @@ export interface CharacterCreationInput {
   mode: CharacterCreationMode;
   seed?: string | number;
   personality?: Partial<PersonalityTraits>;
+  development?: CharacterDevelopmentInput;
 }
 
 export interface CharacterAge {
