@@ -126,3 +126,13 @@ Interações específicas, períodos de sensibilidade, mecanismos causais e inte
 6. Potencial de desenvolvimento a longo prazo.
 
 Essas áreas podem ser influenciadas de maneiras diferentes pelas combinações dos fatores ambientais. As consequências podem ser positivas, negativas ou mistas e não devem ser determinísticas. A lista define escopo de influência, não mecanismos ou valores numéricos; esses detalhes continuam pendentes.
+
+**Desenvolvimento gradual das características — diretriz aprovada:**
+- Experiências recorrentes podem fortalecer gradualmente tendências de personalidade, comportamento, capacidades, interesses e formas de relacionamento.
+- Experiências muito marcantes podem acelerar mudanças, sem tornar o resultado automático ou idêntico para todos.
+- Novas experiências e mudanças de contexto podem enfraquecer, modificar ou redirecionar tendências desenvolvidas anteriormente.
+- O desenvolvimento continua também na vida adulta; não fica restrito à infância.
+- Genética influencia predisposições, mas não determina o resultado.
+- Esta diretriz não altera a regra já aprovada para potencial: gestação e infância são períodos de maior influência ambiental sobre o potencial de longo prazo; depois da infância, mudanças no potencial exigem circunstâncias excepcionais.
+
+A diretriz define o comportamento esperado, não taxas, fórmulas, limiares ou mecanismos numéricos. Esses detalhes continuam pendentes e não devem ser inventados na implementação.
