@@ -171,3 +171,12 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A interpretação é influenciada pelo contexto individual do personagem, em conjunto com os fatores relevantes para aquela experiência. Ela não altera o fato objetivo ocorrido.
 - A interpretação subjetiva complementa as reações individualizadas e a participação contextual dos fatores; não estabelece uma fórmula rígida nem um resultado determinístico.
 - Os mecanismos de interpretação, fatores específicos, interações, pesos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Reinterpretação de experiências passadas — diretriz aprovada:**
+- A interpretação atribuída a uma experiência não é necessariamente permanente; pode mudar naturalmente ao longo da vida.
+- Novas informações, conversas, reflexões e experiências podem levar o personagem a reinterpretar acontecimentos anteriores.
+- A mudança de interpretação pode alterar sentimentos e consequências atuais associados à experiência passada.
+- Reinterpretar não apaga nem modifica o acontecimento objetivo e não obriga o personagem a perdoar, reconciliar-se ou adotar uma resposta emocional específica.
+- A possibilidade e o processo de mudança devem respeitar a individualidade e o contexto do personagem, sem resultado automático ou determinístico.
+- Mecanismos, condições, ritmo, fatores específicos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
