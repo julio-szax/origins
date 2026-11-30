@@ -58,6 +58,8 @@ describe('character creation and validation', () => {
     const first = createCharacter({ id: 'a', name: 'A', birthTimeMinutes: 0, mode: 'random', seed: 'same-seed' });
     const second = createCharacter({ id: 'b', name: 'B', birthTimeMinutes: 0, mode: 'random', seed: 'same-seed' });
     expect(first.personality).toEqual(second.personality);
+    expect(first.development).toEqual(second.development);
+    expect(first.development).toBeDefined();
   });
 
   it('requires a seed for random or partial creation', () => {
@@ -69,6 +71,11 @@ describe('character creation and validation', () => {
     const result = createCharacter({ id: 'a', name: 'A', birthTimeMinutes: 0, mode: 'random', seed: 123 });
     for (const value of Object.values(result.personality)) {
       expect(value).toBeGreaterThanOrEqual(0);
+      expect(value).toBeLessThanOrEqual(100);
+    }
+    expect(result.development).toBeDefined();
+    for (const value of Object.values(result.development!.attributes)) {
+      expect(value).toBeGreaterThanOrEqual(1);
       expect(value).toBeLessThanOrEqual(100);
     }
   });
@@ -93,6 +100,15 @@ describe('character creation and validation', () => {
     expect(() => validateCharacter({ ...character, name: '  ' })).toThrow();
     expect(() => validateCharacter({ ...character, birthTimeMinutes: 1.5 })).toThrow();
     expect(() => validateCharacter({ ...character, personality: { ...personality, openness: 101 } })).toThrow();
+    expect(() => validateCharacter({
+      ...character,
+      development: {
+        attributes: { intelligence: 50 },
+        potential: {} as never,
+        interests: [],
+        performanceModifiers: [],
+      },
+    })).toThrow(/attributes/i);
   });
 
   it('allows a character to have been born before the world calendar starts', () => {
