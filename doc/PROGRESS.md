@@ -224,3 +224,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - A mudança pode variar conforme a personalidade, os vínculos, os interesses e as circunstâncias dos personagens; não foi definido que precise ser necessariamente negativa.
 - O encerramento da parceria não determina, por si só, o fim de outros vínculos ou uma ruptura definitiva da relação pessoal.
 - Tipos de mudança, intensidade, duração, fatores específicos e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+- 29/11/2026 — Decisão do jogador: aprovada a **reconciliação livre após rompimento de parceria investigativa**. Romper a parceria sempre altera a relação pessoal, mas a mudança não precisa ser negativa nem definitiva. Os personagens podem se reconciliar posteriormente por iniciativa própria, conforme personalidade, vínculos, interesses, experiências e circunstâncias; a reconciliação não é obrigatória nem garantida e não apaga o rompimento ou suas consequências. Critérios, ritmo, condições, formas e consequências específicas permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
