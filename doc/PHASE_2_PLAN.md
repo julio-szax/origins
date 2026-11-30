@@ -356,4 +356,7 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - O ORIGINS deve representar separadamente parentesco biológico, parentesco legal e vínculo familiar afetivo; essas dimensões não devem ser tratadas como equivalentes ou automaticamente coincidentes.
 - A existência de um vínculo em uma dessas dimensões não implica, por si só, a existência dos demais. Por exemplo, o vínculo biológico não determina automaticamente quem exerce um papel parental ou quem é reconhecido afetivamente como família.
 - Essa separação é uma diretriz de modelagem aprovada. Tipos específicos de vínculo, regras de formação/alteração, representação de múltiplos responsáveis, efeitos sociais e legais e mecanismos ainda não foram definidos. Não inventar regras ou estruturas detalhadas antes das decisões necessárias.
+
+- O reconhecimento social e jurídico dos vínculos familiares depende do contexto da sociedade em que o personagem vive. Diferentes sociedades podem adotar normas culturais, sociais e legais distintas sobre o que é reconhecido como família e sobre os papéis familiares.
+- A variação entre sociedades não elimina a distinção entre as dimensões biológica, legal e afetiva; cada uma deve continuar representada separadamente. Não existe uma definição social ou jurídica universal de família para todos os mundos e sociedades.
 - Nenhuma mecânica foi implementada por esta decisão.
