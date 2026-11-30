@@ -198,3 +198,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **manipulação de evidências**. NPCs podem falsificar, esconder, destruir ou alterar evidências, e investigações podem seguir pistas falsas. A manipulação afeta as evidências e a compreensão dos investigadores, não o acontecimento objetivo. Métodos, frequência, detecção, rastros, confiabilidade, consequências e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovados **rastros variáveis de manipulação**. Manipulações podem deixar vestígios ou ser extremamente bem executadas, conforme circunstâncias, habilidades e recursos envolvidos. A existência de vestígios não garante que sejam encontrados ou interpretados corretamente. Tipos, relação com habilidades/recursos, dificuldade, análise e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
