@@ -56,6 +56,28 @@ export interface AttributePerformanceModifier {
   expiresAtMinutes?: WorldTimeMinutes;
 }
 
+export interface GeneticProfile {
+  /** Heritable predispositions for the ten character attributes. */
+  attributes: AttributeValues;
+}
+
+export type GeneticParentSource = 'existing' | 'generated';
+
+export interface CharacterGenetics {
+  /** The offspring's inherited profile after natural variation. */
+  attributes: AttributeValues;
+  parentSources: {
+    mother: GeneticParentSource;
+    father: GeneticParentSource;
+  };
+}
+
+export interface GeneticParentInput {
+  id: string;
+  /** Missing profiles on legacy parents are reconstructed deterministically from their stable ID. */
+  genetics?: GeneticProfile;
+}
+
 export interface CharacterDevelopment {
   /** Current lasting capacities, not temporary performance. */
   attributes: AttributeValues;
@@ -77,6 +99,8 @@ export interface Character {
    * New random/partial characters receive a complete development profile.
    */
   development?: CharacterDevelopment;
+  /** Optional only for compatibility with characters saved before genetic inheritance was introduced. */
+  genetics?: CharacterGenetics;
 }
 
 export interface CharacterDevelopmentInput {
@@ -94,6 +118,10 @@ export interface CharacterCreationInput {
   seed?: string | number;
   personality?: Partial<PersonalityTraits>;
   development?: CharacterDevelopmentInput;
+  geneticParents?: {
+    mother?: GeneticParentInput;
+    father?: GeneticParentInput;
+  };
 }
 
 export interface CharacterAge {
