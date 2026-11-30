@@ -81,7 +81,7 @@ Desenvolvimento infantil: infância e adolescência são períodos relevantes pa
 
 ## Desenvolvimento do personagem — Fase 2, etapa 1
 
-O contrato `Character.development` reúne o estado de desenvolvimento atual e é opcional apenas para compatibilidade com personagens salvos antes da Fase 2. Personagens novos criados pelos modos aleatório/parcial recebem o perfil completo.
+O contrato `Character.development` reúne o estado de desenvolvimento atual e é opcional apenas para compatibilidade com personagens salvos antes da Fase 2. Todo personagem criado na Fase 2 — nos modos manual, aleatório ou parcial — recebe um perfil completo de desenvolvimento e genética, com geração reproduzível pela seed fornecida ou pelo ID quando o modo manual não fornece seed.
 
 ### Atributos e potencial
 
