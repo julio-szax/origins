@@ -165,3 +165,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **interpretação subjetiva individual das experiências**. A reação considera não apenas o acontecimento objetivo, mas também o significado que cada personagem atribui a ele; interpretações distintas da mesma situação podem alterar significativamente consequências psicológicas, comportamentais e sociais. A interpretação não muda o fato ocorrido e complementa as reações individualizadas e a participação contextual dos fatores. Mecanismos, fatores específicos, interações, pesos e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a **reinterpretação natural de experiências passadas**. Novas informações, conversas, reflexões e experiências podem mudar a interpretação que o personagem atribui a acontecimentos anteriores e, consequentemente, alterar sentimentos e consequências atuais ligados a eles. A reinterpretação não apaga nem modifica o acontecimento objetivo e não obriga perdão ou reconciliação. Mecanismos, condições, ritmo, fatores e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
