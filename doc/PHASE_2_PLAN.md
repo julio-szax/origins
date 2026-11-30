@@ -363,6 +363,13 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Situações podem mudar ao longo da vida: novos acolhimentos, retornos ou mudanças de arranjo podem ocorrer quando fizerem sentido.
 - Não há fluxo obrigatório nem resultado predeterminado; decisões e experiências são individualizadas. Procedimentos e mecânicas específicos permanecem pendentes; nenhuma implementação foi feita.
 
+**Busca e reconexão com familiares separados — diretriz aprovada:**
+- Personagens podem, por iniciativa própria, buscar familiares com quem perderam contato, mesmo após muitos anos; também podem nunca buscar.
+- Motivações possíveis são contextuais e individuais (saudade, curiosidade, necessidade emocional, acontecimentos recentes ou outras razões), sem lista obrigatória ou motivação universal.
+- A iniciativa pode partir de qualquer pessoa envolvida e não precisa ser recíproca. A pessoa procurada pode não querer contato, desconhecer a busca, não saber como localizar quem procura ou não se lembrar da outra pessoa.
+- Buscas podem ser iniciadas, interrompidas ou retomadas conforme circunstâncias, vontades, relações e acontecimentos. Resultados e consequências não são garantidos nem predeterminados.
+- Procedimentos e mecânicas específicas permanecem pendentes; nenhuma implementação foi feita.
+
 **Vínculos entre irmãos e familiares durante o acolhimento — diretriz aprovada:**
 - Irmãos e outros familiares podem permanecer juntos, ser acolhidos separadamente, ter arranjos mistos, reencontrar-se posteriormente ou manter contato em diferentes condições, conforme cada situação.
 - Decisões e possibilidades dependem das circunstâncias, necessidades e relações individuais, leis aplicáveis, recursos disponíveis, decisões das pessoas envolvidas e acontecimentos. Não há obrigação universal de manter irmãos juntos ou separá-los.
