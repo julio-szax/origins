@@ -6,7 +6,7 @@ import type {
   PersonalityTraits,
 } from '../../types/character';
 import type { WorldTimeMinutes } from '../../types/time';
-import { createCharacterDevelopment, validateCharacterDevelopment } from './development';
+import { createCharacterDevelopment, inheritCharacterGenetics, validateCharacterDevelopment, validateCharacterGenetics } from './development';
 
 const PERSONALITY_KEYS: (keyof PersonalityTraits)[] = [
   'openness',
@@ -84,6 +84,7 @@ export function validateCharacter(character: Character): void {
   }
   validatePersonality(character.personality);
   if (character.development !== undefined) validateCharacterDevelopment(character.development);
+  if (character.genetics !== undefined) validateCharacterGenetics(character.genetics);
 }
 
 export function createCharacter(input: CharacterCreationInput): Character {
@@ -110,11 +111,12 @@ export function createCharacter(input: CharacterCreationInput): Character {
     }
   }
 
-  const development = input.seed !== undefined
-    ? createCharacterDevelopment(input.seed, input.development)
-    : input.development !== undefined
-      ? createCharacterDevelopment(input.id, input.development)
-      : undefined;
+  const generationSeed = input.seed ?? input.id;
+  const genetics = inheritCharacterGenetics(generationSeed, input.geneticParents);
+  const shouldCreateDevelopment = input.mode !== 'manual' || input.development !== undefined;
+  const development = shouldCreateDevelopment
+    ? createCharacterDevelopment(generationSeed, input.development, genetics.attributes)
+    : undefined;
 
   const character: Character = {
     id: input.id,
@@ -122,6 +124,7 @@ export function createCharacter(input: CharacterCreationInput): Character {
     birthTimeMinutes: input.birthTimeMinutes,
     creationMode: input.mode,
     personality,
+    genetics,
     ...(development ? { development } : {}),
   };
   validateCharacter(character);
