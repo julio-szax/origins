@@ -213,3 +213,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Essas imperfeições dizem respeito à lembrança e à recordação do personagem; não alteram o acontecimento objetivo que ocorreu.
 - A forma como uma lembrança retorna deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
 - Mecanismos, condições, frequência, limites das distorções, fatores específicos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Influência social sobre as lembranças — diretriz aprovada:**
+- Relatos, mentiras, testemunhos e opiniões de outras pessoas podem influenciar gradualmente a lembrança que um personagem tem de um acontecimento.
+- Essa influência pode introduzir distorções na lembrança, além de afetar a forma como o personagem recorda o acontecimento.
+- A influência de terceiros atua sobre a memória do personagem; não altera o acontecimento objetivo que ocorreu.
+- O efeito deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
+- Mecanismos, condições, ritmo, frequência, fatores que aumentam ou reduzem a influência e limites das distorções ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
