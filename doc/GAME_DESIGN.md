@@ -36,7 +36,9 @@ ORIGINS é um simulador de vida sandbox, predominantemente textual e mobile-firs
 - O período é simulado, não pulado: os sistemas implementados processam o intervalo (rotinas, necessidades, atividades, NPCs, relações, compromissos, eventos e economia entram conforme cada fase).
 - Ao final, resumo relevante do período, sem acontecimentos triviais.
 
-**Interrupções:** críticas interrompem imediatamente, em qualquer velocidade; importantes interrompem conforme a sensibilidade configurada pelo jogador; rotineiras não interrompem e entram no resumo.
+**Interrupções contextuais:** eventos críticos, situações urgentes ou acontecimentos que exijam uma decisão imediata do jogador interrompem a atividade. Acontecimentos relevantes sem necessidade de resposta imediata são apresentados ao final da atividade ou no resumo; ocorrências rotineiras entram apenas no resumo. A sensibilidade de notificações pode afetar a apresentação, mas não transforma automaticamente todo evento relevante em interrupção.
+
+**Sincronização global:** cada mundo possui uma única linha temporal compartilhada. Quando o tempo avança por uma ação, avanço manual, modo observador ou evento, todos os personagens e sistemas do mundo avançam pelo mesmo intervalo; não existem relógios independentes por personagem ou região. A simulação pode usar níveis adaptativos de detalhe, mas não pode congelar arbitrariamente a vida de NPCs distantes nem criar divergências temporais.
 
 **Ações com duração e resultado imediato:** ações que consomem tempo mostram a duração estimada antes da confirmação. Ao confirmar, o motor calcula na hora a duração real, o resultado e a narrativa, avança o calendário pela duração real e aplica os efeitos. O jogador não espera tempo real.
 - A duração real pode diferir da estimada (mais rápida, mais lenta, imprevisto, retrabalho, interrupção, facilidade inesperada), por causas contextuais e não por aleatoriedade sem sentido: atributos, habilidades, experiência, dificuldade, condição física, cansaço, doença, ferramentas, condições externas, personalidade, distração, disciplina, perfeccionismo, procrastinação e imprevistos.
@@ -83,7 +85,7 @@ Necessidades básicas previstas: fome, energia, higiene, diversão, social e ban
 - **Relacionamentos emergentes:** amizade, romance, confiança, respeito, intimidade, ressentimento, rivalidade, conflitos e vínculos familiares crescem ou diminuem por experiências compartilhadas, interações, compatibilidade, comportamento, memória, expectativas e contexto. Relações não são instantâneas nem determinadas apenas por um valor numérico; histórico e percepção de cada indivíduo importam.
 - Ecossistema social completo: NPCs podem criar negócios, organizações, movimentos, eventos, alianças, conflitos e mudanças comunitárias.
 - Memórias de eventos importantes influenciam relações e decisões futuras; usar relevância e resumos para controlar volume.
-- População escalável: NPCs próximos/importantes recebem simulação detalhada; conhecidos recebem simulação intermediária; distantes continuam existindo e evoluindo por processos otimizados; população geral pode ser agregada para tendências econômicas e sociais. Otimização não deve contradizer a autonomia percebida.
+- População escalável: NPCs próximos/importantes recebem simulação detalhada; conhecidos recebem simulação intermediária; distantes continuam existindo e evoluindo por processos otimizados; população geral pode ser agregada para tendências econômicas e sociais. Otimização não deve contradizer a autonomia percebida. O nível de detalhe é adaptativo conforme proximidade, relevância narrativa/social, participação em eventos e capacidade disponível do dispositivo. Reduzir detalhe não apaga identidade, relações, memória relevante ou continuidade histórica.
 - Família e gerações: pais, irmãos, relacionamentos, casamento, filhos, criação, separações, herança, envelhecimento e morte.
 
 ## 9. Mundo e história
@@ -137,3 +139,26 @@ Planejados para expansão integrada:
 - Central de notícias para acontecimentos secundários e mundiais.
 - Arquivo Biográfico para história do personagem.
 - Ação livre sempre acessível.
+
+
+## 14. Trabalho e escolhas durante o expediente
+- O jogador mantém controle manual sobre as atividades cotidianas durante o expediente; não fica limitado a selecionar “trabalhar” e aguardar o turno terminar.
+- Pode alternar entre atividades como trabalhar com maior esforço, socializar com colegas, fazer pausas, aprender e cumprir apenas o necessário.
+- Cada atividade oferece benefícios e custos possíveis, que dependem do contexto: produtividade, desempenho, reconhecimento, habilidades, relações, cansaço, estresse e oportunidades profissionais.
+- Eventos ocasionais do ambiente de trabalho apresentam escolhas com consequências reais, considerando contexto, relações, personalidade, histórico e regras do mundo.
+- Eventos urgentes ou que exijam decisão imediata podem interromper a atividade; acontecimentos não urgentes são apresentados ao final ou no resumo.
+- As atividades e os eventos de trabalho consomem tempo pelo motor temporal global e avançam simultaneamente a vida dos demais personagens e sistemas.
+- Automação profissional existente continua sendo uma configuração separada; a decisão de controle manual aqui descreve o expediente quando o jogador está controlando diretamente o personagem.
+
+## 15. Economia geral e desigualdade
+- A economia geral é dinâmica: oferta e demanda, preços, salários, inflação, custo de vida, desemprego, desigualdade e classes econômicas evoluem ao longo do tempo.
+- Crescimento, retração e crises econômicas podem afetar regiões, setores, empresas, famílias e oportunidades individuais.
+- Políticas públicas e acontecimentos históricos podem influenciar os resultados econômicos.
+- A economia geral deve produzir consequências coerentes sem exigir simulação especializada de cada transação ou agente econômico.
+- Integrar economia geral a finanças pessoais, carreira, negócios, moradia, educação, saúde e relações familiares.
+
+## 16. Direitos, proteção e relações trabalhistas
+- Direitos individuais e acesso à justiça têm profundidade intermediária. Leis e instituições variam conforme sociedade, época e mundo; violações podem gerar denúncias, investigações, processos e consequências. O acesso à justiça pode variar conforme as instituições e condições sociais.
+- Proteção infantil tem profundidade intermediária e integra família, desenvolvimento, saúde, educação, justiça e assistência social. Inclui situações de risco, denúncias, investigações, medidas protetivas, acolhimento e guarda.
+- Relações trabalhistas têm profundidade intermediária e variam conforme as leis e instituições locais. Incluem contratos, salários, jornadas, horas extras, férias, benefícios, demissões, afastamentos, sindicatos, greves, negociações e violações trabalhistas.
+- Esses sistemas devem gerar consequências proporcionais e coerentes, sem pressupor que todos os mundos tenham as mesmas leis ou instituições.
