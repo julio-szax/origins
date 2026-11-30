@@ -328,3 +328,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - O tempo não atua isoladamente: novas experiências e interações podem acelerar, desacelerar ou reverter a diminuição desses sentimentos, conforme o contexto.
 - A diminuição não é obrigatória nem ocorre necessariamente no mesmo ritmo para todos os personagens; também não implica, por si só, perdão, esquecimento ou restauração completa da confiança.
 - Quais experiências/interações influenciam o processo, seus efeitos, condições, ritmo, intensidade e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Influência individual de experiências positivas na diminuição de ressentimentos — diretriz aprovada:**
+- Quais experiências positivas contribuem para diminuir ressentimentos e desconfiança depende inteiramente de cada personagem.
+- Cada personagem pode ter razões próprias para superar ou reduzir esses sentimentos; uma atitude ou experiência pode ser significativa para um personagem e irrelevante para outro.
+- Não existe uma lista universal de experiências positivas que produza o mesmo efeito em todos os personagens.
+- Os fatores individuais, critérios de relevância, efeitos, condições e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
