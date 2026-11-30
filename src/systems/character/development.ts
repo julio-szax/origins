@@ -175,12 +175,14 @@ export function createCharacterDevelopment(
 /** General aptitudes are derived from broad attribute groups and are not persisted. */
 export function getGeneralAptitudes(attributes: AttributeValues): GeneralAptitudes {
   validateAttributeValues(attributes);
-  return Object.fromEntries(
-    Object.entries(ATTRIBUTE_GROUPS).map(([group, keys]) => [
-      group,
-      Math.round(keys.reduce((total, key) => total + attributes[key], 0) / keys.length),
-    ]),
-  ) as GeneralAptitudes;
+  const average = (keys: readonly AttributeKey[]) =>
+    Math.round(keys.reduce((total, key) => total + attributes[key], 0) / keys.length);
+  return {
+    intellect: average(ATTRIBUTE_GROUPS.intellect),
+    psyche: average(ATTRIBUTE_GROUPS.psyche),
+    physical: average(ATTRIBUTE_GROUPS.physical),
+    motor: average(ATTRIBUTE_GROUPS.motor),
+  };
 }
 
 export function getPotentialTier(potential: number): PotentialTier {
