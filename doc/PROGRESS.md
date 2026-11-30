@@ -342,3 +342,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Após geração, definir como persistem, evoluem autonomamente, são resumidos/abstraídos quando distantes e reativados ao retornar, preservando continuidade e consequências relevantes.
 - Objetivo: reduzir processamento, memória e volume de simulação em mundos/populações grandes, sem comprometer coerência, autonomia, histórico ou continuidade.
 - Esta é uma ideia para discussão e arquitetura futura, não uma decisão aprovada nem uma implementação. Estratégia, limites, gatilhos de geração, abstração, persistência, simulação fora de foco e consistência ainda precisam ser avaliados.
+
+
+- 30/11/2026 — Revisão técnica da Etapa 1: corrigida a criação manual para que todo personagem novo receba atributos atuais e potencial próprios, com geração reproduzível pela seed (ou ID quando não há seed). O modo manual continua controlando a entrada da personalidade; saves legados sem perfil de desenvolvimento permanecem compatíveis. Teste atualizado para cobrir a geração determinística e a relação entre potencial e perfil genético. Os mecanismos ambientais e a evolução gradual não foram implementados: continuam pendentes de decisão de produto, sem fórmulas ou efeitos inventados.
