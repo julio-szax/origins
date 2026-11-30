@@ -81,3 +81,13 @@ Aptidões são gerais e derivadas dos atributos; não existem aptidões individu
 
 ### Limites de implementação
 Não implementar agora as vozes dos atributos, sistema psicológico profundo, aspirações, memória social profunda ou ecossistema familiar avançado. Preservar espaço arquitetural sem criar estruturas vazias ou simulação fictícia.
+
+
+### Decisão do jogador — geração inicial dos atributos
+
+- **Opção B — distribuição individual:** cada personagem recebe valores próprios, gerados de forma reproduzível por seed, com possibilidade de substituir valores por dados explícitos de genética/condições iniciais.
+- A implementação inicial usa geração determinística individual para atributos e potencial. A seed ainda não simula herança parental nem fatores ambientais concretos; esses dados poderão ser fornecidos por sistemas futuros através dos overrides do contrato.
+- A geração do potencial é independente da capacidade atual. Potencial não é limitado a ficar acima do atributo atual.
+- Aptidões gerais são derivadas pela média dos atributos de cada grupo; não são persistidas.
+- Interesses possuem contrato e validação, mas começam vazios até existirem experiências/oportunidades que justifiquem sua formação. Não gerar interesses fictícios aleatórios.
+- Modificadores contextuais são calculados à parte e não alteram atributos permanentes.
