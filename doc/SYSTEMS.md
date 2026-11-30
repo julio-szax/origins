@@ -12,6 +12,10 @@ Este arquivo é um índice compacto. Requisitos completos e princípios globais 
 | Rotina | Agenda, prioridades adaptáveis e automação cotidiana | Tempo, necessidades, dinheiro |
 | Educação | Escola, faculdade, cursos, aprendizagem e desenvolvimento infantil | Habilidades, interesses, carreira, finanças |
 | Carreira | Emprego, desempenho, promoção, demissão | Educação, economia, relações |
+| Trabalho e relações trabalhistas | Atividades durante o expediente, contratos, jornadas, remuneração, benefícios, conflitos e negociação coletiva | Carreira, economia, saúde, relações, justiça |
+| Economia geral | Oferta/demanda, preços, salários, inflação, desemprego, desigualdade e ciclos econômicos | Economia pessoal, negócios, carreira, política, história |
+| Direitos e acesso à justiça | Direitos individuais, violações, denúncias, investigações e processos | Leis, instituições, crime/justiça, política, relações |
+| Proteção infantil | Riscos, denúncias, medidas protetivas, acolhimento e guarda | Família, desenvolvimento infantil, saúde, educação, justiça, assistência social |
 | Economia pessoal | Dinheiro, renda, contas, dívida, crédito, patrimônio | Trabalho, moradia, negócios |
 | Negócios | Operações, equipe, mercado, concorrência, expansão | Economia, NPCs, história |
 | NPCs | Autonomia, planos, decisões, personalidade, interesses e simulação escalável | Todos os sistemas sociais |
@@ -41,3 +45,6 @@ Este arquivo é um índice compacto. Requisitos completos e princípios globais 
 - Todo avanço de tempo passa pelo motor temporal; nenhum sistema altera o calendário por conta própria.
 - Sistemas informam acontecimentos relevantes ao mecanismo de interrupção com uma severidade.
 - A progressão deve distinguir prática/competência de conhecimento, interesse e aptidão; sistemas de atrofia, reaprendizado, saturação e desenvolvimento infantil serão integrados sem exigir microgerenciamento.
+- O relógio é global por mundo: toda ação que consome tempo avança simultaneamente os sistemas e personagens pelo mesmo intervalo. Níveis adaptativos de simulação otimizam o processamento, sem suspender a continuidade dos NPCs.
+- Escolhas do expediente e eventos de trabalho devem usar o motor de ações/tempo e publicar consequências para carreira, economia, saúde, relações e eventos.
+- Economia geral, direitos, proteção infantil e relações trabalhistas são sistemas integrados; não duplicar regras legais ou valores econômicos em módulos isolados.
