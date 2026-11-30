@@ -36,7 +36,7 @@ ORIGINS é um simulador de vida sandbox, predominantemente textual e mobile-firs
 - O período é simulado, não pulado: os sistemas implementados processam o intervalo (rotinas, necessidades, atividades, NPCs, relações, compromissos, eventos e economia entram conforme cada fase).
 - Ao final, resumo relevante do período, sem acontecimentos triviais.
 
-**Interrupções:** críticas interrompem imediatamente, em qualquer velocidade; importantes interrompem conforme a sensibilidade configurada pelo jogador; rotineiras não interrompem e entram no resumo.
+**Interrupções contextuais:** eventos críticos, situações urgentes ou acontecimentos que exijam uma decisão imediata do jogador interrompem a atividade. Acontecimentos relevantes sem necessidade de resposta imediata são apresentados ao final da atividade ou no resumo; ocorrências rotineiras entram apenas no resumo. A sensibilidade de notificações pode afetar a apresentação, mas não transforma automaticamente todo evento relevante em interrupção.
 
 **Sincronização global:** cada mundo possui uma única linha temporal compartilhada. Quando o tempo avança por uma ação, avanço manual, modo observador ou evento, todos os personagens e sistemas do mundo avançam pelo mesmo intervalo; não existem relógios independentes por personagem ou região. A simulação pode usar níveis adaptativos de detalhe, mas não pode congelar arbitrariamente a vida de NPCs distantes nem criar divergências temporais.
 
