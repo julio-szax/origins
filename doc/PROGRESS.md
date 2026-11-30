@@ -1,7 +1,7 @@
 # PROGRESS — Estado do projeto
 
 **Última atualização:** 29/11/2026
-**Fase atual:** Fase 1, etapa 6 (interface mínima), em desenvolvimento na branch `feature/ui-stage-6`. Etapas 1–5 integradas na `main`; persistência em IndexedDB nativo validada manualmente no Safari/iPhone com a página diagnóstica.
+**Fase atual:** Fase 2 — Vida cotidiana, etapa 1 (atributos, potencial, aptidões e interesses), iniciada na branch `feature/phase-2-daily-life`. A Fase 1 está concluída e integrada na `main`.
 
 ## Implementado (Fase 0 — concluída)
 - Projeto React + TypeScript + Vite; repositório GitHub `origins`.
@@ -73,8 +73,8 @@
 6. Interface mínima — em desenvolvimento: tela de criação com nome e fase inicial, lista/abertura de mundos, painel de sessão com calendário e idade, avanço manual, ação de teste e autosave conectado ao mundo ativo. Controle de velocidade fica reservado ao modo observador da Fase 2.
 
 ## O que falta
-- Etapa 6 da Fase 1.
-- Fases 2–8.
+- Fase 2, etapas 1–8, conforme `doc/PHASE_2_PLAN.md`.
+- Fases 3–8.
 
 ## Dependências e dificuldades previstas
 - Atributos, habilidades, necessidades, rotinas e NPCs são das fases 2 e 4: variação de duração na Fase 1 usa fatores plugáveis, sem valores reais, e o avanço até condição/evento tem só a estrutura. Mecânicas inspiradas em RimWorld estão documentadas como design futuro, não implementadas.
@@ -96,7 +96,7 @@
 GitHub conectado para leitura e escrita. Workflow CI valida lint, testes e build com Node 24. Vercel conectado; conferir status e logs do deploy após cada commit.
 
 ## Próxima tarefa recomendada
-Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de jogo e fluxo de sessão, integrando a persistência e o controlador de autosave ao ciclo de vida do mundo ativo.
+Concluir a Fase 2, etapa 1: especificar e implementar os contratos de atributos, potencial, aptidões e interesses, integrados ao personagem e à persistência, com validação e testes determinísticos.
 
 ## Registro de execução
 - 29/11/2026 — Etapa 5 iniciada na branch `feature/persistence-stage-5`. Decisão confirmada: um único save por mundo também nos mundos sem exceção; Permadeath é regra global e permanente do jogo, sem configuração por mundo. Criados contrato de política global, tipos de dificuldade e camada inicial de persistência IndexedDB; testes de validação adicionados. CI GitHub (lint, testes e build) passou no commit `f8807fb`; Preview Vercel ficou READY. Adicionado controlador de autosave de 5 minutos e salvamento por eventos importantes/manual pela mesma operação; testes do controlador adicionados. Testes de persistência cobrem criação única, sobrescrita do save atual, carregamento, save ausente e identificação de saves corrompidos usando um test double determinístico de IndexedDB. Ainda falta validar em navegador real e integrar o controlador ao ciclo de vida da sessão/interface.
@@ -133,4 +133,5 @@ Concluir a etapa 6: interface mínima para criar/listar/abrir mundos, painel de 
 - 29/11/2026 — CI GitHub run #93, no HEAD `95f7b24`, passou integralmente: `npm ci`, lint, 80 testes e build. O código funcional já havia sido testado pelo jogador no Preview Netlify; o deploy de atualização documental mais recente ainda estava pendente na última consulta. Preview Vercel continua bloqueado pelo limite de builds da conta. PR #5 permanece em rascunho e sem merge.
 - 29/11/2026 — O jogador confirmou que o Preview da Etapa 6 funcionou. Backlog futuro solicitado: histórico consultável de ações e eventos do mundo; opção de aleatorizar o nome do personagem durante a criação. Registrado em `doc/ROADMAP.md`; nenhum desses itens foi implementado nesta etapa.
 
-- 29/11/2026 — PR #5 da Etapa 6 integrado à `main` pelo commit `684fc61270509dcaf7081c6cfa87bdcf6692420a`. A implantação de produção da `main` recebeu status Vercel success. As etapas da Fase 1 estão integradas; a Fase 2 ainda não foi iniciada, conforme orientação do jogador.
+- 29/11/2026 — PR #5 da Etapa 6 integrado à `main` pelo commit `684fc61270509dcaf7081c6cfa87bdcf6692420a`. A implantação de produção da `main` recebeu status Vercel success. Fase 1 concluída.
+- 29/11/2026 — Fase 2 autorizada pelo jogador. Reutilizada a branch existente `feature/phase-2-daily-life`, que foi comparada com `main` e estava idêntica (zero commits à frente/atrás), portanto baseada exatamente na `main` atual. Criado `doc/PHASE_2_PLAN.md` com oito etapas sequenciais e critérios de aceite; Etapa 1 definida como atributos, potencial, aptidões e interesses. Nenhum código de gameplay foi alterado ainda.
