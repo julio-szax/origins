@@ -92,9 +92,11 @@ O contrato `Character.development` reúne o estado de desenvolvimento atual e é
 
 ### Geração inicial individual
 
-A geração aleatória usa a seed do personagem e é reproduzível. Cada atributo atual e cada potencial são gerados separadamente; o gerador favorece valores intermediários sem impedir valores baixos ou altos. Valores explícitos em `CharacterCreationInput.development` substituem somente os campos informados.
+A criação gera um perfil genético reproduzível para cada personagem. Quando os pais são conhecidos, o perfil herdado combina igualmente os valores genéticos da mãe e do pai e aplica variação independente de até **±15 pontos** por atributo (variação alta aprovada). Quando um ou ambos os pais não são informados, perfis parentais ocultos são gerados por seeds derivadas da seed do filho.
 
-A seed fornece individualização reproduzível nesta etapa, mas ainda não representa herança genética real nem simula fatores ambientais específicos. O contrato aceita valores iniciais explícitos para permitir que os futuros sistemas de genética, família e ambiente contribuam sem alterar o modelo de personagem. Não se deve interpretar o gerador atual como modelo hereditário completo.
+O perfil genético é persistido em `Character.genetics`, separado das capacidades atuais. Pais antigos sem perfil genético armazenado recebem um perfil reconstruído deterministicamente a partir do ID estável, sem alterar o save do pai. A origem de cada perfil parental (personagem existente ou perfil gerado) também é registrada. A criação de personagens aleatórios/parciais usa o perfil herdado como base do potencial; valores explícitos em `CharacterCreationInput.development` continuam podendo substituir campos específicos.
+
+**Limite atual:** a herança genética está implementada, mas a influência concreta de condições ambientais pré-natais e iniciais ainda não foi simulada. A capacidade atual continua sendo gerada/fornecida separadamente; a genética não deve ser interpretada como destino nem como valor automático de atributo atual. A combinação parental por média e a variação uniforme de ±15 são a regra técnica inicial e podem ser refinadas quando houver decisão de design mais detalhada.
 
 ### Interesses
 
