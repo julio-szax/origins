@@ -110,7 +110,7 @@ describe('IndexedDB world persistence', () => {
     ]);
   });
 
-  it('persists generated character development inside the single world save', async () => {
+  it('persists generated character attributes, potential, interests, modifiers and genetics in the single world save', async () => {
     const database = createMemoryIndexedDb();
     const playerCharacter = createCharacter({
       id: 'character-with-development',
@@ -130,6 +130,9 @@ describe('IndexedDB world persistence', () => {
     expect(loaded?.playerCharacter?.development).toEqual(playerCharacter.development);
     expect(loaded?.playerCharacter?.development?.attributes).toHaveProperty('intelligence');
     expect(loaded?.playerCharacter?.development?.potential).toHaveProperty('perception');
+    expect(loaded?.playerCharacter?.genetics).toEqual(playerCharacter.genetics);
+    expect(loaded?.playerCharacter?.genetics?.inheritedFrom).toHaveProperty('memory');
+    expect(loaded?.playerCharacter?.genetics?.parentSources).toEqual({ mother: 'generated', father: 'generated' });
   });
 
   it('overwrites the current save and loads only its latest state', async () => {
