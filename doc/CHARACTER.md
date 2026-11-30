@@ -444,3 +444,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A escolha depende da individualidade, motivação, vínculo, interpretação da recusa e circunstâncias; insistir não é obrigatório nem tem resultado universal.
 - Insistência pode afetar o vínculo e a relação, inclusive de forma negativa, conforme o contexto e a percepção de cada envolvido. Não presume sucesso, reconciliação ou mudança de vontade da pessoa que recusou.
 - Critérios, frequência, limites, consequências e mecanismos específicos permanecem pendentes; nenhuma mecânica foi implementada.
+
+
+**Mudança de vontade após recusa inicial de contato familiar — diretriz aprovada:**
+- Um personagem que recusou contato inicialmente pode, mais tarde, mudar de ideia e procurar espontaneamente a outra pessoa, caso isso faça sentido para sua individualidade e circunstâncias.
+- A mudança pode surgir por tempo, novas experiências, acontecimentos, reflexão ou outros motivos individuais; não exige que a pessoa que iniciou o contato insista ou faça nova tentativa.
+- Essa iniciativa posterior não é obrigatória nem garantida, e não implica que o vínculo será retomado como antes, que ressentimentos desaparecerão ou que a outra pessoa aceitará o contato.
+- Motivações, critérios, condições, ritmo e consequências específicas permanecem pendentes; nenhuma mecânica foi implementada.
