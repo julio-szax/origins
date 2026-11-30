@@ -100,6 +100,8 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 ## Registro de execução
 
+- 30/11/2026 — Diretriz aprovada: transições de acolhimento (entrada, permanência, saída e mudança de arranjo) dependem do contexto, legislação, recursos, decisões e acontecimentos. Possibilidades incluem retorno aos pais, parentes, outra família, instituição, independência ou outras soluções; nenhuma é universal ou garantida. Arranjos podem mudar e acolhimentos posteriores podem acontecer. Sem fluxo fixo; procedimentos específicos pendentes e sem implementação.
+
 - 30/11/2026 — Diretriz aprovada: diversidade contextual de modelos de acolhimento. Mundos podem ter diferentes formas (ex.: acolhimento familiar, abrigos, instituições residenciais ou outras), conforme história, sociedade e legislação. Sem catálogo obrigatório ou modelo universal; disponibilidade e experiência dependem do contexto e dos personagens. Modelos/procedimentos específicos pendentes; sem implementação.
 
 - 30/11/2026 — Decisão do jogador: acesso aos registros de instituições de acolhimento é contextual, dependendo das leis aplicáveis, regras/práticas da instituição e circunstâncias; não existe regra universal. A individualidade e o contexto devem ser respeitados, sem resultados fixos. Detalhes de autorização/procedimentos pendentes; sem implementação.
