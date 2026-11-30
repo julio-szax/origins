@@ -205,3 +205,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Esses estímulos podem trazer de volta partes de uma lembrança ou o acontecimento esquecido; não foi definido que a recuperação seja garantida ou completa.
 - A recuperação deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
 - Mecanismos, condições, frequência, precisão, ritmo e fatores que determinam se a lembrança retorna inteira ou parcialmente ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Memória humana imperfeita — diretriz aprovada:**
+- Lembranças recuperadas podem retornar incompletas, com lacunas, detalhes confusos ou pequenas distorções.
+- A recuperação de uma lembrança não garante fidelidade absoluta ao acontecimento original.
+- Essas imperfeições dizem respeito à lembrança e à recordação do personagem; não alteram o acontecimento objetivo que ocorreu.
+- A forma como uma lembrança retorna deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
+- Mecanismos, condições, frequência, limites das distorções, fatores específicos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
