@@ -100,6 +100,8 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 ## Registro de execução
 
+- 30/11/2026 — Diretriz aprovada: diversidade contextual de modelos de acolhimento. Mundos podem ter diferentes formas (ex.: acolhimento familiar, abrigos, instituições residenciais ou outras), conforme história, sociedade e legislação. Sem catálogo obrigatório ou modelo universal; disponibilidade e experiência dependem do contexto e dos personagens. Modelos/procedimentos específicos pendentes; sem implementação.
+
 - 30/11/2026 — Decisão do jogador: acesso aos registros de instituições de acolhimento é contextual, dependendo das leis aplicáveis, regras/práticas da instituição e circunstâncias; não existe regra universal. A individualidade e o contexto devem ser respeitados, sem resultados fixos. Detalhes de autorização/procedimentos pendentes; sem implementação.
 
 - 29/11/2026 — Decisão do jogador: o acesso aos registros das instituições de acolhimento depende das leis aplicáveis, das regras e práticas de cada instituição e das circunstâncias concretas; não há regra universal. Requisitos, pessoas autorizadas, procedimentos e exceções permanecem pendentes. Documentado em `CHARACTER.md` e `PHASE_2_PLAN.md`; sem implementação de mecânicas.
