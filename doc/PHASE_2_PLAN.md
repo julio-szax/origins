@@ -91,3 +91,12 @@ Não implementar agora as vozes dos atributos, sistema psicológico profundo, as
 - Aptidões gerais são derivadas pela média dos atributos de cada grupo; não são persistidas.
 - Interesses possuem contrato e validação, mas começam vazios até existirem experiências/oportunidades que justifiquem sua formação. Não gerar interesses fictícios aleatórios.
 - Modificadores contextuais são calculados à parte e não alteram atributos permanentes.
+
+
+### Decisão do jogador — herança genética (Fase 2, etapa 1)
+
+- Sistema híbrido: quando os pais existem, o personagem herda dos perfis genéticos deles; quando não estão disponíveis, são gerados perfis parentais ocultos e reproduzíveis.
+- Variação natural alta: cada atributo herdado recebe variação independente de até ±15 pontos em torno da média dos dois perfis parentais.
+- Pais legados sem perfil genético têm um perfil reconstruído deterministicamente pelo ID, sem modificar seus saves.
+- A genética herdada é persistida separadamente dos atributos atuais. Para personagens aleatórios/parciais, ela fornece a base do potencial; overrides explícitos continuam possíveis.
+- A simulação concreta de condições ambientais pré-natais e iniciais permanece pendente; não é simulada por números fictícios nesta entrega.
