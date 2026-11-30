@@ -169,3 +169,12 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Reinterpretar não apaga nem modifica o acontecimento objetivo e não obriga o personagem a perdoar, reconciliar-se ou adotar uma resposta emocional específica.
 - A possibilidade e o processo de mudança devem respeitar a individualidade e o contexto do personagem, sem resultado automático ou determinístico.
 - Mecanismos, condições, ritmo, fatores específicos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Memória emocional dinâmica — diretriz aprovada:**
+- A intensidade emocional associada a uma lembrança pode diminuir, aumentar ou mudar de natureza ao longo do tempo.
+- A mudança pode ocorrer com a passagem do tempo e em resposta a novas experiências, inclusive experiências relacionadas ao acontecimento lembrado.
+- A lembrança factual do acontecimento deve ser distinguida da intensidade e da natureza da carga emocional associada a ela: o personagem pode recordar claramente um fato sem sentir a mesma emoção ou intensidade original.
+- Mudanças emocionais não apagam nem alteram o acontecimento objetivo e não determinam automaticamente perdão, esquecimento ou reconciliação.
+- A evolução da memória emocional deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
+- Mecanismos, ritmo, fatores específicos, interações e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
