@@ -144,3 +144,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Revisão da herança genética por decisão do jogador: substituída a média dos pais pela seleção independente de um dos pais para cada atributo, seguida de variação natural determinística de até ±15. A origem materna/paterna de cada atributo agora é persistida para rastreabilidade. Testes cobrem seleção por atributo, limites de variação, determinismo e pais conhecidos/ocultos/legados. Atualizados `CHARACTER.md` e `PHASE_2_PLAN.md`; GitHub Actions CI #123 passou em `npm ci`, lint, testes e build.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada **influência ambiental alta** no desenvolvimento. O ambiente poderá modificar significativamente a expressão das predisposições genéticas e o desenvolvimento ao longo da vida, sem determinar rigidamente o resultado individual. A documentação de `CHARACTER.md` e `PHASE_2_PLAN.md` foi alinhada. Fatores específicos, mecanismos e intensidades numéricas ainda precisam ser definidos antes de implementar efeitos ambientais; nenhum valor fictício será introduzido.
