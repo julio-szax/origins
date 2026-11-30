@@ -279,3 +279,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Essas escolhas devem respeitar as motivações e circunstâncias de cada personagem.
 - Cooperar em uma investigação não obriga um NPC a revelar tudo o que sabe, nem garante que as informações compartilhadas sejam verdadeiras ou completas.
 - Critérios e fatores que influenciam essas escolhas, formas de detectar mentiras ou omissões, consequências e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Conflitos naturais entre investigadores — diretriz aprovada:**
+- Divergências entre NPCs que cooperam em investigações podem gerar discussões, desconfiança, rupturas ou mudanças na cooperação.
+- A forma como os conflitos se desenvolvem deve considerar a personalidade, os vínculos e os interesses dos personagens envolvidos.
+- Discordâncias não devem produzir sempre o mesmo resultado; a continuidade, transformação ou ruptura da cooperação depende do contexto.
+- Critérios, intensidade, frequência, consequências específicas e mecanismos de resolução ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
