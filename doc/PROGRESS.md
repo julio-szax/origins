@@ -271,3 +271,12 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Os fatores individuais, critérios de relevância, efeitos, condições e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
 
 - 29/11/2026 — Decisão do jogador: aprovada a **influência individual de experiências positivas na diminuição de ressentimentos**. Quais experiências ajudam depende inteiramente de cada personagem: uma atitude pode ser significativa para um e irrelevante para outro. Não haverá uma lista universal com o mesmo efeito para todos. Fatores individuais, critérios de relevância, efeitos, condições e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Impacto individualizado de experiências negativas durante a reconstrução de relações — diretriz aprovada:**
+- O impacto de uma experiência negativa entre personagens que estão reconstruindo uma relação depende de cada personagem.
+- Personalidade, experiências anteriores e importância atribuída ao acontecimento podem influenciar a reação e suas consequências.
+- O mesmo acontecimento não precisa produzir o mesmo impacto em personagens diferentes; não há uma resposta universal ou necessariamente proporcional apenas à gravidade objetiva do evento.
+- Fatores específicos, critérios de interpretação, efeitos, intensidade e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+- 29/11/2026 — Decisão do jogador: aprovado o **impacto individualizado de experiências negativas durante a reconstrução de relações**. O impacto depende de cada personagem, podendo considerar personalidade, experiências anteriores e importância atribuída ao acontecimento. O mesmo evento não precisa produzir o mesmo impacto em personagens diferentes, nem seguir uma resposta universal ou necessariamente proporcional apenas à gravidade objetiva. Fatores específicos, critérios de interpretação, efeitos, intensidade e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
