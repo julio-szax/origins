@@ -346,3 +346,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Cada personagem pode ter razões próprias para superar ou reduzir esses sentimentos; uma atitude ou experiência pode ser significativa para um personagem e irrelevante para outro.
 - Não existe uma lista universal de experiências positivas que produza o mesmo efeito em todos os personagens.
 - Os fatores individuais, critérios de relevância, efeitos, condições e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Impacto individualizado de experiências negativas durante a reconstrução de relações — diretriz aprovada:**
+- O impacto de uma experiência negativa entre personagens que estão reconstruindo uma relação depende de cada personagem.
+- Personalidade, experiências anteriores e importância atribuída ao acontecimento podem influenciar a reação e suas consequências.
+- O mesmo acontecimento não precisa produzir o mesmo impacto em personagens diferentes; não há uma resposta universal ou necessariamente proporcional apenas à gravidade objetiva do evento.
+- Fatores específicos, critérios de interpretação, efeitos, intensidade e mecanismos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
