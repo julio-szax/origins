@@ -111,4 +111,8 @@ Os oito fatores ambientais aprovados para orientar a modelagem são:
 7. Educação e oportunidades de aprendizado.
 8. Condições socioeconômicas.
 
-A lista define dimensões relevantes, não fórmulas ou pesos. Interações entre fatores, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios.
+**Modelo híbrido aprovado:** cada fator mantém seu próprio estado/intensidade e uma avaliação ambiental geral é derivada do conjunto, sem substituir os fatores individuais. Fórmula, pesos e apresentação ainda não definidos.
+
+**Consequências não uniformes aprovadas como diretriz:** efeitos dependem dos fatores específicos e de suas combinações; não reduzir o ambiente a uma única escala de bom/ruim. Exemplo: pouca atenção e afeto parental na infância podem contribuir para tendências de timidez e independência, características que podem trazer vantagens e dificuldades em contextos diferentes. Não é resultado automático nem garantido; personalidade, genética, outras relações e experiências também influenciam.
+
+Interações específicas, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes; não presumir efeitos iguais ou lineares nem introduzir números fictícios.
