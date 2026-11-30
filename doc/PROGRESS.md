@@ -245,3 +245,11 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Critérios, intensidade, frequência, duração, gatilhos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
 
 - 29/11/2026 — Decisão do jogador: aprovada a **influência dinâmica de ressentimentos e desconfiança nas relações retomadas**. Sentimentos não resolvidos podem se manifestar em discussões, decisões, conversas e atitudes, conforme o contexto; não precisam aparecer em toda interação nem seguem resultado fixo. Critérios, intensidade, frequência, duração, gatilhos e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Diminuição natural de ressentimentos e desconfiança com o tempo — diretriz aprovada:**
+- Ressentimentos e desconfiança podem diminuir naturalmente com a passagem do tempo, mesmo sem pedido de desculpas ou reconciliação formal.
+- Essa diminuição não é obrigatória, não precisa ocorrer no mesmo ritmo para todos os personagens e não significa necessariamente perdão, esquecimento ou restauração completa da confiança.
+- Condições, ritmo, intensidade, fatores envolvidos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+- 29/11/2026 — Decisão do jogador: aprovada a **diminuição natural de ressentimentos e desconfiança com o tempo**. Esses sentimentos podem diminuir mesmo sem pedido de desculpas ou reconciliação formal; isso não implica necessariamente perdão, esquecimento ou restauração completa da confiança. Condições, ritmo, intensidade, fatores e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
