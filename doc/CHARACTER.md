@@ -96,7 +96,7 @@ A criação gera um perfil genético reproduzível para cada personagem. Para **
 
 O perfil genético é persistido em `Character.genetics`, separado das capacidades atuais. Além dos valores herdados, são armazenadas a origem de cada perfil parental (personagem existente ou perfil gerado) e a identificação do pai/mãe escolhido para cada atributo. Pais antigos sem perfil genético armazenado recebem um perfil reconstruído deterministicamente a partir do ID estável, sem alterar o save do pai. A criação de personagens aleatórios/parciais usa o perfil herdado como base do potencial; valores explícitos em `CharacterCreationInput.development` continuam podendo substituir campos específicos.
 
-**Limite atual:** a herança genética está implementada, mas a influência concreta de condições ambientais pré-natais e iniciais ainda não foi simulada. A capacidade atual continua sendo gerada/fornecida separadamente; a genética não deve ser interpretada como destino nem como valor automático de atributo atual. A escolha aleatória por atributo e a variação uniforme de ±15 são a regra técnica atual, reproduzível pela seed.
+**Influência ambiental alta aprovada:** o ambiente poderá modificar significativamente a expressão das predisposições genéticas e o desenvolvimento do personagem ao longo da vida; genética não é destino. A influência deve considerar o período pré-natal, a infância e experiências posteriores, sem determinar rigidamente o resultado individual. A seleção dos fatores ambientais, seus mecanismos e sua intensidade numérica ainda precisa ser especificada antes da implementação. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
 
 ### Interesses
 
