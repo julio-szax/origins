@@ -332,3 +332,10 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Ressentimentos e desconfiança podem diminuir naturalmente com a passagem do tempo, mesmo sem pedido de desculpas ou reconciliação formal.
 - Essa diminuição não é obrigatória, não precisa ocorrer no mesmo ritmo para todos os personagens e não significa necessariamente perdão, esquecimento ou restauração completa da confiança.
 - Condições, ritmo, intensidade, fatores envolvidos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Influência do tempo e do contexto na diminuição de ressentimentos e desconfiança — diretriz aprovada:**
+- Ressentimentos e desconfiança podem diminuir naturalmente com a passagem do tempo, mesmo sem pedido de desculpas ou reconciliação formal.
+- O tempo não atua isoladamente: novas experiências e interações podem acelerar, desacelerar ou reverter a diminuição desses sentimentos, conforme o contexto.
+- A diminuição não é obrigatória nem ocorre necessariamente no mesmo ritmo para todos os personagens; também não implica, por si só, perdão, esquecimento ou restauração completa da confiança.
+- Quais experiências/interações influenciam o processo, seus efeitos, condições, ritmo, intensidade e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
