@@ -75,19 +75,34 @@ describe('hybrid genetic inheritance', () => {
     expect(first.attributes).toEqual(inheritCharacterGenetics('child-seed').attributes);
   });
 
-  it('inherits from existing parental profiles with high variation capped at 15 points', () => {
+  it('inherits each attribute from one randomly selected parent with high variation', () => {
     const parents = {
-      mother: { id: 'mother-1', genetics: geneticProfile(50) },
-      father: { id: 'father-1', genetics: geneticProfile(60) },
+      mother: { id: 'mother-1', genetics: geneticProfile(20) },
+      father: { id: 'father-1', genetics: geneticProfile(80) },
     };
     const child = inheritCharacterGenetics('child-seed', parents);
     expect(child.parentSources).toEqual({ mother: 'existing', father: 'existing' });
     expect(GENETIC_VARIATION_RANGE).toBe(15);
     for (const key of ATTRIBUTE_KEYS) {
-      expect(child.attributes[key]).toBeGreaterThanOrEqual(40);
-      expect(child.attributes[key]).toBeLessThanOrEqual(70);
+      const selectedValue = child.inheritedFrom[key] === 'mother' ? 20 : 80;
+      expect(Math.abs(child.attributes[key] - selectedValue)).toBeLessThanOrEqual(15);
+      expect(child.attributes[key]).toBeGreaterThanOrEqual(1);
+      expect(child.attributes[key]).toBeLessThanOrEqual(100);
     }
     expect(child).toEqual(inheritCharacterGenetics('child-seed', parents));
+  });
+
+  it('records independent parent selection for each inherited attribute', () => {
+    const child = inheritCharacterGenetics('attribute-selection-seed', {
+      mother: { id: 'mother', genetics: geneticProfile(30) },
+      father: { id: 'father', genetics: geneticProfile(70) },
+    });
+    expect(Object.keys(child.inheritedFrom)).toHaveLength(ATTRIBUTE_KEYS.length);
+    expect(Object.values(child.inheritedFrom).every((parent) => parent === 'mother' || parent === 'father')).toBe(true);
+    expect(child.inheritedFrom).toEqual(inheritCharacterGenetics('attribute-selection-seed', {
+      mother: { id: 'mother', genetics: geneticProfile(30) },
+      father: { id: 'father', genetics: geneticProfile(70) },
+    }).inheritedFrom);
   });
 
   it('combines a known parent with a generated hidden parent', () => {
