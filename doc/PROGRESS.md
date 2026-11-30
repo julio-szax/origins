@@ -201,3 +201,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovados **rastros variáveis de manipulação**. Manipulações podem deixar vestígios ou ser extremamente bem executadas, conforme circunstâncias, habilidades e recursos envolvidos. A existência de vestígios não garante que sejam encontrados ou interpretados corretamente. Tipos, relação com habilidades/recursos, dificuldade, análise e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+- 29/11/2026 — Decisão do jogador: aprovada a **autonomia completa das investigações de NPCs**. NPCs podem iniciar, desenvolver, interromper e retomar investigações por conta própria, considerando seus objetivos, conhecimentos, recursos e circunstâncias. A autonomia não garante descoberta da verdade. Critérios de início, prioridade, desenvolvimento, interrupção e retomada, custos, ritmo, métodos e limites permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
