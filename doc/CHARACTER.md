@@ -96,7 +96,19 @@ A criação gera um perfil genético reproduzível para cada personagem. Para **
 
 O perfil genético é persistido em `Character.genetics`, separado das capacidades atuais. Além dos valores herdados, são armazenadas a origem de cada perfil parental (personagem existente ou perfil gerado) e a identificação do pai/mãe escolhido para cada atributo. Pais antigos sem perfil genético armazenado recebem um perfil reconstruído deterministicamente a partir do ID estável, sem alterar o save do pai. A criação de personagens aleatórios/parciais usa o perfil herdado como base do potencial; valores explícitos em `CharacterCreationInput.development` continuam podendo substituir campos específicos.
 
-**Influência ambiental alta aprovada:** o ambiente poderá modificar significativamente a expressão das predisposições genéticas e o desenvolvimento do personagem ao longo da vida; genética não é destino. Além de afetar o desenvolvimento das capacidades atuais, condições durante a gestação e a infância podem modificar significativamente o potencial de desenvolvimento de longo prazo. Essa alteração do potencial não deve ser tratada como determinismo: indivíduos em condições semelhantes ainda podem se desenvolver de formas diferentes. A influência ambiental posterior à infância afeta principalmente o desenvolvimento das capacidades atuais; mudanças no potencial fora dos períodos iniciais exigem circunstâncias excepcionais. Fatores ambientais específicos, mecanismos e intensidades numéricas ainda precisam ser definidos antes da implementação. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
+**Influência ambiental alta aprovada:** o ambiente poderá modificar significativamente a expressão das predisposições genéticas e o desenvolvimento do personagem ao longo da vida; genética não é destino. Além de afetar o desenvolvimento das capacidades atuais, condições durante a gestação e a infância podem modificar significativamente o potencial de desenvolvimento de longo prazo. Essa alteração do potencial não deve ser tratada como determinismo: indivíduos em condições semelhantes ainda podem se desenvolver de formas diferentes. A influência ambiental posterior à infância afeta principalmente o desenvolvimento das capacidades atuais; mudanças no potencial fora dos períodos iniciais exigem circunstâncias excepcionais. Os fatores ambientais aprovados estão listados abaixo; mecanismos e intensidades numéricas ainda precisam ser definidos antes da implementação.
+
+Os oito fatores ambientais aprovados para orientar a modelagem são:
+1. Nutrição.
+2. Saúde e condições físicas.
+3. Estresse e experiências traumáticas.
+4. Estimulação cognitiva.
+5. Afeto e vínculos emocionais.
+6. Segurança e estabilidade.
+7. Educação e oportunidades de aprendizado.
+8. Condições socioeconômicas.
+
+A lista define dimensões relevantes, não fórmulas ou pesos. Interações entre fatores, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
 
 ### Interesses
 
