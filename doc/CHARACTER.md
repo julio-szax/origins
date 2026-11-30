@@ -162,3 +162,12 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Fatores sem relevância para uma reação específica não precisam influenciá-la. Isso não significa que sejam ignorados em outras experiências.
 - Esta diretriz complementa a individualização já aprovada: personagens diferentes podem reagir de formas e intensidades distintas à mesma experiência, sem fórmula rígida ou determinismo.
 - A seleção dos fatores relevantes, suas interações, pesos, mecanismos e intensidades numéricas ainda não foram definidos. Não introduzir regras ou valores fictícios na implementação.
+
+
+**Interpretação subjetiva das experiências — diretriz aprovada:**
+- A reação de um personagem considera não apenas o acontecimento objetivo, mas também como ele próprio o interpreta.
+- Personagens diferentes podem atribuir significados distintos à mesma situação; por exemplo, uma crítica pode ser entendida como oportunidade de melhorar, humilhação ou demonstração de cuidado.
+- A interpretação individual pode alterar significativamente as consequências psicológicas, comportamentais e sociais da experiência.
+- A interpretação é influenciada pelo contexto individual do personagem, em conjunto com os fatores relevantes para aquela experiência. Ela não altera o fato objetivo ocorrido.
+- A interpretação subjetiva complementa as reações individualizadas e a participação contextual dos fatores; não estabelece uma fórmula rígida nem um resultado determinístico.
+- Os mecanismos de interpretação, fatores específicos, interações, pesos e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
