@@ -357,9 +357,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Os vínculos biológicos e legais representam dimensões próprias e não determinam automaticamente quem o personagem considera sua família.
 - Cada personagem pode ter no máximo dois responsáveis legais simultaneamente. Esta limitação se aplica à responsabilidade legal; não define, por si só, quantidade de vínculos biológicos ou de pessoas que o personagem considera família.
 - Responsáveis legais não precisam ser necessariamente pais do personagem: tutores ou outras pessoas também podem assumir essa responsabilidade, respeitado o limite de dois responsáveis legais simultâneos.
+- Os responsáveis legais podem mudar ao longo da vida do personagem: podem ser substituídos ou removidos, e novas pessoas podem assumir essa responsabilidade.
 - A percepção individual pode coincidir ou não com os vínculos biológicos e legais: um personagem pode considerar alguém como família sem parentesco biológico ou legal, ou não considerar como família alguém com quem possua um desses vínculos.
 - A percepção individual representa o reconhecimento afetivo/pessoal do personagem; não constitui uma camada social ou cultural separada.
 - Não haverá, como camada própria deste modelo, reconhecimento social/cultural de família nem regras variáveis de sociedade para definir quem conta como família.
-- Tipos específicos de vínculo, regras de formação/alteração, regras detalhadas dos responsáveis legais, evolução da percepção e consequências permanecem pendentes. Não inventar regras ou estruturas detalhadas antes das decisões necessárias.
+- Tipos específicos de vínculo, circunstâncias e procedimentos para atribuir, substituir ou remover responsáveis legais, evolução da percepção e consequências permanecem pendentes. Não inventar regras ou estruturas detalhadas antes das decisões necessárias.
 - Nenhuma mecânica foi implementada por esta decisão.
 
