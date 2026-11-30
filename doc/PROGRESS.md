@@ -177,3 +177,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **recuperação natural de lembranças esquecidas**. Lembranças podem voltar, inclusive parcialmente, quando estimuladas por lugares, pessoas, conversas, objetos ou experiências semelhantes. A recuperação não foi definida como garantida ou necessariamente completa e deve respeitar a individualidade e o contexto do personagem. Mecanismos, condições, frequência, precisão, ritmo e fatores seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a **memória humana imperfeita**. Lembranças recuperadas podem retornar incompletas, com lacunas, detalhes confusos ou pequenas distorções; a recuperação não garante fidelidade absoluta. As imperfeições dizem respeito à lembrança do personagem e não alteram o acontecimento objetivo. Mecanismos, condições, frequência, limites, fatores e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
