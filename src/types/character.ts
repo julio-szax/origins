@@ -66,6 +66,8 @@ export type GeneticParentSource = 'existing' | 'generated';
 export interface CharacterGenetics {
   /** The offspring's inherited profile after natural variation. */
   attributes: AttributeValues;
+  /** Which biological parent's value was selected for each inherited attribute. */
+  inheritedFrom: Record<AttributeKey, 'mother' | 'father'>;
   parentSources: {
     mother: GeneticParentSource;
     father: GeneticParentSource;
