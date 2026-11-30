@@ -197,3 +197,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - O esquecimento é gradual e deve respeitar a individualidade e o contexto do personagem; não deve ser tratado como resultado rígido ou determinístico.
 - Esquecimento factual e mudança da carga emocional são dimensões distintas: uma lembrança pode perder intensidade emocional sem ser esquecida, e o esquecimento pode afetar detalhes ou o acontecimento lembrado.
 - Mecanismos, ritmo, critérios de importância emocional, efeitos da repetição, fatores adicionais e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Recuperação natural de lembranças esquecidas — diretriz aprovada:**
+- Lembranças esquecidas podem voltar naturalmente, inclusive de forma parcial.
+- Lugares, pessoas, conversas, objetos e experiências semelhantes podem funcionar como estímulos para a recuperação de lembranças.
+- Esses estímulos podem trazer de volta partes de uma lembrança ou o acontecimento esquecido; não foi definido que a recuperação seja garantida ou completa.
+- A recuperação deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
+- Mecanismos, condições, frequência, precisão, ritmo e fatores que determinam se a lembrança retorna inteira ou parcialmente ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
