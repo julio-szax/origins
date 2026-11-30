@@ -290,3 +290,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Esta é uma diretriz de design; não define fórmulas, pesos, gatilhos, ritmos ou mecanismos e não representa implementação de mecânicas.
 
 - 29/11/2026 — Decisão do jogador: aprovada a distinção entre **parentesco biológico, parentesco legal e vínculo familiar afetivo**. Essas dimensões devem ser representadas separadamente e não são automaticamente equivalentes ou coincidentes. A existência de uma não implica as demais; vínculo biológico não determina automaticamente papel parental ou reconhecimento afetivo. Tipos específicos, formação/alteração dos vínculos, múltiplos responsáveis, efeitos e mecanismos permanecem pendentes; nenhuma mecânica foi implementada.
+
+
+- 30/11/2026 — Decisão do jogador: aprovado que o reconhecimento social e jurídico da família depende do contexto de cada sociedade. Normas culturais, sociais e legais podem variar entre sociedades, sem eliminar a representação separada dos vínculos biológicos, legais e afetivos e sem impor uma definição universal de família. Detalhes das variações e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
