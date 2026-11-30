@@ -374,6 +374,12 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Situações podem mudar ao longo da vida: novos acolhimentos, retornos ou mudanças de arranjo podem ocorrer quando fizerem sentido.
 - Não há fluxo obrigatório nem resultado predeterminado; decisões e experiências são individualizadas. Procedimentos e mecânicas específicos permanecem pendentes; nenhuma implementação foi feita.
 
+**Vínculos entre irmãos e familiares durante o acolhimento — diretriz aprovada:**
+- Irmãos e outros familiares podem permanecer juntos, ser acolhidos separadamente, ter arranjos mistos, reencontrar-se posteriormente ou manter contato em diferentes condições, conforme cada situação.
+- Decisões e possibilidades dependem das circunstâncias, necessidades e relações individuais, leis aplicáveis, recursos disponíveis, decisões das pessoas envolvidas e acontecimentos. Não há obrigação universal de manter irmãos juntos ou separá-los.
+- Separação, convivência, contato, reencontro e mudanças de arranjo podem influenciar cada pessoa e vínculo de formas individualizadas; nenhum efeito emocional ou relacional é predeterminado.
+- Esta diretriz não define procedimentos, critérios fixos ou mecânicas; nenhuma implementação foi feita.
+
 ## Estrutura familiar — vínculos biológicos/legais e percepção individual (diretriz aprovada)
 
 - O ORIGINS deve distinguir os vínculos de parentesco biológico e legal da percepção individual de família de cada personagem.
