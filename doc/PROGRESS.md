@@ -100,6 +100,8 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 ## Registro de execução
 
+- 29/11/2026 — Decisão do jogador: não haverá padrão universal para a existência ou qualidade dos registros de pessoas atendidas por instituições de acolhimento. Isso depende de cada instituição e de sua história; registros podem ser completos, incompletos, restritos, perdidos, destruídos ou inexistentes. A busca em registros não garante informação útil, acesso ou localização. Documentado em `CHARACTER.md` e `PHASE_2_PLAN.md`; sem implementação de mecânicas.
+
 - 29/11/2026 — Decisão do jogador: aprovadas todas as possibilidades disponíveis no mundo para localizar antigos conhecidos das instituições de acolhimento, incluindo contatos antigos, lembranças, conhecidos em comum, registros institucionais, redes sociais/tecnologias equivalentes e oportunidades naturais. Disponibilidade e eficácia dependem do mundo, época, circunstâncias e informações; localizar alguém não é garantido. Documentado em `CHARACTER.md` e `PHASE_2_PLAN.md`; sem implementação de mecânicas.
 
 - 30/11/2026 — Decisão do jogador: aprovadas reações bastante individualizadas às experiências. A mesma experiência pode produzir efeitos e intensidades diferentes conforme genética, personalidade, idade, histórico de vida e vínculos/relacionamentos. Esses elementos contextualizam as respostas sem fórmula rígida ou determinismo; personagens semelhantes ainda podem reagir de formas diferentes. Registrado em `CHARACTER.md` e `PHASE_2_PLAN.md`; pesos, interações e mecanismos permanecem pendentes, sem implementação nesta decisão.
