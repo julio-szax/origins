@@ -147,3 +147,5 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada **influência ambiental alta** no desenvolvimento. O ambiente poderá modificar significativamente a expressão das predisposições genéticas e o desenvolvimento ao longo da vida, sem determinar rigidamente o resultado individual. A documentação de `CHARACTER.md` e `PHASE_2_PLAN.md` foi alinhada. Fatores específicos, mecanismos e intensidades numéricas ainda precisam ser definidos antes de implementar efeitos ambientais; nenhum valor fictício será introduzido.
+
+- 30/11/2026 — Decisão complementar aprovada: condições ambientais durante a gestação e a infância podem modificar significativamente o potencial de desenvolvimento de longo prazo, além de influenciar capacidades atuais. A influência ambiental posterior à infância afeta principalmente capacidades atuais; mudanças no potencial fora dos períodos iniciais exigem circunstâncias excepcionais. Documentação alinhada em `CHARACTER.md` e `PHASE_2_PLAN.md`. Ainda faltam fatores ambientais concretos, mecanismos e intensidades; nenhuma mecânica numérica foi inventada.
