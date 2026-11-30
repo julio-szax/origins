@@ -221,3 +221,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A influência de terceiros atua sobre a memória do personagem; não altera o acontecimento objetivo que ocorreu.
 - O efeito deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
 - Mecanismos, condições, ritmo, frequência, fatores que aumentam ou reduzem a influência e limites das distorções ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Consciência variável sobre a própria memória — diretriz aprovada:**
+- Personagens podem desconfiar das próprias lembranças, perceber contradições ou acreditar completamente em recordações falsas.
+- O grau de consciência sobre possíveis falhas e distorções varia conforme a personalidade, o contexto e as experiências do personagem.
+- A consciência não garante que o personagem identifique corretamente uma lembrança falsa ou consiga recuperar a versão objetiva do acontecimento.
+- Essa percepção deve respeitar a individualidade e o contexto, sem resultado rígido ou determinístico.
+- Mecanismos, fatores específicos, condições, limites e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
