@@ -261,3 +261,11 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - A manipulação afeta as evidências disponíveis e a compreensão dos investigadores; não altera o acontecimento objetivo que ocorreu.
 - A possibilidade de manipulação deve coexistir com investigações conduzidas pelo jogador e por NPCs, inclusive investigações autônomas.
 - Métodos, frequência, detecção, rastros, confiabilidade, consequências e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Rastros variáveis de manipulação — diretriz aprovada:**
+- Manipulações de evidências podem deixar vestígios, mas isso não acontece necessariamente em todos os casos.
+- A possibilidade e a natureza dos vestígios dependem das circunstâncias, das habilidades envolvidas e dos recursos disponíveis.
+- Algumas manipulações podem ser extremamente bem executadas, tornando seus vestígios difíceis de perceber ou investigar.
+- A existência de vestígios não garante que investigadores consigam encontrá-los ou interpretá-los corretamente.
+- Tipos de vestígios, relação com habilidades e recursos, dificuldade de detecção, métodos de análise e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
