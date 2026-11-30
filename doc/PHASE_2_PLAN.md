@@ -178,3 +178,11 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Mudanças emocionais não apagam nem alteram o acontecimento objetivo e não determinam automaticamente perdão, esquecimento ou reconciliação.
 - A evolução da memória emocional deve respeitar a individualidade e o contexto do personagem, sem resultado rígido ou determinístico.
 - Mecanismos, ritmo, fatores específicos, interações e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
+
+
+**Esquecimento natural e gradual — diretriz aprovada:**
+- Personagens podem esquecer naturalmente partes de uma lembrança, incluindo detalhes, e em determinadas situações podem esquecer acontecimentos inteiros.
+- A importância emocional da lembrança e a repetição/recorrência associada a ela influenciam o processo de esquecimento.
+- O esquecimento é gradual e deve respeitar a individualidade e o contexto do personagem; não deve ser tratado como resultado rígido ou determinístico.
+- Esquecimento factual e mudança da carga emocional são dimensões distintas: uma lembrança pode perder intensidade emocional sem ser esquecida, e o esquecimento pode afetar detalhes ou o acontecimento lembrado.
+- Mecanismos, ritmo, critérios de importância emocional, efeitos da repetição, fatores adicionais e intensidades ainda não foram definidos. Não inventar regras numéricas nem implementar efeitos antes dessas decisões.
