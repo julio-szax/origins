@@ -22,7 +22,7 @@
 - Velocidades: 1x = 1 h de jogo por minuto real; 2x = 2 h; 5x = 5 h; 10x = 10 h. Proporção em constante de configuração.
 - Modo observador único (já definido no GAME_DESIGN): o personagem age sozinho, o jogador acompanha controlando a velocidade e pode retomar o controle a qualquer momento. Sem modos separados de observação e autonomia.
 - Avanço temporal inteligente (duração fixa, até data/hora, condição ou evento) com sugestões contextuais; o período é simulado, não pulado.
-- Interrupções: críticas param na hora em qualquer velocidade; importantes conforme a sensibilidade do jogador; rotineiras só no resumo.
+- Interrupções contextuais: eventos críticos, urgentes ou que exijam decisão imediata interrompem a atividade; acontecimentos relevantes sem resposta imediata são apresentados ao final ou no resumo; ocorrências rotineiras ficam no resumo. Sensibilidade de notificações não transforma automaticamente todo evento relevante em interrupção.
 - Ações com duração: estimativa antes de confirmar; ao confirmar, duração real, resultado e narrativa saem imediatamente, sem esperar tempo real; variação por fatores contextuais.
 - Um único motor temporal para tudo.
 - Permadeath é regra global e permanente do jogo, não escolhida na criação nem alterável pelo jogador. Todos os mundos têm um único save ativo; autosave e salvamento manual sobrescrevem o mesmo registro, sem slots alternativos, rollback ou restauração. Os efeitos da morte ficam para depois.
