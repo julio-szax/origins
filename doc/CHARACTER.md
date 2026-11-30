@@ -326,3 +326,9 @@ Personagens antigos podem não possuir `development`; eles continuam válidos e 
 - Essas manifestações podem aparecer em discussões, decisões, conversas e atitudes, conforme o contexto.
 - Retomar uma relação ou conviver novamente não elimina automaticamente sentimentos não resolvidos; sua expressão não é obrigatória em toda interação nem segue um resultado fixo.
 - Critérios, intensidade, frequência, duração, gatilhos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Diminuição natural de ressentimentos e desconfiança com o tempo — diretriz aprovada:**
+- Ressentimentos e desconfiança podem diminuir naturalmente com a passagem do tempo, mesmo sem pedido de desculpas ou reconciliação formal.
+- Essa diminuição não é obrigatória, não precisa ocorrer no mesmo ritmo para todos os personagens e não significa necessariamente perdão, esquecimento ou restauração completa da confiança.
+- Condições, ritmo, intensidade, fatores envolvidos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
