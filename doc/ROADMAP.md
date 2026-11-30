@@ -72,4 +72,4 @@ Itens registrados como backlog; não fazem parte do escopo concluído da Etapa 6
 
 - **Histórico de ações e eventos:** disponibilizar uma linha do tempo consultável com as ações realizadas pelo personagem e os eventos relevantes ocorridos no mundo. Definir posteriormente filtros, níveis de detalhe e política de retenção, sem perder o histórico necessário à biografia e à integridade do mundo.
 - **Aleatorizar nome do personagem:** oferecer, durante a criação do personagem, uma opção para gerar um nome aleatório. A opção deve complementar a entrada manual, não substituí-la.
-
+- **Exportar/importar mundos Permadeath:** decidir antes da Fase 8 se exportação/importação será bloqueada, se exportação sem importação será permitida ou qual regra preserva a integridade do Permadeath (exportar e importar pode criar restauração/rollback).
