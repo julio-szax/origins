@@ -136,3 +136,11 @@ Essas áreas podem ser influenciadas de maneiras diferentes pelas combinações 
 - Esta diretriz não altera a regra já aprovada para potencial: gestação e infância são períodos de maior influência ambiental sobre o potencial de longo prazo; depois da infância, mudanças no potencial exigem circunstâncias excepcionais.
 
 A diretriz define o comportamento esperado, não taxas, fórmulas, limiares ou mecanismos numéricos. Esses detalhes continuam pendentes e não devem ser inventados na implementação.
+
+**Reações individualizadas às experiências — diretriz aprovada:**
+- A mesma experiência pode afetar personagens diferentes de maneiras e intensidades bastante distintas.
+- A resposta individual pode considerar genética, personalidade, idade, histórico de vida e vínculos/relacionamentos.
+- Esses elementos contextualizam a reação, sem formar uma fórmula rígida: personagens com perfis parecidos ainda podem reagir de formas diferentes.
+- Esta diretriz vale junto ao desenvolvimento gradual: experiências recorrentes, marcantes e posteriores podem fortalecer, acelerar, enfraquecer ou redirecionar tendências de formas próprias para cada personagem.
+
+Os fatores que modulam cada resposta, suas interações, pesos e mecanismos ainda não foram definidos. Não presumir que todos os fatores participem de toda reação nem inventar probabilidades ou intensidades numéricas.
