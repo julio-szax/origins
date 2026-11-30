@@ -301,3 +301,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - A reconciliação não é obrigatória nem garantida; também é possível que a relação permaneça alterada ou que os personagens nunca se reconciliem.
 - A possibilidade de reconciliação não apaga o rompimento nem suas consequências anteriores.
 - Critérios, ritmo, condições, formas e consequências específicas da reconciliação ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Relação sem perdão obrigatório — diretriz aprovada:**
+- Personagens podem retomar ou manter uma relação após um conflito ou rompimento sem necessariamente terem perdoado completamente um ao outro.
+- O perdão não é requisito automático para reconciliação ou retomada do relacionamento; a disposição para perdoar, superar ressentimentos ou manter mágoas depende da personalidade de cada personagem.
+- Retomar a relação não apaga automaticamente ressentimentos, desconfiança ou outras consequências do conflito.
+- Critérios, intensidade, duração e mecanismos relacionados ao perdão e à convivência sem perdão completo ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
