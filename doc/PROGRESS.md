@@ -236,3 +236,12 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 - Critérios, intensidade, duração e mecanismos relacionados ao perdão e à convivência sem perdão completo ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
 
 - 29/11/2026 — Decisão do jogador: aprovada a **relação sem perdão obrigatório**. Personagens podem retomar ou manter uma relação sem necessariamente perdoar completamente; a disposição para perdoar, superar ressentimentos ou manter mágoas depende da personalidade de cada um. Retomar a relação não apaga automaticamente ressentimentos, desconfiança ou consequências do conflito. Critérios, intensidade, duração e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
+
+
+**Influência dinâmica de ressentimentos e desconfiança nas relações retomadas — diretriz aprovada:**
+- Ressentimentos e desconfiança que permaneçam após conflitos ou reconciliações podem se manifestar dinamicamente no comportamento dos personagens.
+- Essas manifestações podem aparecer em discussões, decisões, conversas e atitudes, conforme o contexto.
+- Retomar uma relação ou conviver novamente não elimina automaticamente sentimentos não resolvidos; sua expressão não é obrigatória em toda interação nem segue um resultado fixo.
+- Critérios, intensidade, frequência, duração, gatilhos e mecanismos específicos ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+- 29/11/2026 — Decisão do jogador: aprovada a **influência dinâmica de ressentimentos e desconfiança nas relações retomadas**. Sentimentos não resolvidos podem se manifestar em discussões, decisões, conversas e atitudes, conforme o contexto; não precisam aparecer em toda interação nem seguem resultado fixo. Critérios, intensidade, frequência, duração, gatilhos e mecanismos permanecem pendentes; nenhuma mecânica foi implementada nesta decisão.
