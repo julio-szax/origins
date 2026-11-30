@@ -272,3 +272,10 @@ Os fatores que modulam cada resposta, suas interações, pesos e mecanismos aind
 - Podem formar grupos para investigar, abandonar parcerias e voltar a conduzir investigações sozinhos.
 - A cooperação não é obrigatória: cada NPC mantém autonomia para decidir como conduzir suas investigações conforme seus objetivos, conhecimentos, recursos e circunstâncias.
 - Critérios para propor, aceitar ou encerrar cooperação, compartilhar informações, organizar grupos, resolver divergências e distribuir esforços ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
+
+
+**Liberdade completa no compartilhamento de informações investigativas — diretriz aprovada:**
+- NPCs podem compartilhar todas as informações que possuem, compartilhar apenas parte delas, mentir, omitir informações ou esconder descobertas.
+- Essas escolhas devem respeitar as motivações e circunstâncias de cada personagem.
+- Cooperar em uma investigação não obriga um NPC a revelar tudo o que sabe, nem garante que as informações compartilhadas sejam verdadeiras ou completas.
+- Critérios e fatores que influenciam essas escolhas, formas de detectar mentiras ou omissões, consequências e limites ainda não foram definidos. Não inventar mecânicas ou valores antes dessas decisões.
