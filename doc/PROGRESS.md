@@ -183,3 +183,6 @@ Concluir a Fase 2, etapa 1: integrar fatores ambientais iniciais reais e a evolu
 
 
 - 30/11/2026 — Decisão do jogador: aprovada a **influência social sobre as lembranças**. Relatos, mentiras, testemunhos e opiniões de outras pessoas podem alterar gradualmente a lembrança do personagem, inclusive introduzindo distorções. A influência atua sobre a memória, não sobre o acontecimento objetivo, e deve respeitar a individualidade e o contexto sem resultado rígido ou determinístico. Mecanismos, condições, ritmo, frequência, fatores e limites seguem pendentes; nenhuma implementação foi feita nesta decisão.
+
+
+- 30/11/2026 — Decisão do jogador: aprovada a **consciência variável sobre a própria memória**. Personagens podem desconfiar das próprias lembranças, perceber contradições ou acreditar completamente em recordações falsas, conforme personalidade, contexto e experiências. Essa consciência não garante identificar corretamente uma lembrança falsa nem recuperar a versão objetiva. Mecanismos, fatores, condições, limites e intensidades seguem pendentes; nenhuma implementação foi feita nesta decisão.
