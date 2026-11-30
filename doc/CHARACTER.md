@@ -155,3 +155,10 @@ Modificadores de desempenho são registros separados dos atributos permanentes. 
 ### Compatibilidade
 
 Personagens antigos podem não possuir `development`; eles continuam válidos e carregáveis. Não houve alteração da versão do save nem migração destrutiva. A criação atual de novos personagens aleatórios já grava o novo perfil dentro de `World.playerCharacter`.
+
+**Participação contextual dos fatores nas reações — diretriz aprovada:**
+- Cada experiência considera os fatores individuais conforme sua relevância para aquela situação; não existe uma lista fixa de fatores que obrigatoriamente influencie todas as reações.
+- A combinação de fatores relevantes pode variar de uma experiência para outra. Por exemplo, uma rejeição pode envolver principalmente personalidade, histórico emocional e vínculos afetivos; uma lesão pode envolver mais genética, saúde, idade e experiências físicas anteriores; uma conquista acadêmica pode envolver capacidades cognitivas, educação, estímulos e experiências de aprendizagem.
+- Fatores sem relevância para uma reação específica não precisam influenciá-la. Isso não significa que sejam ignorados em outras experiências.
+- Esta diretriz complementa a individualização já aprovada: personagens diferentes podem reagir de formas e intensidades distintas à mesma experiência, sem fórmula rígida ou determinismo.
+- A seleção dos fatores relevantes, suas interações, pesos, mecanismos e intensidades numéricas ainda não foram definidos. Não introduzir regras ou valores fictícios na implementação.
