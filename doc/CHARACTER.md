@@ -114,7 +114,17 @@ Os oito fatores ambientais aprovados para orientar a modelagem são:
 
 Exemplo de direção de design aprovada: pouca atenção e afeto dos pais durante a infância podem contribuir para tendências como maior timidez e independência. A independência pode ser útil em algumas situações, enquanto a timidez pode dificultar outras. Isso é uma possibilidade de desenvolvimento, não uma consequência automática ou garantida. Personalidade, genética, outras relações e experiências também influenciam o resultado.
 
-A lista define dimensões relevantes, não fórmulas ou pesos. Interações específicas, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
+A lista define dimensões relevantes, não fórmulas ou pesos. Interações específicas, períodos de sensibilidade, mecanismos causais e intensidades numéricas continuam pendentes de decisão; não presumir efeitos iguais ou lineares nem introduzir números fictícios.
+
+**Áreas de consequência ambiental aprovadas:**
+1. Personalidade e comportamento (por exemplo: timidez, independência, confiança e sociabilidade).
+2. Capacidades e aptidões (por exemplo: memória, autocontrole e coordenação).
+3. Saúde física e mental.
+4. Interesses, preferências e motivações.
+5. Relacionamentos e capacidade de criar vínculos.
+6. Potencial de desenvolvimento a longo prazo.
+
+Essas áreas podem ser influenciadas de maneiras diferentes pelas combinações dos fatores ambientais. As consequências podem ser positivas, negativas ou mistas e não devem ser determinísticas. A lista define escopo de influência, não mecanismos ou valores numéricos; esses detalhes continuam pendentes. A capacidade atual continua separada do perfil genético; a escolha parental por atributo e a variação de até ±15 são reproduzíveis pela seed.
 
 ### Interesses
 
